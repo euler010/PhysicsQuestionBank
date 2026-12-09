@@ -9198,10 +9198,10 @@ const PHYSICS_QUESTIONS = [
     randomize: (b) => ({ MExp30: rnd(b.MExp30, 0.20, 2), RExp3: rnd(b.RExp3, 0.20, 2), dCm: rnd(b.dCm, 0.20, 2) }),
     renderPrompt: (v) => `A neutron star has mass <strong>${v.MExp30} &times; 10<sup>30</sup> kg</strong> and radius <strong>${v.RExp3} &times; 10<sup>3</sup> m</strong>.<br/><strong>a.</strong> What is the gravitational field strength <em>g</em> on the star?<br/><strong>b.</strong> How fast would an object be moving after falling from rest a distance of <strong>${v.dCm} cm</strong>?`,
     parts: [
-      { label: "a. Gravitational field strength (g)", unit: "N/kg", acceptedUnits: ["N/kg", "m/s²"], solve: (v) => (G_CONST * v.MExp30 * 1e30) / Math.pow(v.RExp3 * 1e3, 2), steps: (v, ans) => guidedSteps(
+      { label: "a. Gravitational field strength (g)", unit: "N/kg", acceptedUnits: ["N/kg"], strictUnit: true, solve: (v) => (G_CONST * v.MExp30 * 1e30) / Math.pow(v.RExp3 * 1e3, 2), steps: (v, ans) => guidedSteps(
           `The gravitational field strength at the surface is <em>g</em> = <em>G</em><em>M</em> / <em>R</em>&sup2;. Write the mass and radius in plain units: <em>M</em> = ${v.MExp30} &times; 10<sup>30</sup> kg, <em>R</em> = ${v.RExp3} &times; 10<sup>3</sup> m.`,
           `Substitute: <em>g</em> = (6.67 &times; 10<sup>&minus;11</sup>)(${v.MExp30} &times; 10<sup>30</sup>) / (${v.RExp3} &times; 10<sup>3</sup>)&sup2;.`,
-          `<em>g</em> = <strong>${ans.toExponential(3)} N/kg</strong> (the same as m/s²), which is about ${(ans / G_ACCEL).toExponential(1)} times Earth's.`
+          `<em>g</em> = <strong>${ans.toExponential(3)} N/kg</strong>: the gravitational force on each kilogram of mass. That is about ${(ans / G_ACCEL).toExponential(1)} times Earth's.`
         )},
       { label: "b. Final speed after falling (v)", unit: "m/s", solve: (v) => Math.sqrt(2 * ((G_CONST * v.MExp30 * 1e30) / Math.pow(v.RExp3 * 1e3, 2)) * (v.dCm / 100)), steps: (v, ans) => {
           const g = (G_CONST * v.MExp30 * 1e30) / Math.pow(v.RExp3 * 1e3, 2);

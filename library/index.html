@@ -446,7 +446,7 @@ img,video{max-width:100%;height:auto}
           <div class="flex items-center gap-2">
             <h1 id="headerTitle" class="text-lg font-bold tracking-tight text-slate-900">Physics Question Library and Constructor</h1>
             <span id="modeBadge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">
-              Teacher Studio · v64
+              Teacher Studio · v65
             </span>
           </div>
           <p id="headerSubtitle" class="hidden text-sm text-slate-500"></p>
@@ -725,7 +725,7 @@ img,video{max-width:100%;height:auto}
         <strong>Instructions:</strong> Enter your numerical answer and select the appropriate <strong>units</strong> from the dropdown menu. For scientific notation, enter values like <span class="mono font-semibold text-indigo-700">2.45e-7</span>.
       </p>
 
-      <div id="questionNavPills" class="flex items-center gap-1.5 flex-wrap mt-3 pt-3 border-t border-slate-100">
+      <div id="questionNavPills" class="flex items-center gap-1.5 flex-wrap mt-3">
         <!-- Populated dynamically -->
       </div>
     </div>
@@ -2079,7 +2079,7 @@ img,video{max-width:100%;height:auto}
       const stage = document.getElementById("activeQuestionStage");
       stage.innerHTML = `
       <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm">
-        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-1">
           <div class="flex items-center gap-2 flex-wrap">
             <div class="inline-flex items-center gap-1">
               <button type="button" onclick="goToReviewQuestion(${Math.max(0, currentReviewApp.currentIndex - 1)})" ${currentReviewApp.currentIndex === 0 ? 'disabled' : ''} title="Previous Question" class="w-12 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 disabled:opacity-40 disabled:hover:bg-slate-100 flex items-center justify-center transition"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/></svg></button>
@@ -2995,7 +2995,7 @@ img,video{max-width:100%;height:auto}
     requestAnimationFrame(frame);
     }
     
-    const APP_VERSION = "v64";
+    const APP_VERSION = "v65";
     const STUDIO_BADGE = "Teacher Studio \u00b7 " + APP_VERSION;
     let appMode = null;                       // "physics" | "fbd" | "both"
     let fbdStash = null;   // FBD choices from a loaded recipe, kept even while the FBD section is switched off

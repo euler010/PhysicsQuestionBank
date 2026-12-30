@@ -446,7 +446,7 @@ img,video{max-width:100%;height:auto}
           <div class="flex items-center gap-2">
             <h1 id="headerTitle" class="text-lg font-bold tracking-tight text-slate-900">Physics Question Library and Constructor</h1>
             <span id="modeBadge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">
-              Teacher Studio · v69
+              Teacher Studio · v70
             </span>
           </div>
           <p id="headerSubtitle" class="hidden text-sm text-slate-500"></p>
@@ -796,115 +796,7 @@ img,video{max-width:100%;height:auto}
   </div>
 
   <!-- ===================================================================== -->
-  <!-- MODAL 2: ADD CUSTOM QUESTION TO LIBRARY                               -->
-  <!-- ===================================================================== -->
-  <div id="addQuestionModal" class="fixed inset-0 z-50 hidden bg-slate-900/40 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-xl w-full p-6 border border-slate-200 shadow-2xl max-h-[90vh] overflow-y-auto">
-      <div class="flex items-center justify-between pb-3 border-b border-slate-200">
-        <h3 class="text-lg font-bold text-slate-900">Add Question to Library</h3>
-        <button onclick="closeAddQuestionModal()" class="text-slate-400 hover:text-slate-600 text-xl font-bold">&times;</button>
-      </div>
-      <div class="py-4 space-y-3 text-xs">
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="font-bold block mb-1 text-slate-700">Question Title / Short Label</label>
-            <input id="customQTitle" type="text" placeholder="e.g., Block on Frictionless Ramp" class="w-full px-3 py-2 rounded-lg bg-slate-50 border border-slate-300" />
-          </div>
-          <div>
-            <label class="font-bold block mb-1 text-slate-700">AP Physics 1 CED Unit and Topic Folder</label>
-            <select id="customQTopic" class="w-full px-3 py-2 rounded-lg bg-slate-50 border border-slate-300 font-medium">
-              <optgroup label="Unit 1: Kinematics">
-                <option value="Unit 1: 1D Kinematics">Unit 1: 1D Kinematics</option>
-                <option value="Unit 1: 2D Kinematics and Projectile Motion">Unit 1: 2D Kinematics and Projectile Motion</option>
-              </optgroup>
-              <optgroup label="Unit 2: Force and Translational Dynamics">
-                <option value="Unit 2: Dynamics and Forces" selected>Unit 2: Dynamics and Forces</option>
-                <option value="Unit 2: Friction">Unit 2: Friction</option>
-                <option value="Unit 2: Inclined Planes">Unit 2: Inclined Planes</option>
-                <option value="Unit 2: Multi-Body Systems and Pulleys">Unit 2: Multi-Body Systems and Pulleys</option>
-                <option value="Unit 2: Elevators and Apparent Weight">Unit 2: Elevators and Apparent Weight</option>
-                <option value="Unit 2: 2D Forces and Vectors">Unit 2: 2D Forces and Vectors</option>
-                <option value="Unit 2: Newton's 3rd Law and Impulse">Unit 2: Newton's 3rd Law and Impulse</option>
-                <option value="Unit 2: Circular Motion and Gravitation">Unit 2: Circular Motion and Gravitation</option>
-              </optgroup>
-              <optgroup label="Unit 3: Work, Energy, and Power">
-                <option value="Unit 3: Work, Energy, and Power">Unit 3: Work, Energy, and Power</option>
-              </optgroup>
-              <optgroup label="Unit 4: Linear Momentum">
-                <option value="Unit 4: Impulse and Linear Momentum">Unit 4: Impulse and Linear Momentum</option>
-              </optgroup>
-              <optgroup label="Unit 5: Torque and Rotational Dynamics">
-                <option value="Unit 5: Torque and Rotational Dynamics">Unit 5: Torque and Rotational Dynamics</option>
-              </optgroup>
-              <optgroup label="Unit 6: Energy and Momentum of Rotating Systems">
-                <option value="Unit 6: Energy and Momentum of Rotating Systems">Unit 6: Energy and Momentum of Rotating Systems</option>
-              </optgroup>
-              <optgroup label="Unit 7: Oscillations">
-                <option value="Unit 7: Simple Harmonic Motion and Oscillations">Unit 7: Simple Harmonic Motion and Oscillations</option>
-              </optgroup>
-              <optgroup label="Unit 8: Fluids">
-                <option value="Unit 8: Fluids">Unit 8: Fluids</option>
-              </optgroup>
-            </select>
-          </div>
-        </div>
-        <div>
-          <label class="font-bold block mb-1 text-slate-700">Question Prompt (use <span class="mono">{{v1}}</span>, <span class="mono">{{v2}}</span> for randomized variables)</label>
-          <textarea id="customQPrompt" rows="3" placeholder="e.g., A {{v1}}-kg cart experiences a net horizontal force of {{v2}} N. What is the magnitude of its acceleration?" class="w-full px-3 py-2 rounded-lg bg-slate-50 border border-slate-300"></textarea>
-        </div>
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="font-bold block mb-1 text-slate-700">Variable <span class="mono">v1</span> Base Value</label>
-            <input id="customQV1" type="number" step="any" value="12.5" class="w-full px-3 py-2 rounded-lg bg-slate-50 border border-slate-300" />
-          </div>
-          <div>
-            <label class="font-bold block mb-1 text-slate-700">Variable <span class="mono">v2</span> Base Value</label>
-            <input id="customQV2" type="number" step="any" value="45.0" class="w-full px-3 py-2 rounded-lg bg-slate-50 border border-slate-300" />
-          </div>
-        </div>
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="font-bold block mb-1 text-slate-700">JavaScript Formula for Answer (using <span class="mono">v1, v2, g</span>)</label>
-            <input id="customQFormula" type="text" value="v2 / v1" class="w-full px-3 py-2 rounded-lg bg-slate-50 border border-slate-300 mono" />
-          </div>
-          <div>
-            <label class="font-bold block mb-1 text-slate-700">Correct Answer Unit</label>
-            <select id="customQUnit" class="w-full px-3 py-2 rounded-lg bg-slate-50 border border-slate-300 mono">
-              <option value="m/s²" selected>m/s²</option>
-              <option value="m/s">m/s</option>
-              <option value="m">m</option>
-              <option value="cm">cm</option>
-              <option value="mm">mm</option>
-              <option value="km">km</option>
-              <option value="km/h">km/h</option>
-              <option value="s">s</option>
-              <option value="g's">g's</option>
-              <option value="kg">kg</option>
-              <option value="N">N</option>
-              <option value="N/kg">N/kg</option>
-              <option value="J">J</option>
-              <option value="W">W</option>
-              <option value="N·s">N·s</option>
-              <option value="kg·m/s">kg·m/s</option>
-              <option value="°">°</option>
-              <option value="No units">No units</option>
-            </select>
-          </div>
-        </div>
-        <div>
-          <label class="font-bold block mb-1 text-slate-700">Guided Step-by-Step Explanation</label>
-          <textarea id="customQSolution" rows="2" placeholder="Apply Newton's Second Law: a = Fnet / m = v2 / v1." class="w-full px-3 py-2 rounded-lg bg-slate-50 border border-slate-300"></textarea>
-        </div>
-      </div>
-      <div class="pt-3 border-t border-slate-200 flex justify-end gap-2">
-        <button onclick="closeAddQuestionModal()" class="px-4 py-2 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Cancel</button>
-        <button onclick="saveCustomQuestion()" class="px-4 py-2 rounded-lg text-xs font-bold bg-blue-600 text-white hover:bg-blue-700">Add to Library</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ===================================================================== -->
-  <!-- MODAL 4: NOTIFICATION MESSAGE MODAL                                   -->
+  <!-- MODAL 2: NOTIFICATION MESSAGE MODAL                                   -->
   <!-- ===================================================================== -->
   <div id="messageModal" class="fixed inset-0 z-50 hidden bg-slate-900/40 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-6 border border-slate-200 shadow-2xl">
@@ -993,7 +885,6 @@ img,video{max-width:100%;height:auto}
     const RAD2DEG = 180 / Math.PI;
     const ORDER_STORAGE_KEY = "physicsLibraryOrderV9";
     const FOLDER_STATE_STORAGE_KEY = "physicsLibraryFoldersV9";
-    const CUSTOM_Q_STORAGE_KEY = "physicsCustomQuestionsV5";
     const PROBLEMS_PER_PAGE = 50;
 
     const UNIT_OPTIONS = [
@@ -2264,44 +2155,6 @@ img,video{max-width:100%;height:auto}
       renderStudentReviewApp();
     }
 
-    function openAddQuestionModal() { document.getElementById("addQuestionModal").classList.remove("hidden"); }
-    function closeAddQuestionModal() { document.getElementById("addQuestionModal").classList.add("hidden"); }
-
-    function saveCustomQuestion() {
-      const title = document.getElementById("customQTitle").value.trim() || "Custom Physics Problem", topic = document.getElementById("customQTopic").value;
-      const promptTemplate = document.getElementById("customQPrompt").value.trim();
-      const v1 = Number(document.getElementById("customQV1").value || 10), v2 = Number(document.getElementById("customQV2").value || 20);
-      const formula = document.getElementById("customQFormula").value.trim() || "v2 / v1", unit = normalizeUnit(document.getElementById("customQUnit").value.trim());
-      const solutionText = document.getElementById("customQSolution").value.trim() || "Substitute the given values into the formula.";
-
-      if (!promptTemplate) return showMessageModal("Please provide a question prompt.", "Missing Prompt");
-
-      const rawItem = { id: "CUST-" + Date.now().toString(36).toUpperCase(), docNum: "Custom #" + (questionLibrary.filter(q => /^CUST-/.test(q.id)).length + 1), title, topic, promptTemplate, v1, v2, formula, unit, solutionText, unitTag: getUnitTagFromTopic(topic) };
-      const savedRaw = JSON.parse(safeGetStorage(CUSTOM_Q_STORAGE_KEY, "[]") || "[]");
-      savedRaw.push(rawItem); safeSetStorage(CUSTOM_Q_STORAGE_KEY, JSON.stringify(savedRaw));
-
-      const hydrated = hydrateCustomQuestion(rawItem);
-      questionLibrary.push(hydrated); selectedQuestionIds.add(hydrated.id); saveLibraryOrder();
-      closeAddQuestionModal(); renderTagFilterPills(); renderLibraryList();
-    }
-
-    function hydrateCustomQuestion(item) {
-      const cleanUnit = normalizeUnit(item.unit);
-      if (!UNIT_OPTIONS.includes(cleanUnit)) UNIT_OPTIONS.push(cleanUnit);
-      const resolvedTopic = item.topic ? item.topic.replace(/^Unit 3: Circular Motion/, "Unit 2: Circular Motion") : "Unit 2: Dynamics and Forces";
-      const data = JSON.stringify({ p: String(item.promptTemplate || ""), f: String(item.formula || "0"), s: String(item.solutionText || ""), u: cleanUnit }).replace(/</g, "\\u003c");
-      return {
-        id: item.id, docNum: item.docNum || "Custom", title: item.title, topic: resolvedTopic, unitTag: getUnitTagFromTopic(resolvedTopic),
-        baseVars: { v1: Number(item.v1), v2: Number(item.v2) },
-        randomize: (b) => ({ v1: rnd(b.v1, 0.2, 2), v2: rnd(b.v2, 0.2, 2) }),
-        // Each function carries the question's own text (an exported review app copies these functions by themselves).
-        renderPrompt: new Function("v", "var item = " + data + "; return item.p.replace(/\\{\\{v1\\}\\}/g, '<strong>' + v.v1 + '</strong>').replace(/\\{\\{v2\\}\\}/g, '<strong>' + v.v2 + '</strong>');"),
-        parts: [{ label: "Answer", unit: cleanUnit,
-          solve: new Function("v", "var item = " + data + "; return (new Function('v1', 'v2', 'g', 'G', 'return (' + item.f + ');'))(v.v1, v.v2, G_ACCEL, G_CONST);"),
-          steps: new Function("v", "ans", "var item = " + data + "; return item.s + ' (With <em>v</em><sub>1</sub> = ' + v.v1 + ', <em>v</em><sub>2</sub> = ' + v.v2 + ': Answer = ' + ans.toFixed(3) + ' ' + item.u + ')';") }]
-      };
-    }
-
     function exportLibraryJSON() {
       const exportData = { exportedAt: new Date().toISOString(), totalQuestions: questionLibrary.length, libraryOrderIds: questionLibrary.map(q => q.id), selectedIds: questionLibrary.filter(q => selectedQuestionIds.has(q.id)).map(q => q.id) };
       const blob = new Blob([JSON.stringify(exportData, null, 2)], { type: "application/json" });
@@ -2380,8 +2233,8 @@ img,video{max-width:100%;height:auto}
       // Work on a copy of the page, minus the teacher-only sections added in v28 (start page, free-body diagram builder, preview).
       const docClone = document.documentElement.cloneNode(true);
       ["#landingView", "#fbdView", "#flowBar", "#combinedPreview", "#appTypeBtn", "#saveRecipeTopBtn", "script[id^='fbdFile_']"].forEach(sel => docClone.querySelectorAll(sel).forEach(n => n.remove()));
-      // Never carry an open teacher dialog (build, message or add-question window) into the student app.
-      ["#buildAppModal", "#addQuestionModal", "#messageModal"].forEach(sel => docClone.querySelectorAll(sel).forEach(n => n.classList.add("hidden")));
+      // Never carry an open teacher dialog (build or message window) into the student app.
+      ["#buildAppModal", "#messageModal"].forEach(sel => docClone.querySelectorAll(sel).forEach(n => n.classList.add("hidden")));
       // The browser tab shows the review app's name, not the library's.
       const titleEl = docClone.querySelector("title");
       if (titleEl && currentReviewApp.name) titleEl.textContent = currentReviewApp.name;
@@ -2673,11 +2526,6 @@ img,video{max-width:100%;height:auto}
       if (!Array.isArray(externalBank) || externalBank.length === 0) return;
       questionLibrary = externalBank.map((q, idx) => normalizeExternalQuestion(q, idx));
       defaultGitHubIdOrder = questionLibrary.map(q => q.id);
-
-      try {
-        const savedRaw = JSON.parse(safeGetStorage(CUSTOM_Q_STORAGE_KEY, "[]") || "[]");
-        savedRaw.forEach(item => { if (!questionLibrary.some(q => q.id === item.id)) questionLibrary.push(hydrateCustomQuestion(item)); });
-      } catch (e) {}
 
       loadSavedFolderState();
       loadSavedLibraryOrder();
@@ -3003,7 +2851,7 @@ img,video{max-width:100%;height:auto}
     requestAnimationFrame(frame);
     }
     
-    const APP_VERSION = "v69";
+    const APP_VERSION = "v70";
     const STUDIO_BADGE = "Teacher Studio \u00b7 " + APP_VERSION;
     let appMode = null;                       // "physics" | "fbd" | "both"
     let fbdStash = null;   // FBD choices from a loaded recipe, kept even while the FBD section is switched off

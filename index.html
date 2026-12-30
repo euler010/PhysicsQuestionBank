@@ -447,7 +447,7 @@ img,video{max-width:100%;height:auto}
           <div class="flex items-center gap-2">
             <h1 id="headerTitle" class="text-lg font-bold tracking-tight text-slate-900">Physics Question Library and Constructor</h1>
             <span id="modeBadge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">
-              Teacher Studio · v72
+              Teacher Studio · v73
             </span>
           </div>
           <p id="headerSubtitle" class="hidden text-sm text-slate-500"></p>
@@ -648,14 +648,14 @@ img,video{max-width:100%;height:auto}
         <div class="text-[11px] font-bold text-slate-400 mb-2">Show questions from:</div>
         <div id="libraryFilterBar" class="flex flex-wrap items-center gap-2.5">
           <div class="relative" data-filter-dd="unit">
-            <button type="button" id="unitFilterBtn" onclick="toggleFilterDropdown('unit')" class="filter-dd-btn px-3.5 py-2 rounded-xl text-sm font-semibold bg-white text-slate-800 border border-slate-300 hover:border-slate-400 shadow-sm transition flex items-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed">
-              <span id="unitFilterLabel">Units: none</span><svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg>
+            <button type="button" id="unitFilterBtn" style="width:15rem;max-width:calc(100vw - 2.5rem);justify-content:space-between" onclick="toggleFilterDropdown('unit')" class="filter-dd-btn px-3.5 py-2 rounded-xl text-sm font-semibold bg-white text-slate-800 border border-slate-300 hover:border-slate-400 shadow-sm transition flex items-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed">
+              <span id="unitFilterLabel" style="overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-width:0;text-align:left">Units: none</span><svg class="w-4 h-4 text-slate-500" style="flex-shrink:0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg>
             </button>
             <div id="unitFilterPanel" class="hidden absolute left-0 bg-white border border-slate-200 rounded-xl shadow-lg p-2" style="z-index:40;margin-top:6px;width:22rem;max-width:90vw;max-height:24rem;overflow-y:auto"></div>
           </div>
           <div class="relative" data-filter-dd="topic">
-            <button type="button" id="topicFilterBtn" onclick="toggleFilterDropdown('topic')" class="filter-dd-btn px-3.5 py-2 rounded-xl text-sm font-semibold bg-white text-slate-800 border border-slate-300 hover:border-slate-400 shadow-sm transition flex items-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed">
-              <span id="topicFilterLabel">Topics: none</span><svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg>
+            <button type="button" id="topicFilterBtn" style="width:17rem;max-width:calc(100vw - 2.5rem);justify-content:space-between" onclick="toggleFilterDropdown('topic')" class="filter-dd-btn px-3.5 py-2 rounded-xl text-sm font-semibold bg-white text-slate-800 border border-slate-300 hover:border-slate-400 shadow-sm transition flex items-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed">
+              <span id="topicFilterLabel" style="overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-width:0;text-align:left">Topics: none</span><svg class="w-4 h-4 text-slate-500" style="flex-shrink:0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg>
             </button>
             <div id="topicFilterPanel" class="hidden absolute left-0 bg-white border border-slate-200 rounded-xl shadow-lg p-2" style="z-index:40;margin-top:6px;width:26rem;max-width:90vw;max-height:28rem;overflow-y:auto"></div>
           </div>
@@ -1372,6 +1372,7 @@ img,video{max-width:100%;height:auto}
       const firstUnit = [...filterUnits][0] || "", firstTopic = ([...filterTopics][0] || "").replace(/^Unit \d+:\s*/, "");
       document.getElementById("unitFilterLabel").textContent = "Units: " + lbl(filterUnits.size, firstUnit.replace(/^(Unit \d+):.*/, "$1"), "selected");
       document.getElementById("topicFilterLabel").textContent = "Topics: " + lbl(filterTopics.size, firstTopic, "selected");
+      ["unitFilterLabel", "topicFilterLabel"].forEach(id => { const e = document.getElementById(id); if (e) e.title = e.textContent; });
       document.getElementById("filterAllCount").textContent = "(" + questionLibrary.length + ")";
       const allBox = document.getElementById("filterAllCheckbox"); if (allBox) allBox.checked = filterAll;
       ["unitFilterBtn", "topicFilterBtn"].forEach(id => { const b = document.getElementById(id); if (b) { b.disabled = filterAll; b.title = filterAll ? "Uncheck \u201cAll Questions\u201d to filter by unit or topic" : ""; } });
@@ -2907,7 +2908,7 @@ img,video{max-width:100%;height:auto}
     requestAnimationFrame(frame);
     }
     
-    const APP_VERSION = "v72";
+    const APP_VERSION = "v73";
     const STUDIO_BADGE = "Teacher Studio \u00b7 " + APP_VERSION;
     let appMode = null;                       // "physics" | "fbd" | "both"
     let fbdStash = null;   // FBD choices from a loaded recipe, kept even while the FBD section is switched off

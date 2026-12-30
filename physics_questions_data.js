@@ -8483,7 +8483,7 @@ enWagon: (v) => { const th = v.th * Math.PI / 180, Lh = 70, hx = 180 + Lh * Math
       + ar(70, 136, 26, 136, R) + tx(48, 126, `${f(v.F, 2)} N`, R, "middle", 11) + ln(330, 100, 330, 150, S, 1.5, "5 4") + dim(105, 172, 330, 172, `${f(v.d, 2)} m`, 218, 168) + tx(330, 92, "speed = ?", K, "middle", 12)),
 
     enPelican: (v) => svg(235, `<ellipse cx="80" cy="52" rx="24" ry="9" fill="#fff" stroke="${T}" stroke-width="2.5"/>` + `<path d="M 60 50 L 46 46 L 50 54 Z" fill="#fff" stroke="${T}" stroke-width="2"/>` + `<path d="M 70 46 Q 74 16 98 20 Q 88 32 88 46 Z" fill="#e2e8f0" stroke="${T}" stroke-width="2"/>` + circ(108, 44, 7, "#fff", T, 2.5) + `<path d="M 114 42 L 142 47 L 114 50 Z" fill="#fde68a" stroke="${O}" stroke-width="2"/>`
-      + ar(150, 36, 210, 36, G) + tx(214, 40, `${f(v.v0, 2)} m/s`, G, "start", 12) + `<ellipse cx="96" cy="74" rx="9" ry="5" fill="#cbd5e1" stroke="${T}" stroke-width="2"/>`
+      + ar(150, 36, 210, 36, G) + tx(214, 40, `${f(v.v0, 2)} m/s`, G, "start", 12) + `<g transform="translate(100 74) scale(1.5) translate(-100 -74)">` + `<path d="M 84 74 Q 94 64 108 72 L 116 66 L 114 74 L 116 82 L 108 76 Q 94 84 84 74 Z" fill="#cbd5e1" stroke="${T}" stroke-width="2"/>` + `<path d="M 94 69 Q 98 64 102 69" fill="none" stroke="${T}" stroke-width="1.5"/>` + dot(89, 72, T).replace(/r="[^"]*"/, 'r="1.8"') + `</g>`
       + `<path d="M 96 82 Q 180 92 230 196" fill="none" stroke="${S}" stroke-width="2" stroke-dasharray="6 5"/>` + `<rect x="20" y="196" width="405" height="18" fill="#bfdbfe" stroke="none"/>` + ln(20, 196, 425, 196, A, 2.5)
       + ln(40, 74, 86, 74, S, 1, "3 3") + dim(46, 74, 46, 196, `${f(v.h, 1)} m`, 52, 140, "start") + tx(240, 186, "speed = ?", K, "start", 12)),
 
@@ -8514,10 +8514,10 @@ enCrateIncline: (v) => { const th = v.th, r = th * Math.PI / 180, Xa = 120, drop
       + `<path d="M ${px - L} ${py} A ${L} ${L} 0 0 0 ${px} ${py + L}" fill="none" stroke="${S}" stroke-width="1.5" stroke-dasharray="5 4"/>` + ln(px, py, px, py + L, T, 1.5, "4 3") + circ(px, py + L, 10, "none", A, 2, "4 3")
       + tx(px - L / 2, py - 2 + 18, `${f(v.L, 1)} m`, K, "middle", 12) + tx(px + 18, py + L + 4, "v = ?", K, "start", 12) + lb(260, 90, "released from rest")); },
 
-    enThrowUp: (v) => { const g = 210, top = 30, ymax = v.h0 + v.v * v.v / (2 * G_ACCEL), sc = (g - top) / ymax, y = (h) => g - h * sc, ht = v.h0 + v.v * v.t - 0.5 * G_ACCEL * v.t * v.t;
-      return svg(235, grd(20, 420, g) + man(120, g, A) + ln(132, y(v.h0) + 4, 150, y(v.h0), A, 3) + circ(156, y(v.h0), 7, "#fecaca", R, 2.5) + ar(170, y(v.h0), 170, y(v.h0) - 46, G) + tx(178, y(v.h0) - 26, `${f(v.v, 1)} m/s`, G, "start", 12)
-        + ln(156, y(v.h0) - 10, 156, top, S, 1.5, "5 4") + circ(156, y(ht), 7, "none", R, 2, "4 3") + tx(170, y(ht) + 4, `after ${f(v.t, 2)} s`, K, "start", 11)
-        + ln(60, y(v.h0), 148, y(v.h0), S, 1, "3 3") + dim(70, g, 70, y(v.h0), `${f(v.h0, 2)} m`, 64, (g + y(v.h0)) / 2 + 4, "end") + lbs(270, 60, [`mass: ${f(v.m, 2)} kg`, "PE from the ground = ?"])); },
+enThrowUp: (v) => { const g = 210, top = 30, hy = g - 34, ymax = v.h0 + v.v * v.v / (2 * G_ACCEL), y = (h) => hy - (h - v.h0) * (hy - top) / (ymax - v.h0), ht = v.h0 + v.v * v.t - 0.5 * G_ACCEL * v.t * v.t, bx0 = 140;
+      return svg(235, grd(20, 420, g) + man(120, g, A) + circ(bx0, hy, 7, "#fecaca", R, 2.5) + ar(158, hy, 158, hy - 46, G) + tx(166, hy - 26, `${f(v.v, 1)} m/s`, G, "start", 12)
+        + ln(bx0, hy - 10, bx0, top, S, 1.5, "5 4") + circ(bx0, y(ht), 7, "none", R, 2, "4 3") + tx(154, y(ht) + 4, `after ${f(v.t, 2)} s`, K, "start", 11)
+        + ln(60, hy, 104, hy, S, 1, "3 3") + dim(70, g, 70, hy, `${f(v.h0, 2)} m`, 64, (g + hy) / 2 + 4, "end") + lbs(270, 60, [`mass: ${f(v.m, 2)} kg`, "PE from the ground = ?"])); },
 
     enStep: (v) => svg(210, grd(20, 420, 180) + `<rect x="60" y="150" width="140" height="30" fill="#e2e8f0" stroke="${T}" stroke-width="2.5"/>` + man(150, 150, A) + `<path d="M 166 110 Q 220 90 250 176" fill="none" stroke="${S}" stroke-width="2" stroke-dasharray="6 5"/>` + man(270, 180, A)
       + ln(200, 150, 240, 150, S, 1, "3 3") + dim(230, 150, 230, 180, "", 0, 0) + tx(204, 172, `${f(v.h, 1)} cm`, K, "end", 12) + lbs(300, 50, [`child: ${f(v.m, 1)} kg`, "&Delta;PE = ?"])),

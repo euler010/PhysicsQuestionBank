@@ -1,6 +1,6 @@
 // ============================================================================
 // PHYSICS QUESTION LIBRARY DATA (physics_questions_data.js)
-// 256 questions, plus the code that draws their diagrams.
+// 266 questions, plus the code that draws their diagrams.
 // Loaded by the Library App via <script src=".../physics_questions_data.js">
 //
 // What is in this file, top to bottom:
@@ -8068,7 +8068,7 @@ const DIAGRAM_DRAWERS = {
     DIAGRAM_DRAWERS.hillRider = new Function("return " + hm.slice(0, at) + "\n    v = { v: Number(v.v).toFixed(2), m: Number(v.m).toFixed(1), r: Number(v.r).toFixed(2) };" + hm.slice(at).replace("(bike + rider)", "(rider)") + ";")();
   }
 })();
-// 3c. Diagrams for the work, energy and power questions (WEP-01 to WEP-83, and the spring-force questions), added December 2026.
+// 3c. Diagrams for the work, energy and power questions (WEP-01 to WEP-93, and the spring-force questions), added December 2026.
 // They use the same drawing helpers and textbook look as the November diagrams, plus a few extra helpers (springs, dimension lines, cars).
 (function () {
   function __wepKit() {
@@ -8474,6 +8474,53 @@ enWagon: (v) => { const th = v.th * Math.PI / 180, Lh = 70, hx = 180 + Lh * Math
 
     enSlider: (v) => svg(190, grd(20, 420, 150) + ln(165, 140, 202, 147, A, 3) + ln(165, 140, 198, 136, A, 3) + ln(165, 140, 143, 120, A, 3) + `<circle cx="136" cy="112" r="8" fill="${B}" stroke="${A}" stroke-width="2.5"/>` + ln(150, 126, 132, 146, A, 3) + ln(150, 126, 160, 106, A, 3) + ar(220, 100, 290, 100, G) + tx(255, 88, `${f(v.v, 1)} m/s`, G, "middle", 12) + ar(130, 140, 70, 140, R) + tx(100, 130, `${f(v.f, 0)} N`, R, "middle", 12)
       + dim(130, 172, 130 + v.d * 60, 172, `${f(v.d, 1)} m`, 130 + v.d * 30, 168) + lb(300, 40, `player: ${f(v.m, 1)} kg`)),
+
+    enDiver: (v) => svg(235, `<path d="M 20 60 L 120 60 L 126 90 L 112 130 L 124 175 L 116 214 L 20 214 Z" fill="#e2e8f0" stroke="${T}" stroke-width="2.5"/>` + `<rect x="116" y="196" width="310" height="18" fill="#bfdbfe" stroke="none"/>` + ln(116, 196, 425, 196, A, 2.5)
+      + man(96, 60, A) + ar(104, 40, 144, 40, G) + tx(150, 44, "v = ?", G, "start", 12) + `<path d="M 120 58 Q 210 60 260 196" fill="none" stroke="${S}" stroke-width="2" stroke-dasharray="6 5"/>`
+      + ln(130, 60, 330, 60, S, 1, "3 3") + dim(320, 60, 320, 196, `${f(v.h, 1)} m`, 326, 132, "start") + ar(262, 170, 272, 200, G) + tx(280, 186, `${f(v.v, 1)} m/s`, G, "start", 12)),
+
+    enBlockOppose: (v) => svg(190, grd(20, 420, 150) + bx(70, 100, 70, 50, A, "#bfdbfe", `${f(v.m, 2)} kg`) + ar(146, 116, 216, 116, G) + tx(181, 104, `${f(v.v, 2)} m/s east`, G, "middle", 12)
+      + ar(70, 136, 26, 136, R) + tx(48, 126, `${f(v.F, 2)} N`, R, "middle", 11) + ln(330, 100, 330, 150, S, 1.5, "5 4") + dim(105, 172, 330, 172, `${f(v.d, 2)} m`, 218, 168) + tx(330, 92, "speed = ?", K, "middle", 12)),
+
+    enPelican: (v) => svg(235, `<ellipse cx="80" cy="52" rx="24" ry="9" fill="#fff" stroke="${T}" stroke-width="2.5"/>` + `<path d="M 60 50 L 46 46 L 50 54 Z" fill="#fff" stroke="${T}" stroke-width="2"/>` + `<path d="M 70 46 Q 74 16 98 20 Q 88 32 88 46 Z" fill="#e2e8f0" stroke="${T}" stroke-width="2"/>` + circ(108, 44, 7, "#fff", T, 2.5) + `<path d="M 114 42 L 142 47 L 114 50 Z" fill="#fde68a" stroke="${O}" stroke-width="2"/>`
+      + ar(150, 36, 210, 36, G) + tx(214, 40, `${f(v.v0, 2)} m/s`, G, "start", 12) + `<ellipse cx="96" cy="74" rx="9" ry="5" fill="#cbd5e1" stroke="${T}" stroke-width="2"/>`
+      + `<path d="M 96 82 Q 180 92 230 196" fill="none" stroke="${S}" stroke-width="2" stroke-dasharray="6 5"/>` + `<rect x="20" y="196" width="405" height="18" fill="#bfdbfe" stroke="none"/>` + ln(20, 196, 425, 196, A, 2.5)
+      + ln(40, 74, 86, 74, S, 1, "3 3") + dim(46, 74, 46, 196, `${f(v.h, 1)} m`, 52, 140, "start") + tx(240, 186, "speed = ?", K, "start", 12)),
+
+enCrateIncline: (v) => { const th = v.th, r = th * Math.PI / 180, Xa = 120, drop = Math.min(140, 300 * Math.tan(r)), topY = 214 - drop, Xb = Xa + drop / Math.tan(r), dir = [Math.cos(r), Math.sin(r)], nrm = [Math.sin(r), -Math.cos(r)];
+      const C = [Xa + 120 * dir[0], topY + 120 * dir[1]], Q = [C[0] - 22 * dir[0] + 20 * nrm[0], C[1] - 22 * dir[1] + 20 * nrm[1]], hx = 92, hy = Q[1] - (Q[0] - hx) * Math.tan(r);
+      return svg(235, `<polygon points="20,${topY.toFixed(1)} ${Xa},${topY.toFixed(1)} ${Xb.toFixed(1)},214 20,214" fill="#e2e8f0" stroke="${T}" stroke-width="2.5"/>`
+        + `<circle cx="70" cy="${topY - 48}" r="8" fill="${B}" stroke="${A}" stroke-width="2.5"/>` + ln(70, topY - 40, 70, topY - 18, A, 3) + ln(70, topY - 18, 62, topY, A, 3) + ln(70, topY - 18, 78, topY, A, 3) + ln(70, topY - 34, hx, hy, A, 3)
+        + ln(hx, hy, Q[0], Q[1], T, 2) + `<g transform="rotate(${th} ${C[0].toFixed(1)} ${C[1].toFixed(1)})">${bx(C[0] - 22, C[1] - 40, 44, 40, "#92400e", "#fde68a", `${f(v.m, 1)} kg`, 10)}</g>`
+        + arc(Xb, 214, 60, 180 - th, 180, P) + tx(Xb - 66, 206, `${f(v.th, 1)}&deg;`, P, "end", 12)
+        + lbs(300, 30, [`pulled ${f(v.L, 1)} m up`, `&mu;${sb("k")} = ${f(v.mu, 2)}`, "constant speed"])); },
+
+    enPendAngle: (v) => { const L = 170, px = 150, py = 24, a = v.th * Math.PI / 180, b = v.th2 * Math.PI / 180, bx0 = px + L * Math.sin(a), by0 = py + L * Math.cos(a), bx1 = px - L * Math.sin(b), by1 = py + L * Math.cos(b);
+      return svg(235, `<rect x="60" y="10" width="200" height="14" fill="#e2e8f0" stroke="none"/>` + ln(60, 24, 260, 24, T, 2.5) + ln(px, py, px, py + L + 10, S, 1.5, "5 4") + ln(px, py, bx0, by0, T, 2) + circ(bx0, by0, 11, "#bfdbfe", A, 2.5)
+        + ln(px, py, bx1, by1, T, 1.5, "4 3") + circ(bx1, by1, 11, "none", A, 2, "4 3") + `<path d="M ${bx0} ${by0} A ${L} ${L} 0 0 1 ${bx1} ${by1}" fill="none" stroke="${S}" stroke-width="1.5" stroke-dasharray="5 4"/>`
+        + arc(px, py, 46, -90, -90 + v.th, P) + tx(px + 12, py + 62, `${f(v.th, 1)}&deg;`, P, "start", 11) + arc(px, py, 64, -90 - v.th2, -90, P) + tx(px - 14, py + 80, `${f(v.th2, 1)}&deg;`, P, "end", 11)
+        + tx(px + L * Math.sin(a) / 2 + 12, py + L * Math.cos(a) / 2, `L = ${f(v.L, 2)} m`, K, "start", 12) + ln(bx0 + 14, by0, 300, by0, S, 1, "3 3") + ln(px + 10, py + L, 300, py + L, S, 1, "3 3")
+        + dim(292, py + L, 292, by0, "h", 298, (py + L + by0) / 2 + 5, "start") + lb(296, 150, "released from rest")); },
+
+    enTruck: (v) => svg(190, grd(20, 420, 150) + `<path d="M 130 141 L 130 108 L 196 108 L 206 88 L 246 88 L 262 108 L 284 112 L 284 141 Z" fill="#bfdbfe" stroke="${A}" stroke-width="2.5"/>` + ln(196, 108, 196, 141, A, 2)
+      + circ(160, 141, 10, "#fff", T, 2.5) + circ(254, 141, 10, "#fff", T, 2.5) + ar(290, 112, 360, 112, G) + tx(325, 100, `${f(v.F, 1)} kN`, G, "middle", 12) + ar(124, 120, 64, 120, R) + tx(94, 108, `${f(v.R, 1)} kN`, R, "middle", 12)
+      + lbs(20, 30, [`truck: ${v.m.toLocaleString()} kg, from rest`, `distance to reach ${f(v.v, 1)} m/s = ?`])),
+
+    enCyclist: (v) => svg(200, grd(20, 420, 170) + circ(130, 142, 26, "none", T, 2.5) + circ(230, 142, 26, "none", T, 2.5) + ln(130, 142, 170, 142, T, 2.5) + ln(170, 142, 200, 104, T, 2.5) + ln(130, 142, 160, 104, T, 2.5) + ln(160, 104, 200, 104, T, 2.5) + ln(200, 104, 230, 142, T, 2.5) + ln(200, 104, 204, 94, T, 2.5)
+      + ln(160, 104, 158, 98, T, 2.5) + ln(150, 98, 166, 98, T, 3) + `<circle cx="186" cy="48" r="8" fill="${B}" stroke="${R}" stroke-width="2.5"/>` + ln(182, 56, 162, 96, R, 3) + ln(176, 66, 204, 94, R, 3) + ln(162, 96, 176, 118, R, 3) + ln(176, 118, 170, 142, R, 3)
+      + ar(262, 100, 332, 100, G) + tx(297, 88, `${f(v.v, 1)} m/s`, G, "middle", 12) + lbs(270, 140, [`power: ${f(v.P, 1)} W`, "force = ?"])),
+
+    enPendHoriz: (v) => { const L = 160, px = 200, py = 26; return svg(220, `<rect x="100" y="12" width="200" height="14" fill="#e2e8f0" stroke="none"/>` + ln(100, 26, 300, 26, T, 2.5) + dot(px, py, T) + ln(px, py, px - L, py, T, 2) + circ(px - L, py, 10, "#bfdbfe", A, 2.5)
+      + `<path d="M ${px - L} ${py} A ${L} ${L} 0 0 0 ${px} ${py + L}" fill="none" stroke="${S}" stroke-width="1.5" stroke-dasharray="5 4"/>` + ln(px, py, px, py + L, T, 1.5, "4 3") + circ(px, py + L, 10, "none", A, 2, "4 3")
+      + tx(px - L / 2, py - 2 + 18, `${f(v.L, 1)} m`, K, "middle", 12) + tx(px + 18, py + L + 4, "v = ?", K, "start", 12) + lb(260, 90, "released from rest")); },
+
+    enThrowUp: (v) => { const g = 210, top = 30, ymax = v.h0 + v.v * v.v / (2 * G_ACCEL), sc = (g - top) / ymax, y = (h) => g - h * sc, ht = v.h0 + v.v * v.t - 0.5 * G_ACCEL * v.t * v.t;
+      return svg(235, grd(20, 420, g) + man(120, g, A) + ln(132, y(v.h0) + 4, 150, y(v.h0), A, 3) + circ(156, y(v.h0), 7, "#fecaca", R, 2.5) + ar(170, y(v.h0), 170, y(v.h0) - 46, G) + tx(178, y(v.h0) - 26, `${f(v.v, 1)} m/s`, G, "start", 12)
+        + ln(156, y(v.h0) - 10, 156, top, S, 1.5, "5 4") + circ(156, y(ht), 7, "none", R, 2, "4 3") + tx(170, y(ht) + 4, `after ${f(v.t, 2)} s`, K, "start", 11)
+        + ln(60, y(v.h0), 148, y(v.h0), S, 1, "3 3") + dim(70, g, 70, y(v.h0), `${f(v.h0, 2)} m`, 64, (g + y(v.h0)) / 2 + 4, "end") + lbs(270, 60, [`mass: ${f(v.m, 2)} kg`, "PE from the ground = ?"])); },
+
+    enStep: (v) => svg(210, grd(20, 420, 180) + `<rect x="60" y="150" width="140" height="30" fill="#e2e8f0" stroke="${T}" stroke-width="2.5"/>` + man(150, 150, A) + `<path d="M 166 110 Q 220 90 250 176" fill="none" stroke="${S}" stroke-width="2" stroke-dasharray="6 5"/>` + man(270, 180, A)
+      + ln(200, 150, 240, 150, S, 1, "3 3") + dim(230, 150, 230, 180, "", 0, 0) + tx(204, 172, `${f(v.h, 1)} cm`, K, "end", 12) + lbs(300, 50, [`child: ${f(v.m, 1)} kg`, "&Delta;PE = ?"])),
 
   };
   const kit = __wepKit.toString(), kitBody = kit.slice(kit.indexOf("{") + 1, kit.lastIndexOf("}"));
@@ -12342,6 +12389,26 @@ const PHYSICS_QUESTIONS = [
           `<em>W</em> = <em>T</em><em>d</em> cos &theta; = ${v.T} &times; ${(v.v * v.t).toFixed(2)} &times; cos ${v.th}&deg; = <strong>${ans.toFixed(0)} J</strong>.`) }]
   },
   {
+    id: "WEP-87", docNum: "Energy #87", title: "Work Done Pulling a Crate Up an Incline (4 Parts)",
+    unitTag: "Unit 3: Work, Energy, and Power", topic: "Unit 3: Work", diagram: "enCrateIncline",
+    baseVars: { m: 35.0, L: 12.0, th: 32.0, mu: 0.25 },
+    randomize: (b) => ({ m: rnd(b.m, 0.20, 1), L: rnd(b.L, 0.20, 1), th: rnd(b.th, 0.15, 1), mu: rnd(b.mu, 0.20, 2) }),
+    renderPrompt: (v) => `A man pulls ${/^(8|11(\.|,|$)|18(\.|,|$))/.test(String(v.m.toFixed(1))) ? "an" : "a"} <strong>${v.m.toFixed(1)}-kg</strong> crate up ${/^(8|11(\.|,|$)|18(\.|,|$))/.test(String(v.L.toFixed(1))) ? "an" : "a"} <strong>${v.L.toFixed(1)}-m</strong> long <strong>${v.th.toFixed(1)}&deg;</strong> incline (parallel to the incline) at a constant speed. The coefficient of kinetic friction between the crate and the surface is <strong>${v.mu.toFixed(2)}</strong>.<br/><strong>a.</strong> How much work does gravity do on the crate as it moves up the hill?<br/><strong>b.</strong> How much work does the force of friction do on the crate?<br/><strong>c.</strong> How much work does the man do as he pulls the crate up the hill?<br/><strong>d.</strong> How much work does the normal force do on the crate?`,
+    parts: [
+      { label: "a. Work done by gravity (W<sub>g</sub>)", unit: "J", solve: (v) => -v.m * G_ACCEL * Math.sin(v.th * DEG2RAD) * v.L, steps: (v, ans) => guidedSteps(
+          `The part of gravity along the incline is <em>m</em><em>g</em> sin &theta; = ${v.m} &times; 9.80 &times; sin ${v.th}&deg; = ${(v.m * G_ACCEL * Math.sin(v.th * DEG2RAD)).toFixed(1)} N, pointing down the hill, opposite the motion.`,
+          `<em>W</em><sub>g</sub> = &minus;(${(v.m * G_ACCEL * Math.sin(v.th * DEG2RAD)).toFixed(1)} N)(${v.L} m) = <strong>${ans.toFixed(0)} J</strong>.`) },
+      { label: "b. Work done by friction (W<sub>f</sub>)", unit: "J", solve: (v) => -v.mu * v.m * G_ACCEL * Math.cos(v.th * DEG2RAD) * v.L, steps: (v, ans) => guidedSteps(
+          `The rope is parallel to the incline, so the normal force is <em>m</em><em>g</em> cos &theta; = ${(v.m * G_ACCEL * Math.cos(v.th * DEG2RAD)).toFixed(1)} N, and kinetic friction is &mu;<sub>k</sub><em>F</em><sub>N</sub> = ${(v.mu * v.m * G_ACCEL * Math.cos(v.th * DEG2RAD)).toFixed(1)} N, pointing down the hill.`,
+          `<em>W</em><sub>f</sub> = &minus;(${(v.mu * v.m * G_ACCEL * Math.cos(v.th * DEG2RAD)).toFixed(1)} N)(${v.L} m) = <strong>${ans.toFixed(0)} J</strong>.`) },
+      { label: "c. Work done by the man (W<sub>man</sub>)", unit: "J", solve: (v) => v.m * G_ACCEL * (Math.sin(v.th * DEG2RAD) + v.mu * Math.cos(v.th * DEG2RAD)) * v.L, steps: (v, ans) => guidedSteps(
+          `At constant speed the net work is zero, so the man's work cancels the work done by gravity and friction: <em>W</em><sub>man</sub> = &minus;(<em>W</em><sub>g</sub> + <em>W</em><sub>f</sub>).`,
+          `<em>W</em><sub>man</sub> = (${(v.m * G_ACCEL * Math.sin(v.th * DEG2RAD)).toFixed(1)} + ${(v.mu * v.m * G_ACCEL * Math.cos(v.th * DEG2RAD)).toFixed(1)}) N &times; ${v.L} m = <strong>${ans.toFixed(0)} J</strong>.`) },
+      { label: "d. Work done by the normal force (W<sub>N</sub>)", unit: "J", solve: (v) => 0, steps: (v, ans) => guidedSteps(
+          `The normal force is perpendicular to the incline, and the crate moves along it, so the angle between them is 90&deg;: <em>W</em><sub>N</sub> = <strong>0 J</strong>.`) }
+    ]
+  },
+  {
     id: "WEP-11", docNum: "Energy #11", title: "Net Work on an Accelerating Box",
     unitTag: "Unit 3: Work, Energy, and Power", topic: "Unit 3: Kinetic Energy and the Work-Energy Theorem", diagram: "enBoxPush",
     baseVars: { m: 6.3, a: 2.6, t: 5.9 },
@@ -12526,6 +12593,27 @@ const PHYSICS_QUESTIONS = [
     parts: [{ label: "Speed after sliding (v)", unit: "m/s", solve: (v) => Math.sqrt(v.v * v.v - 2 * v.f * v.d / v.m), steps: (v, ans) => guidedSteps(
           `Friction does negative work &minus;<em>f</em><em>d</em> = &minus;${v.f} &times; ${v.d} = &minus;${(v.f * v.d).toFixed(0)} J, which comes out of his kinetic energy, &frac12;(${v.m})(${v.v})&sup2; = ${(0.5 * v.m * v.v * v.v).toFixed(0)} J.`,
           `&frac12;<em>m</em><em>v</em>&sup2; = ${(0.5 * v.m * v.v * v.v).toFixed(0)} &minus; ${(v.f * v.d).toFixed(0)}, so <em>v</em> = &radic;(${v.v}&sup2; &minus; 2 &times; ${(v.f * v.d).toFixed(0)} / ${v.m}) = <strong>${ans.toFixed(2)} m/s</strong>.`) }]
+  },
+  {
+    id: "WEP-85", docNum: "Energy #85", title: "Mass Slowed by an Opposing Force",
+    unitTag: "Unit 3: Work, Energy, and Power", topic: "Unit 3: Kinetic Energy and the Work-Energy Theorem", diagram: "enBlockOppose",
+    baseVars: { m: 9.30, v: 5.80, F: 8.70, d: 6.10 },
+    randomize: (b) => ({ m: rnd(b.m, 0.15, 2), v: rnd(b.v, 0.15, 2), F: rnd(b.F, 0.15, 2), d: rnd(b.d, 0.15, 2) }),
+    renderPrompt: (v) => `${/^(8|11(\.|,|$)|18(\.|,|$))/.test(String(v.m.toFixed(2))) ? "An" : "A"} <strong>${v.m.toFixed(2)}-kg</strong> mass is moving with a velocity of <strong>${v.v.toFixed(2)} m/s</strong> east. A force of <strong>${v.F.toFixed(2)} N</strong> opposes its motion. Use an energy approach to find the mass&rsquo;s speed after traveling <strong>${v.d.toFixed(2)} meters</strong>.`,
+    parts: [{ label: "Speed after traveling (v)", unit: "m/s", solve: (v) => Math.sqrt(v.v * v.v - 2 * v.F * v.d / v.m), steps: (v, ans) => guidedSteps(
+          `The opposing force does negative work: <em>W</em> = &minus;<em>F</em><em>d</em> = &minus;${v.F} &times; ${v.d} = &minus;${(v.F * v.d).toFixed(2)} J.`,
+          `Work-energy theorem: &frac12;<em>m</em><em>v</em>&sup2; = &frac12;<em>m</em><em>v</em><sub>0</sub>&sup2; &minus; <em>F</em><em>d</em> = ${(0.5 * v.m * v.v * v.v).toFixed(2)} &minus; ${(v.F * v.d).toFixed(2)} = ${(0.5 * v.m * v.v * v.v - v.F * v.d).toFixed(2)} J.`,
+          `<em>v</em> = &radic;(2 &times; ${(0.5 * v.m * v.v * v.v - v.F * v.d).toFixed(2)} / ${v.m}) = <strong>${ans.toFixed(2)} m/s</strong>.`) }]
+  },
+  {
+    id: "WEP-89", docNum: "Energy #89", title: "Distance for a Truck to Reach a Speed",
+    unitTag: "Unit 3: Work, Energy, and Power", topic: "Unit 3: Kinetic Energy and the Work-Energy Theorem", diagram: "enTruck",
+    baseVars: { m: 2300, F: 18.7, R: 1.2, v: 23.0 },
+    randomize: (b) => ({ m: Math.round(rnd(b.m, 0.15, 0) / 50) * 50, F: rnd(b.F, 0.15, 1), R: rnd(b.R, 0.25, 1), v: rnd(b.v, 0.15, 1) }),
+    renderPrompt: (v) => `${/^(8|11(\.|,|$)|18(\.|,|$))/.test(String(v.m.toLocaleString())) ? "An" : "A"} <strong>${v.m.toLocaleString()}-kg</strong> truck accelerates from rest on a level road under the actions of two forces. One is a forward force of <strong>${v.F.toFixed(1)} kN</strong> provided by traction between the wheels and the road. The other is ${/^(8|11(\.|,|$)|18(\.|,|$))/.test(String(v.R.toFixed(1))) ? "an" : "a"} <strong>${v.R.toFixed(1)}-kN</strong> resistive force due to various nonconservative forces. Use the work-kinetic energy theorem to determine how far the truck must travel for its speed to reach <strong>${v.v.toFixed(1)} m/s</strong>.`,
+    parts: [{ label: "Distance traveled (d)", unit: "m", solve: (v) => 0.5 * v.m * v.v * v.v / ((v.F - v.R) * 1000), steps: (v, ans) => guidedSteps(
+          `The net force is ${v.F} &minus; ${v.R} = ${(v.F - v.R).toFixed(1)} kN = ${((v.F - v.R) * 1000).toFixed(0)} N, forward. Its work equals the truck's gain in kinetic energy: <em>F</em><sub>net</sub><em>d</em> = &frac12;<em>m</em><em>v</em>&sup2;.`,
+          `<em>d</em> = &frac12;(${v.m})(${v.v})&sup2; / ${((v.F - v.R) * 1000).toFixed(0)} = <strong>${ans.toFixed(1)} m</strong>.`) }]
   },
   {
     id: "WEP-01", docNum: "Energy #1", title: "Mass Dropped onto a Spring",
@@ -12967,6 +13055,73 @@ const PHYSICS_QUESTIONS = [
           `<em>h</em> = (${v.v1}&sup2; &minus; ${v.v2}&sup2;) / (2 &times; 9.80) = <strong>${ans.toFixed(2)} m</strong>.`) }]
   },
   {
+    id: "WEP-84", docNum: "Energy #84", title: "Running Dive off a Cliff",
+    unitTag: "Unit 3: Work, Energy, and Power", topic: "Unit 3: Potential Energy and Conservation of Energy", diagram: "enDiver",
+    baseVars: { h: 13.0, v: 17.0 },
+    randomize: (b) => { const h = rnd(b.h, 0.20, 1); return { h, v: Number(Math.max(rnd(b.v, 0.10, 1), Math.sqrt(2 * G_ACCEL * h + 16)).toFixed(1)) }; },
+    renderPrompt: (v) => `A man is running, and he dives off of a cliff which is <strong>${v.h.toFixed(1)} meters</strong> above the water below. If the man reaches the water with a speed of <strong>${v.v.toFixed(1)} m/s</strong>, how fast was he running before he dove?`,
+    parts: [{ label: "Running speed (v<sub>0</sub>)", unit: "m/s", solve: (v) => Math.sqrt(v.v * v.v - 2 * G_ACCEL * v.h), steps: (v, ans) => guidedSteps(
+          `Energy is conserved from the top of the cliff to the water: &frac12;<em>m</em><em>v</em><sub>0</sub>&sup2; + <em>m</em><em>g</em><em>h</em> = &frac12;<em>m</em><em>v</em>&sup2;. The mass cancels, and the direction he dives does not matter.`,
+          `<em>v</em><sub>0</sub> = &radic;(<em>v</em>&sup2; &minus; 2<em>g</em><em>h</em>) = &radic;(${v.v}&sup2; &minus; 2 &times; 9.80 &times; ${v.h}) = <strong>${ans.toFixed(2)} m/s</strong>.`) }]
+  },
+  {
+    id: "WEP-86", docNum: "Energy #86", title: "Fish Dropped by a Pelican",
+    unitTag: "Unit 3: Work, Energy, and Power", topic: "Unit 3: Potential Energy and Conservation of Energy", diagram: "enPelican",
+    baseVars: { v0: 5.30, h: 23.0 },
+    randomize: (b) => ({ v0: rnd(b.v0, 0.20, 2), h: rnd(b.h, 0.20, 1) }),
+    renderPrompt: (v) => `A pelican is flying at a constant speed of <strong>${v.v0.toFixed(2)} m/s</strong>. The pelican drops a fish from a height of <strong>${v.h.toFixed(1)} meters</strong>. What is the fish&rsquo;s speed when it reaches the water below?`,
+    parts: [{ label: "Speed at the water (v)", unit: "m/s", solve: (v) => Math.sqrt(v.v0 * v.v0 + 2 * G_ACCEL * v.h), steps: (v, ans) => guidedSteps(
+          `When it is dropped, the fish keeps the pelican's speed, ${v.v0} m/s. Energy from the drop to the water: &frac12;<em>m</em><em>v</em><sub>0</sub>&sup2; + <em>m</em><em>g</em><em>h</em> = &frac12;<em>m</em><em>v</em>&sup2;.`,
+          `<em>v</em> = &radic;(${v.v0}&sup2; + 2 &times; 9.80 &times; ${v.h}) = <strong>${ans.toFixed(2)} m/s</strong>.`) }]
+  },
+  {
+    id: "WEP-88", docNum: "Energy #88", title: "Pendulum Released from an Angle (3 Parts)",
+    unitTag: "Unit 3: Work, Energy, and Power", topic: "Unit 3: Potential Energy and Conservation of Energy", diagram: "enPendAngle",
+    baseVars: { th: 27.0, L: 1.20, th2: 10.0 },
+    randomize: (b) => ({ th: rnd(b.th, 0.20, 1), L: rnd(b.L, 0.20, 2), th2: rnd(b.th2, 0.30, 1) }),
+    renderPrompt: (v) => `The mass pictured below is released from rest at an initial angle of <strong>${v.th.toFixed(1)}&deg;</strong>. The length of the string the mass is hanging from is <em>L</em> = <strong>${v.L.toFixed(2)} m</strong>.<br/><strong>a.</strong> How high is the mass above its lowest point when it is released?<br/><strong>b.</strong> How fast is the mass moving at its lowest point?<br/><strong>c.</strong> How fast is the mass moving after it passes its lowest point and the string forms ${/^(8|11(\.|,|$)|18(\.|,|$))/.test(String(v.th2.toFixed(1))) ? "an" : "a"} <strong>${v.th2.toFixed(1)}&deg;</strong> angle with the vertical on the other side?`,
+    parts: [
+      { label: "a. Starting height above the lowest point (h)", unit: "m", solve: (v) => v.L * (1 - Math.cos(v.th * DEG2RAD)), steps: (v, ans) => guidedSteps(
+          `The mass is <em>L</em> cos &theta; below the pivot, while its lowest point is <em>L</em> below it. So <em>h</em> = <em>L</em> &minus; <em>L</em> cos &theta; = <em>L</em>(1 &minus; cos &theta;).`,
+          `<em>h</em> = ${v.L} &times; (1 &minus; cos ${v.th}&deg;) = <strong>${ans.toFixed(4)} m</strong>.`) },
+      { label: "b. Speed at the lowest point (v)", unit: "m/s", solve: (v) => Math.sqrt(2 * G_ACCEL * v.L * (1 - Math.cos(v.th * DEG2RAD))), steps: (v, ans) => guidedSteps(
+          `<em>m</em><em>g</em><em>h</em> = &frac12;<em>m</em><em>v</em>&sup2;, so <em>v</em> = &radic;(2<em>g</em><em>h</em>) = &radic;(2 &times; 9.80 &times; ${(v.L * (1 - Math.cos(v.th * DEG2RAD))).toFixed(4)}) = <strong>${ans.toFixed(3)} m/s</strong>.`) },
+      { label: "c. Speed at the angle on the other side (v)", unit: "m/s", solve: (v) => Math.sqrt(2 * G_ACCEL * v.L * (Math.cos(v.th2 * DEG2RAD) - Math.cos(v.th * DEG2RAD))), steps: (v, ans) => { const h2 = v.L * (1 - Math.cos(v.th2 * DEG2RAD)); return guidedSteps(
+          `At ${v.th2}&deg; the mass is <em>L</em>(1 &minus; cos ${v.th2}&deg;) = ${h2.toFixed(4)} m above the lowest point, so it has dropped ${(v.L * (1 - Math.cos(v.th * DEG2RAD))).toFixed(4)} &minus; ${h2.toFixed(4)} = ${(v.L * (Math.cos(v.th2 * DEG2RAD) - Math.cos(v.th * DEG2RAD))).toFixed(4)} m from where it started.`,
+          `<em>v</em> = &radic;(2 &times; 9.80 &times; ${(v.L * (Math.cos(v.th2 * DEG2RAD) - Math.cos(v.th * DEG2RAD))).toFixed(4)}) = <strong>${ans.toFixed(3)} m/s</strong>.`); } }
+    ]
+  },
+  {
+    id: "WEP-91", docNum: "Energy #91", title: "Simple Pendulum Released from Horizontal",
+    unitTag: "Unit 3: Work, Energy, and Power", topic: "Unit 3: Potential Energy and Conservation of Energy", diagram: "enPendHoriz",
+    baseVars: { L: 1.3 },
+    randomize: (b) => ({ L: rnd(b.L, 0.30, 1) }),
+    renderPrompt: (v) => `A simple pendulum consists of a mass attached to the end of ${/^(8|11(\.|,|$)|18(\.|,|$))/.test(String(v.L.toFixed(1))) ? "an" : "a"} <strong>${v.L.toFixed(1)}-m</strong> string. If the mass is held out horizontally, and then released from rest, what will its speed be at the bottom?`,
+    parts: [{ label: "Speed at the bottom (v)", unit: "m/s", solve: (v) => Math.sqrt(2 * G_ACCEL * v.L), steps: (v, ans) => guidedSteps(
+          `Held out horizontally, the mass is a full string length, ${v.L} m, above the bottom of its swing.`,
+          `<em>m</em><em>g</em><em>L</em> = &frac12;<em>m</em><em>v</em>&sup2;, so <em>v</em> = &radic;(2 &times; 9.80 &times; ${v.L}) = <strong>${ans.toFixed(2)} m/s</strong>.`) }]
+  },
+  {
+    id: "WEP-92", docNum: "Energy #92", title: "Potential Energy of a Thrown Mass After a Time",
+    unitTag: "Unit 3: Work, Energy, and Power", topic: "Unit 3: Potential Energy and Conservation of Energy", diagram: "enThrowUp",
+    baseVars: { m: 6.00, v: 15.0, h0: 1.10, t: 1.50 },
+    randomize: (b) => ({ m: rnd(b.m, 0.20, 2), v: rnd(b.v, 0.15, 1), h0: rnd(b.h0, 0.20, 2), t: rnd(b.t, 0.20, 2) }),
+    renderPrompt: (v) => `${/^(8|11(\.|,|$)|18(\.|,|$))/.test(String(v.m.toFixed(2))) ? "An" : "A"} <strong>${v.m.toFixed(2)}-kg</strong> mass is thrown upwards with a velocity of <strong>${v.v.toFixed(1)} m/s</strong>. If its initial height is <strong>${v.h0.toFixed(2)} meters</strong>, what will its gravitational potential energy be after <strong>${v.t.toFixed(2)} s</strong>, as measured from ground level?`,
+    parts: [{ label: "Gravitational potential energy (U<sub>g</sub>)", unit: "J", solve: (v) => v.m * G_ACCEL * (v.h0 + v.v * v.t - 0.5 * G_ACCEL * v.t * v.t), steps: (v, ans) => { const y = v.h0 + v.v * v.t - 0.5 * G_ACCEL * v.t * v.t; return guidedSteps(
+          `First find its height after ${v.t} s, with up positive: <em>y</em> = <em>y</em><sub>0</sub> + <em>v</em><sub>0</sub><em>t</em> &minus; &frac12;<em>g</em><em>t</em>&sup2; = ${v.h0} + (${v.v})(${v.t}) &minus; &frac12;(9.80)(${v.t})&sup2; = ${y.toFixed(3)} m.`,
+          `<em>U</em><sub>g</sub> = <em>m</em><em>g</em><em>y</em> = ${v.m} &times; 9.80 &times; ${y.toFixed(3)} = <strong>${ans.toFixed(0)} J</strong>.`); } }]
+  },
+  {
+    id: "WEP-93", docNum: "Energy #93", title: "Change in Potential Energy Jumping off a Step",
+    unitTag: "Unit 3: Work, Energy, and Power", topic: "Unit 3: Potential Energy and Conservation of Energy", diagram: "enStep",
+    baseVars: { m: 54.0, h: 12.0 },
+    randomize: (b) => ({ m: rnd(b.m, 0.20, 1), h: rnd(b.h, 0.25, 1) }),
+    renderPrompt: (v) => `If ${/^(8|11(\.|,|$)|18(\.|,|$))/.test(String(v.m.toFixed(1))) ? "an" : "a"} <strong>${v.m.toFixed(1)}-kg</strong> child jumps off of ${/^(8|11(\.|,|$)|18(\.|,|$))/.test(String(v.h.toFixed(1))) ? "an" : "a"} <strong>${v.h.toFixed(1)}-cm</strong> step, what is his change in potential energy?`,
+    parts: [{ label: "Change in potential energy (&Delta;U<sub>g</sub>)", unit: "J", solve: (v) => -v.m * G_ACCEL * v.h / 100, steps: (v, ans) => guidedSteps(
+          `He ends ${(v.h / 100).toFixed(3)} m lower than he started, so &Delta;<em>h</em> = &minus;${(v.h / 100).toFixed(3)} m.`,
+          `&Delta;<em>U</em><sub>g</sub> = <em>m</em><em>g</em>&Delta;<em>h</em> = ${v.m} &times; 9.80 &times; (&minus;${(v.h / 100).toFixed(3)}) = <strong>${ans.toFixed(1)} J</strong> (negative, because he moves down).`) }]
+  },
+  {
     id: "WEP-42", docNum: "Energy #42", title: "Time for a Motor to Lift a Piano",
     unitTag: "Unit 3: Work, Energy, and Power", topic: "Unit 3: Power", diagram: "enPianoLift",
     baseVars: { P: 3.5, m: 385, h: 16.0 },
@@ -13155,5 +13310,15 @@ const PHYSICS_QUESTIONS = [
     parts: [{ label: "Her power (P)", unit: "hp", solve: (v) => v.F * Math.cos(v.th * DEG2RAD) * v.d / v.t / 746, steps: (v, ans) => { const W = v.F * Math.cos(v.th * DEG2RAD) * v.d; return guidedSteps(
           `Only the horizontal part of her pull does work: <em>W</em> = <em>F</em><em>d</em> cos &theta; = ${v.F} &times; ${v.d} &times; cos ${v.th}&deg; = ${W.toFixed(0)} J.`,
           `<em>P</em> = <em>W</em> / <em>t</em> = ${W.toFixed(0)} / ${v.t} = ${(W / v.t).toFixed(1)} W, and ${(W / v.t).toFixed(1)} / 746 = <strong>${ans.toFixed(3)} hp</strong>.`); } }]
+  },
+  {
+    id: "WEP-90", docNum: "Energy #90", title: "Force from a Cyclist's Power",
+    unitTag: "Unit 3: Work, Energy, and Power", topic: "Unit 3: Power", diagram: "enCyclist",
+    baseVars: { P: 512.9, v: 11.5 },
+    randomize: (b) => ({ P: rnd(b.P, 0.20, 1), v: rnd(b.v, 0.20, 1) }),
+    renderPrompt: (v) => `A cyclist does work at the rate of <strong>${v.P.toFixed(1)} W</strong> while riding. With how much average horizontal force does the wheel push when she is traveling at <strong>${v.v.toFixed(1)} m/s</strong>?`,
+    parts: [{ label: "Average horizontal force (F)", unit: "N", solve: (v) => v.P / v.v, steps: (v, ans) => guidedSteps(
+          `Power is force times speed: <em>P</em> = <em>F</em><em>v</em>.`,
+          `<em>F</em> = <em>P</em> / <em>v</em> = ${v.P} / ${v.v} = <strong>${ans.toFixed(1)} N</strong>.`) }]
   }
 ];

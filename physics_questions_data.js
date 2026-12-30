@@ -8121,7 +8121,7 @@ const DIAGRAM_DRAWERS = {
     return ln(x1, y1, x2, y2, c, 1.5) + hd(x2, y2, a) + hd(x1, y1, a + Math.PI) + (lab ? tx(lx, ly, lab, c, an || "middle", 12.5) : ""); };
   const arc = (cx, cy, r, a1, a2, c) => { const p = (a) => [cx + r * Math.cos(a * Math.PI / 180), cy - r * Math.sin(a * Math.PI / 180)], s = p(a1), e = p(a2);
     return `<path d="M ${s[0].toFixed(1)} ${s[1].toFixed(1)} A ${r} ${r} 0 0 0 ${e[0].toFixed(1)} ${e[1].toFixed(1)}" fill="none" stroke="${c || P}" stroke-width="2"/>`; };
-  const carS = (x, y, c, fill, flip) => `<g${flip ? ` transform="translate(${2 * x} 0) scale(-1 1)"` : ""}><path d="M ${x - 34} ${y - 9} L ${x - 34} ${y - 23} L ${x - 17} ${y - 23} L ${x - 8} ${y - 35} L ${x + 15} ${y - 35} L ${x + 25} ${y - 23} L ${x + 34} ${y - 20} L ${x + 34} ${y - 9} Z" fill="${fill || "#bfdbfe"}" stroke="${c || A}" stroke-width="2.5"/>` + circ(x - 20, y - 8, 8, "#fff", T, 2.5) + circ(x + 20, y - 8, 8, "#fff", T, 2.5) + `</g>`;
+  const carS = (x, y, c, fill, flip) => `<g${flip ? "" : ` transform="translate(${2 * x} 0) scale(-1 1)"`}><path d="M ${x - 34} ${y - 9} L ${x - 34} ${y - 23} L ${x - 17} ${y - 23} L ${x - 8} ${y - 35} L ${x + 15} ${y - 35} L ${x + 25} ${y - 23} L ${x + 34} ${y - 20} L ${x + 34} ${y - 9} Z" fill="${fill || "#bfdbfe"}" stroke="${c || A}" stroke-width="2.5"/>` + circ(x - 20, y - 8, 8, "#fff", T, 2.5) + circ(x + 20, y - 8, 8, "#fff", T, 2.5) + `</g>`;
   const lbs = (x, y, a) => a.map((s, i) => lb(x, y + i * 24, s)).join("");
   const rot = (deg, cx, cy, inner) => `<g transform="rotate(${-deg} ${cx} ${cy})">${inner}</g>`;
   const slope = (x0, y0, len, deg) => { const r = deg * Math.PI / 180, x1 = x0 + len * Math.cos(r), y1 = y0 - len * Math.sin(r); return `<polygon points="${x0},${y0} ${x1.toFixed(1)},${y0} ${x1.toFixed(1)},${y1.toFixed(1)}" fill="#e2e8f0" stroke="${T}" stroke-width="2.5"/>`; };
@@ -8255,17 +8255,17 @@ const DIAGRAM_DRAWERS = {
       return svg(235, ln(60, 14, 260, 14, T, 4) + r + coil(160, 14, 160, y(v.x0), 6, 9, T) + ln(108, y(v.x0), 156, y(v.x0), R, 1.5, "4 3") + bx(144, y(v.x0) + 2, 32, 26, A, "#bfdbfe")
         + tx(190, y(v.x0) + 20, `${f(v.m, 1)} kg`, T, "start", 12) + lbs(250, 60, [`k = ${f(v.k, 0)} N/m`, `spring end at ${f(v.x0, 0)} cm`, "released from rest", "lowest point = ?"])); },
 
-    enBallThrow: (v) => { const th = v.th * Math.PI / 180; return svg(235, grd(20, 420, 205) + `<path d="M 50 200 Q 220 ${200 - 300 * Math.tan(th)} 390 200" fill="none" stroke="${S}" stroke-width="2" stroke-dasharray="6 5"/>` + circ(50, 196, 7, "#fecaca", R, 2.5)
-      + ar(50, 196, 50 + 80 * Math.cos(th), 196 - 80 * Math.sin(th), G) + tx(50 + 90 * Math.cos(th), 186 - 80 * Math.sin(th), `${f(v.v, 1)} m/s`, G, "start", 12) + ln(50, 196, 140, 196, S, 1.5, "4 3") + arc(50, 196, 40, 0, v.th, P) + tx(96, 190, `${f(v.th, 0)}&deg;`, P, "start", 12)
-      + dot(220, 200 - 150 * Math.tan(th), T) + tx(220, 186 - 150 * Math.tan(th), "v = ? , h = ?", K, "middle", 12) + lb(300, 40, `ball: ${f(v.m, 0)} g`)); },
+enBallThrow: (v) => { const th = v.th * Math.PI / 180, cy = 196 - 170 * Math.tan(th), py = 196 - 85 * Math.tan(th); return svg(235, grd(20, 420, 205) + `<path d="M 50 196 Q 220 ${cy.toFixed(1)} 390 196" fill="none" stroke="${S}" stroke-width="2" stroke-dasharray="6 5"/>` + circ(50, 196, 7, "#fecaca", R, 2.5)
+      + ar(50, 196, 50 + 80 * Math.cos(th), 196 - 80 * Math.sin(th), G) + tx(58 + 80 * Math.cos(th), 192 - 80 * Math.sin(th), `${f(v.v, 1)} m/s`, G, "start", 12) + ln(50, 196, 140, 196, S, 1.5, "4 3") + arc(50, 196, 40, 0, v.th, P) + tx(96, 190, `${f(v.th, 0)}&deg;`, P, "start", 12)
+      + dot(220, py, T) + tx(220, py - 14, "v = ? , h = ?", K, "middle", 12) + lb(300, 40, `ball: ${f(v.m, 0)} g`)); },
 
     enCarSpring: (v) => svg(200, grd(20, 420, 160) + `<rect x="392" y="80" width="18" height="80" fill="#cbd5e1" stroke="${T}" stroke-width="2.5"/>` + coil(300, 132, 392, 132, 7, 12, T) + ln(300, 116, 300, 148, T, 3)
       + carS(220, 160, A) + ar(200, 104, 270, 104, G) + tx(235, 92, `${f(v.v, 0)} km/h`, G, "middle", 12) + dim(300, 182, 392, 182, `${f(v.x, 1)} m`, 346, 178).replace('y="178"', 'y="198"')
       + lbs(20, 34, [`car: ${v.m.toLocaleString()} kg`, "stops in this distance", "k = ?"])),
 
-    enTrampoline: (v) => svg(235, grd(20, 420, 214) + `<rect x="60" y="80" width="90" height="134" fill="#fde68a" stroke="#b45309" stroke-width="2.5"/>` + man(105, 80, A) + ar(130, 70, 130, 30, G) + tx(138, 44, `${f(v.v0, 1)} m/s`, G, "start", 12)
-      + ln(230, 190, 380, 190, A, 4) + ln(240, 190, 240, 214, T, 2.5) + ln(370, 190, 370, 214, T, 2.5) + ln(150, 80, 200, 80, S, 1, "3 3") + ln(200, 190, 230, 190, S, 1, "3 3")
-      + dim(200, 80, 200, 190, `${f(v.h, 1)} m`, 206, 140, "start") + lbs(250, 70, [`artist: ${f(v.m, 0)} kg`, `k = ${sci(f(v.kE4, 1), 4)} N/m`, "how far down = ?"])),
+enTrampoline: (v) => svg(235, grd(20, 420, 214) + `<rect x="100" y="80" width="90" height="134" fill="#fde68a" stroke="#b45309" stroke-width="2.5"/>` + man(145, 80, A) + ar(170, 70, 170, 30, G) + tx(178, 44, `${f(v.v0, 1)} m/s`, G, "start", 12)
+      + ln(196, 190, 326, 190, A, 4) + ln(206, 190, 206, 214, T, 2.5) + ln(316, 190, 316, 214, T, 2.5) + ln(44, 80, 98, 80, S, 1, "3 3") + ln(44, 190, 190, 190, S, 1, "3 3")
+      + dim(54, 80, 54, 190, `${f(v.h, 1)} m`, 48, 140, "end") + lbs(250, 70, [`artist: ${f(v.m, 0)} kg`, `k = ${sci(f(v.kE4, 1), 4)} N/m`, "how far down = ?"])),
 
     enVSpring: (v) => svg(235, `<rect x="60" y="200" width="200" height="14" fill="#fde68a" stroke="#b45309" stroke-width="2"/>` + coil(160, 200, 160, 150, 8, 13, T) + ln(138, 150, 182, 150, T, 3) + circ(160, 136, 14, "#fecaca", R, 2.5)
       + ln(120, 100, 200, 100, S, 1.5, "5 4") + tx(206, 104, "relaxed length", K, "start", 11) + dim(110, 100, 110, 150, `${f(v.x, 3)} m`, 104, 130, "end")
@@ -8311,13 +8311,13 @@ const DIAGRAM_DRAWERS = {
       + ar(120, 84, 120 + 70 * Math.cos(th), 84 - 70 * Math.sin(th), G) + tx(126 + 70 * Math.cos(th), 78 - 70 * Math.sin(th), `${f(v.v, 0)} m/s`, G, "start", 12) + arc(120, 86, 34, 0, v.th, P) + tx(160, 82, `${f(v.th, 1)}&deg;`, P, "start", 11)
       + dim(146, 90, 146, 214, `${f(v.h, 0)} m`, 152, 160, "start") + tx(380, 200, "v = ?", K, "middle", 12)); },
 
-    enGlider: (v) => { const th = v.th * Math.PI / 180; return svg(235, grd(20, 425, 214) + `<path d="M 60 50 L 100 46 L 108 30 L 114 46 L 140 48 L 100 56 Z" fill="#bfdbfe" stroke="${A}" stroke-width="2.5"/>` + ln(70, 50, 150, 50, A, 2.5)
-      + ln(150, 52, 150 + 162 / Math.tan(th) > 410 ? 410 : 150 + 162 / Math.tan(th), 214, S, 2, "6 5") + arc(410, 214, 50, 180 - v.th, 180, P) + tx(350, 206, `${f(v.th, 0)}&deg;`, P, "end", 12)
-      + ar(150, 34, 210, 34, G) + tx(214, 38, `${f(v.v0, 0)} km/h`, G, "start", 12) + dim(36, 54, 36, 214, `${v.h.toLocaleString()} m`, 42, 140, "start") + lbs(250, 90, [`glider + pilot: ${f(v.m, 0)} kg`, `lands at ${f(v.vf, 0)} km/h`])); },
+enGlider: (v) => { const ex = 410, phi = Math.atan2(214 - 52, ex - 150) * 180 / Math.PI; return svg(235, grd(20, 425, 214) + `<path d="M 60 50 L 100 46 L 108 30 L 114 46 L 140 48 L 100 56 Z" fill="#bfdbfe" stroke="${A}" stroke-width="2.5"/>` + ln(70, 50, 150, 50, A, 2.5)
+      + ln(150, 52, ex, 214, S, 2, "6 5") + arc(ex, 214, 60, 180 - phi, 180, P) + tx(ex - 70, 206, `${f(v.th, 0)}&deg;`, P, "end", 12)
+      + ar(150, 34, 210, 34, G) + tx(214, 38, `${f(v.v0, 0)} km/h`, G, "start", 12) + dim(36, 54, 36, 214, `${v.h.toLocaleString()} m`, 42, 140, "start") + lbs(250, 90, [`glider + pilot: ${f(v.m, 0)} kg`, `lands at ${f(v.vf, 0)} km/h`]) + tx(420, 232, "(not to scale)", K, "end", 10)); },
 
-    enPianoLift: (v) => svg(235, grd(20, 420, 214) + `<rect x="200" y="22" width="150" height="192" fill="#f8fafc" stroke="${T}" stroke-width="2.5"/>` + `<rect x="210" y="44" width="40" height="30" fill="#bfdbfe" stroke="${A}" stroke-width="2"/>`
-      + ln(250, 26, 140, 26, T, 3) + circ(140, 32, 8, "#fff", T, 2.5) + ln(132, 32, 132, 160, T, 2) + bx(100, 160, 64, 50, "#92400e", "#fde68a", "piano") + bx(268, 4, 66, 22, "#7c3aed", "#ddd6fe", `${f(v.P, 1)} hp`, 11)
-      + ln(60, 59, 208, 59, S, 1, "3 3") + dim(70, 214, 70, 59, `${f(v.h, 1)} m`, 64, 140, "end") + lbs(360, 120, [`${f(v.m, 0)} kg`, "time = ?"])),
+enPianoLift: (v) => svg(235, grd(20, 420, 214) + `<rect x="200" y="44" width="150" height="170" fill="#f8fafc" stroke="${T}" stroke-width="2.5"/>` + `<rect x="210" y="70" width="40" height="30" fill="#bfdbfe" stroke="${A}" stroke-width="2"/>`
+      + bx(268, 20, 66, 24, "#7c3aed", "#ddd6fe", `${f(v.P, 1)} hp`, 11) + ln(268, 32, 140, 32, T, 3) + ln(200, 46, 146, 46, T, 3) + circ(140, 40, 8, "#fff", T, 2.5) + ln(132, 40, 132, 160, T, 2) + bx(100, 160, 64, 50, "#92400e", "#fde68a", "piano")
+      + ln(60, 85, 208, 85, S, 1, "3 3") + dim(70, 214, 70, 85, `${f(v.h, 1)} m`, 64, 150, "end") + lbs(360, 120, [`${f(v.m, 0)} kg`, "time = ?"])),
 
     enTackle: (v) => svg(190, grd(20, 420, 160) + man(150, 160, A) + man(250, 160, R) + ar(170, 90, 230, 90, G) + tx(200, 80, `${f(v.v, 1)} m/s`, G, "middle", 12) + lbs(290, 70, [`runner: ${f(v.m, 0)} kg`, `stopped in ${f(v.t, 2)} s`])),
 
@@ -8336,8 +8336,11 @@ const DIAGRAM_DRAWERS = {
       + ln(244, 192, 300, 192, A, 5) + ln(300, 192, 300, 56, A, 5) + ln(300, 56, 336, 56, A, 5) + `<rect x="330" y="40" width="80" height="50" fill="#bfdbfe" stroke="${A}" stroke-width="2"/>`
       + ln(250, 56, 296, 56, S, 1, "3 3") + dim(270, 192, 270, 56, `${f(v.h, 2)} m`, 264, 124, "end") + lb(20, 40, `${f(v.m, 1)} kg of water per minute`)),
 
-    enSkiLift: (v) => svg(235, `<polygon points="20,214 420,214 420,40" fill="#e2e8f0" stroke="${T}" stroke-width="2.5"/>` + ln(60, 180, 400, 48, T, 2) + [110, 180, 250, 320].map(x => { const y = 180 - (x - 60) * 132 / 340; return ln(x, y, x, y + 16, T, 2) + `<rect x="${x - 9}" y="${y + 16}" width="18" height="10" rx="2" fill="#fecaca" stroke="${R}" stroke-width="2"/>`; }).join("")
-      + ln(60, 180, 30, 180, S, 1, "3 3") + ln(400, 48, 430, 48, S, 1, "3 3") + dim(30, 180, 30, 48, `${f(v.h, 0)} m`, 36, 110, "start") + lbs(100, 30, [`${v.N.toLocaleString()} people per hour`, `average mass ${f(v.m, 0)} kg`])),
+enSkiLift: (v) => { const ys = (x) => 214 - (x - 20) * 124 / 400, yc = (x) => ys(x) - 52; return svg(235, `<polygon points="20,214 420,214 420,90" fill="#e2e8f0" stroke="${T}" stroke-width="2.5"/>`
+      + ln(46, ys(46), 46, yc(46), T, 3) + ln(396, ys(396), 396, yc(396), T, 3) + ln(46, yc(46), 396, yc(396), T, 2)
+      + [110, 180, 250, 320].map(x => ln(x, yc(x), x, yc(x) + 16, T, 2) + `<rect x="${x - 9}" y="${(yc(x) + 16).toFixed(1)}" width="18" height="10" rx="2" fill="#fecaca" stroke="${R}" stroke-width="2"/>`).join("")
+      + ln(46, ys(46), 432, ys(46), S, 1, "3 3") + ln(396, ys(396), 432, ys(396), S, 1, "3 3") + dim(426, ys(46), 426, ys(396), `${f(v.h, 0)} m`, 420, (ys(46) + ys(396)) / 2 + 20, "end")
+      + lbs(20, 30, [`${v.N.toLocaleString()} people per hour`, `average mass ${f(v.m, 0)} kg`])); },
 
     enRopeTow: (v) => { const x0 = 30, y0 = 214, th = v.th, S1 = onS(x0, y0, th, 230); return svg(235, slope(x0, y0, 400, th) + rot(th, x0, y0, ln(x0 + 20, y0 - 34, x0 + 400, y0 - 34, T, 2) + circ(x0 + 395, y0 - 34, 8, "#fff", T, 2.5))
       + rot(th, S1[0], S1[1], man(S1[0], S1[1], A) + ln(S1[0], S1[1] - 34, S1[0] + 14, S1[1] - 34, A, 3) + ln(S1[0] - 18, S1[1], S1[0] + 18, S1[1], T, 3))
@@ -8374,9 +8377,11 @@ const DIAGRAM_DRAWERS = {
     enLoop: (v) => svg(235, `<path d="M 60 40 Q 80 210 200 210 L 420 210" fill="none" stroke="${T}" stroke-width="3"/>` + circ(300, 150, 60, "none", T, 3) + bx(54, 30, 14, 14, A, "#bfdbfe") + bx(293, 90, 14, 12, A, "#bfdbfe")
       + ln(300, 150, 342, 108, O, 2) + tx(330, 136, `r = ${f(v.r, 1)} cm`, "#b45309", "start", 12) + ln(40, 40, 58, 40, S, 1, "3 3") + dim(46, 210, 46, 40, "h = ?", 40, 130, "end") + lb(130, 40, "frictionless")),
 
-    enRopeSwing: (v) => { const th = Math.acos(1 - v.v * v.v / (2 * G_ACCEL * v.L)), L = 170, px = 150, py = 20; return svg(235, ln(60, py, 260, py, "#92400e", 6) + dot(px, py, T) + ln(px, py, px, py + L, "#92400e", 2) + ln(px, py, px + L * Math.sin(th), py + L * Math.cos(th), "#92400e", 2.5)
-      + man(px + L * Math.sin(th), py + L * Math.cos(th) + 40, R) + man(px - 70, py + L + 40, A) + ar(px - 52, py + L + 2, px - 20, py + L + 2, G) + tx(px - 36, py + L - 10, `${f(v.v, 1)} m/s`, G, "middle", 11)
-      + arc(px, py, 50, -90, -90 + th * 180 / Math.PI, P) + tx(px + 14, py + 66, "&theta;", P, "start", 13) + `<rect x="250" y="${py + L + 12}" width="170" height="10" fill="#bfdbfe" stroke="none"/>`
+enRopeSwing: (v) => { const th = Math.acos(1 - v.v * v.v / (2 * G_ACCEL * v.L)), L = 150, px = 150, py = 20, ex = px + L * Math.sin(th), ey = py + L * Math.cos(th);
+      const hang = (x, y, c) => ln(x - 7, y + 26, x, y, c, 3) + ln(x + 7, y + 26, x, y, c, 3) + circ(x, y + 20, 7, "#fff", c, 2.5) + ln(x, y + 27, x, y + 50, c, 3) + ln(x, y + 50, x - 7, y + 70, c, 3) + ln(x, y + 50, x + 7, y + 70, c, 3);
+      return svg(235, ln(60, py, 260, py, "#92400e", 6) + dot(px, py, T) + ln(px, py, px, py + L, "#92400e", 2) + ln(px, py, ex, ey, "#92400e", 2.5) + hang(ex, ey, R)
+      + man(px - 70, 222, A) + ar(px - 52, 186, px - 20, 186, G) + tx(px - 36, 176, `${f(v.v, 1)} m/s`, G, "middle", 11)
+      + arc(px, py, 50, -90, -90 + th * 180 / Math.PI, P) + tx(px + 14, py + 66, "&theta;", P, "start", 13) + `<rect x="250" y="214" width="170" height="10" fill="#bfdbfe" stroke="none"/>` + grd(20, 250, 222)
       + lbs(280, 60, [`student: ${f(v.m, 1)} kg`, `rope: ${f(v.L, 1)} m`])); },
 
     enPumpedStorage: (v) => svg(235, `<polygon points="20,214 20,60 160,60 230,214" fill="#e2e8f0" stroke="${T}" stroke-width="2.5"/>` + `<rect x="30" y="46" width="110" height="14" fill="#bfdbfe" stroke="${A}" stroke-width="2"/>` + `<rect x="250" y="196" width="160" height="14" fill="#bfdbfe" stroke="${A}" stroke-width="2"/>` + grd(230, 420, 210)
@@ -8396,8 +8401,10 @@ const DIAGRAM_DRAWERS = {
     enBucketPull: (v) => svg(235, grd(20, 420, 214) + ln(100, 30, 300, 30, T, 4) + circ(200, 40, 10, "#fff", T, 2.5) + ln(210, 40, 210, 120, T, 2) + `<path d="M 192 120 L 228 120 L 222 156 L 198 156 Z" fill="#cbd5e1" stroke="${T}" stroke-width="2.5"/>`
       + ar(240, 150, 240, 100, R) + tx(248, 120, `${f(v.F, 0)} N`, R, "start", 12) + lbs(310, 70, [`bucket: ${f(v.m, 1)} kg`, "starts at rest", `power at ${f(v.t, 1)} s = ?`])),
 
-    enRunIncline: (v) => svg(235, `<polygon points="30,214 400,214 400,110" fill="#e2e8f0" stroke="${T}" stroke-width="2.5"/>` + rot(15.7, 240, 169, man(240, 166, A)) + ln(360, 110, 410, 110, S, 1, "3 3")
-      + dim(416, 214, 416, 110, `${f(v.h, 2)} m`, 410, 164, "end") + ar(300, 120, 350, 106, G) + tx(318, 100, `${f(v.v, 2)} m/s at top`, G, "end", 11) + lbs(20, 40, [`runner: ${f(v.m, 1)} kg, from rest`, `takes ${f(v.t, 1)} s`, `body ${f(v.eff, 0)}% efficient`])),
+enRunIncline: (v) => { const ys = (x) => 214 - (x - 30) * 104 / 370, x = 190, yl = ys(x - 8), yr = ys(x + 8), hip = Math.min(yl, yr) - 18;
+      const runner = `<circle cx="${x}" cy="${hip - 30}" r="8" fill="${B}" stroke="${A}" stroke-width="2.5"/>` + ln(x, hip - 22, x, hip, A, 3) + ln(x, hip, x - 8, yl, A, 3) + ln(x, hip, x + 8, yr, A, 3) + ln(x - 12, hip - 16, x + 12, hip - 16, A, 3);
+      return svg(235, `<polygon points="30,214 400,214 400,110" fill="#e2e8f0" stroke="${T}" stroke-width="2.5"/>` + runner + ln(360, 110, 410, 110, S, 1, "3 3")
+      + dim(416, 214, 416, 110, `${f(v.h, 2)} m`, 410, 164, "end") + ar(300, 120, 350, 106, G) + tx(318, 100, `${f(v.v, 2)} m/s at top`, G, "end", 11) + lbs(20, 40, [`runner: ${f(v.m, 1)} kg, from rest`, `takes ${f(v.t, 1)} s`, `body ${f(v.eff, 0)}% efficient`])); },
 
     enSphereSpring: (v) => svg(200, ln(60, 14, 260, 14, T, 4) + coil(160, 14, 160, 120, 9, 10, T) + circ(160, 138, 18, "#bbf7d0", G, 2.5) + ln(180, 100, 220, 100, S, 1, "3 3") + ln(180, 120, 220, 120, S, 1, "3 3")
       + dim(212, 100, 212, 120, "", 0, 0) + tx(220, 114, `stretch ${f(v.x, 2)} mm`, K, "start", 11) + lbs(260, 60, [`k = ${f(v.k, 0)} N/m`, "mass = ?"])),
@@ -8421,22 +8428,25 @@ const DIAGRAM_DRAWERS = {
     enAsteroid: (v) => svg(190, `<path d="M 80 70 Q 110 40 150 60 Q 180 70 170 110 Q 150 140 110 130 Q 70 120 80 70 Z" fill="#cbd5e1" stroke="${T}" stroke-width="2.5"/>` + ar(180, 70, 260, 70, G) + tx(220, 58, `${v.v1.toLocaleString()} &rarr; ${v.v2.toLocaleString()} m/s`, G, "middle", 11)
       + ar(70, 110, 20, 110, R) + tx(40, 100, "F", R, "middle", 13) + dim(80, 160, 400, 160, `${v.dkm.toLocaleString()} km`, 240, 154) + lb(270, 110, `mass ${sci(f(v.mE4, 1), 4)} kg`)),
 
-    enHalfPipe: (v) => svg(235, `<path d="M 40 100 L 40 214 L 380 214 L 380 100 L 360 100 Q 360 200 270 200 L 150 200 Q 60 200 60 100 Z" fill="#fde68a" stroke="#b45309" stroke-width="2.5"/>`
-      + man(60, 100, A) + tx(48, 120, "A", T, "end", 13) + ln(60, 100, 380, 100, S, 1, "3 3") + man(370, 40, R) + tx(398, 44, "B", T, "start", 13) + ar(76, 70, 76, 100, G)
-      + dim(410, 100, 410, 40, `${f(v.h, 2)} m`, 404, 76, "end") + lb(150, 40, "frictionless")),
+enHalfPipe: (v) => svg(235, `<path d="M 40 110 L 40 214 L 380 214 L 380 110 L 360 110 Q 360 205 270 205 L 150 205 Q 60 205 60 110 Z" fill="#fde68a" stroke="#b45309" stroke-width="2.5"/>`
+      + man(60, 110, A) + tx(48, 130, "A", T, "end", 13) + ln(60, 110, 380, 110, S, 1, "3 3") + man(370, 62, R) + tx(398, 54, "B", T, "start", 13) + ar(76, 80, 76, 110, G)
+      + dim(410, 110, 410, 62, `${f(v.h, 2)} m`, 404, 92, "end") + lb(150, 40, "frictionless")),
 
     enGolf: (v) => { const top = 40, g = 200, sc = (g - top) / v.H, y2 = top + v.dh * sc; return svg(235, grd(20, 420, g) + `<path d="M 40 ${g} Q 220 ${2 * top - g} 400 ${g}" fill="none" stroke="${S}" stroke-width="2" stroke-dasharray="6 5"/>` + circ(40, g - 6, 6, "#fff", T, 2.5)
       + dot(220, top + 0.5 * 0, T) + ln(220, top, 430, top, S, 1, "3 3") + ar(40, g - 6, 80, g - 70, G) + tx(86, g - 70, `${f(v.v, 1)} m/s`, G, "start", 12)
       + dot(220 + 180 * Math.sqrt(v.dh / v.H), y2, R) + ln(220 + 180 * Math.sqrt(v.dh / v.H), y2, 430, y2, S, 1, "3 3") + dim(424, top, 424, y2, `${f(v.dh, 1)} m`, 418, (top + y2) / 2 + 4, "end")
       + dim(30, g, 30, top, `${f(v.H, 1)} m`, 36, 120, "start") + lb(250, 222, `ball: ${f(v.m, 1)} g`)); },
 
-    enSkierBoat: (v) => { const th = v.th * Math.PI / 180, sx = 70, sy = 190, bx2 = sx + 200 * Math.cos(th), by = sy - 200 * Math.sin(th); return svg(235, `<path d="M ${bx2 - 10} ${by - 18} L ${bx2 + 80} ${by - 18} Q ${bx2 + 110} ${by} ${bx2 + 80} ${by + 18} L ${bx2 - 10} ${by + 18} Z" fill="#f8fafc" stroke="${T}" stroke-width="2.5"/>`
-      + ln(sx, sy, bx2 - 10, by, T, 2) + man(sx - 6, sy + 30, A) + ln(sx - 26, sy + 30, sx + 14, sy + 30, T, 3) + ln(sx, sy, sx + 200, sy, S, 1.5, "5 4") + arc(sx, sy, 60, 0, v.th, P) + tx(sx + 66, sy - 8, `${f(v.th, 1)}&deg;`, P, "start", 12)
-      + ar(sx + 220, sy + 20, sx + 290, sy + 20, G) + tx(sx + 255, sy + 38, `v = ${f(v.v, 2)} m/s`, G, "middle", 12) + lbs(20, 30, [`tension: ${f(v.T, 0)} N`, `for ${f(v.t, 2)} s`]) + tx(sx + 100 * Math.cos(th) - 10, sy - 100 * Math.sin(th) - 8, "rope", K, "end", 11)); },
+enSkierBoat: (v) => { const th = v.th * Math.PI / 180, sx = 76, sy = 186, bx2 = sx + 200 * Math.cos(th), by = sy - 200 * Math.sin(th);
+      const skier = ln(40, 222, 92, 222, T, 3) + ln(62, 220, 58, 200, A, 3) + ln(58, 200, 56, 178, A, 3) + circ(52, 168, 7, "#fff", A, 2.5) + ln(56, 180, sx, sy, A, 3) + ln(57, 186, sx, sy, A, 3);
+      return svg(235, `<path d="M ${bx2 - 10} ${by - 18} L ${bx2 + 80} ${by - 18} Q ${bx2 + 110} ${by} ${bx2 + 80} ${by + 18} L ${bx2 - 10} ${by + 18} Z" fill="#f8fafc" stroke="${T}" stroke-width="2.5"/>`
+      + ln(sx, sy, bx2 - 10, by, T, 2) + skier + ln(sx, sy, sx + 200, sy, S, 1.5, "5 4") + arc(sx, sy, 60, 0, v.th, P) + tx(sx + 66, sy - 8, `${f(v.th, 1)}&deg;`, P, "start", 12)
+      + ar(sx + 220, sy + 24, sx + 290, sy + 24, G) + tx(sx + 255, sy + 42, `v = ${f(v.v, 2)} m/s`, G, "middle", 12) + lbs(20, 30, [`tension: ${f(v.T, 0)} N`, `for ${f(v.t, 2)} s`]) + tx(sx + 100 * Math.cos(th) - 10, sy - 100 * Math.sin(th) - 8, "rope", K, "end", 11)); },
 
-    enDartGun: (v) => svg(235, grd(20, 420, 214) + `<rect x="40" y="70" width="70" height="20" rx="3" fill="#bfdbfe" stroke="${A}" stroke-width="2.5"/>` + `<rect x="48" y="90" width="16" height="30" rx="3" fill="#bfdbfe" stroke="${A}" stroke-width="2.5"/>` + coil(46, 80, 90, 80, 5, 5, T)
-      + `<path d="M 112 80 Q 220 50 330 214" fill="none" stroke="${S}" stroke-width="2" stroke-dasharray="6 5"/>` + ln(20, 80, 38, 80, S, 1, "3 3") + dim(28, 80, 28, 214, `${f(v.h, 2)} m`, 34, 150, "start")
-      + lbs(240, 60, [`k = ${f(v.k, 1)} N/m`, `dart: ${f(v.m, 2)} g`, `compressed ${f(v.x, 2)} cm`]) + tx(330, 200, "v = ?", K, "end", 12)),
+enDartGun: (v) => { const a = 18, r = a * Math.PI / 180, mx = 75 + 35 * Math.cos(r), my = 92 - 35 * Math.sin(r), ex = 360, cx = (mx + ex) / 2, cy = my - (cx - mx) * Math.tan(r);
+      return svg(235, grd(20, 420, 214) + `<g transform="rotate(${-a} 75 92)"><rect x="40" y="82" width="70" height="20" rx="3" fill="#bfdbfe" stroke="${A}" stroke-width="2.5"/><rect x="48" y="102" width="16" height="30" rx="3" fill="#bfdbfe" stroke="${A}" stroke-width="2.5"/>` + coil(46, 92, 90, 92, 5, 5, T) + `</g>`
+      + `<path d="M ${mx.toFixed(1)} ${my.toFixed(1)} Q ${cx.toFixed(1)} ${cy.toFixed(1)} ${ex} 214" fill="none" stroke="${S}" stroke-width="2" stroke-dasharray="6 5"/>` + ln(20, my, mx, my, S, 1, "3 3") + dim(28, my, 28, 214, `${f(v.h, 2)} m`, 34, 196, "start")
+      + lbs(100, 158, [`k = ${f(v.k, 1)} N/m`, `dart: ${f(v.m, 2)} g`, `compressed ${f(v.x, 2)} cm`]) + tx(ex - 6, 204, "v = ?", K, "end", 12)); },
 
     enFcosGraph: (v) => { const X0 = 60, Y0 = 18, W = 340, H = 186, xmax = 8, ymax = Math.ceil((v.F + 10) / 10) * 10, px = (x) => X0 + x / xmax * W, py = (y) => Y0 + (ymax - y) / ymax * H; let g = "";
       for (let x = 1; x <= xmax; x++) g += ln(px(x), Y0, px(x), Y0 + H, "#e2e8f0", 1) + tx(px(x), Y0 + H + 14, x, K, "middle", 9.5);
@@ -8451,14 +8461,16 @@ const DIAGRAM_DRAWERS = {
     enHangPE: (v) => svg(235, ln(40, 14, 300, 14, T, 4) + coil(100, 14, 100, 70, 10, 10, T) + tx(100, 90, "relaxed", K, "middle", 11) + coil(220, 14, 220, 150, 12, 10, T) + bx(200, 150, 40, 36, A, "#bfdbfe")
       + tx(220, 206, `${f(v.m, 1)} kg`, T, "middle", 12) + lbs(270, 70, [`stored: ${f(v.U, 1)} J`, `then a ${f(v.m2, 1)}-kg block`])),
 
-    enPoleVault: (v) => svg(235, grd(20, 420, 214) + ln(300, 214, 300, 70, T, 3) + ln(380, 214, 380, 70, T, 3) + ln(296, 74, 384, 74, R, 4) + ln(250, 214, 330, 60, "#92400e", 3)
-      + `<path d="M 60 190 Q 250 -30 420 160" fill="none" stroke="${S}" stroke-width="2" stroke-dasharray="6 5"/>` + dot(60, 190, A) + dot(238, 80, A) + ar(244, 66, 284, 66, G) + tx(266, 56, `${f(v.v2, 1)} m/s`, G, "middle", 12)
-      + ar(60, 190, 92, 150, G) + tx(98, 160, `${f(v.v1, 1)} m/s`, G, "start", 12) + ln(46, 80, 230, 80, S, 1, "3 3") + dim(46, 190, 46, 80, "rise = ?", 52, 136, "start") + lb(300, 30, `vaulter: ${f(v.m, 1)} kg`)),
+enPoleVault: (v) => { const d = Math.hypot(190, 276), ux = 190 / d, uy = -276 / d; return svg(235, grd(20, 420, 214) + ln(300, 214, 300, 74, T, 3) + ln(380, 214, 380, 74, T, 3) + ln(296, 78, 384, 78, R, 4) + ln(250, 214, 322, 66, "#92400e", 3)
+      + `<path d="M 150 190 Q 340 -86 430 190" fill="none" stroke="${S}" stroke-width="2" stroke-dasharray="6 5"/>` + dot(150, 190, A) + dot(323, 53, A) + ar(330, 40, 372, 40, G) + tx(351, 30, `${f(v.v2, 1)} m/s`, G, "middle", 12)
+      + ar(150, 190, 150 + 50 * ux, 190 + 50 * uy, G) + tx(160 + 50 * ux, 196 + 50 * uy, `${f(v.v1, 1)} m/s`, G, "start", 12) + ln(110, 53, 316, 53, S, 1, "3 3") + ln(110, 190, 144, 190, S, 1, "3 3") + dim(118, 190, 118, 53, "rise = ?", 112, 124, "end") + lb(20, 30, `vaulter: ${f(v.m, 1)} kg`)); },
 
-    enWagon: (v) => { const th = v.th * Math.PI / 180; return svg(200, grd(20, 420, 160) + `<rect x="70" y="110" width="110" height="34" rx="3" fill="#fecaca" stroke="${R}" stroke-width="2.5"/>` + circ(92, 150, 9, "#fff", T, 2.5) + circ(158, 150, 9, "#fff", T, 2.5)
-      + circ(108, 100, 10, "#fde68a", "#b45309", 2) + circ(140, 98, 11, "#fde68a", "#b45309", 2) + ln(180, 132, 180 + 110 * Math.cos(th), 132 - 110 * Math.sin(th), T, 2.5) + man(180 + 110 * Math.cos(th) + 12, 160, A)
-      + ar(180 + 40 * Math.cos(th), 132 - 40 * Math.sin(th) - 16, 180 + 100 * Math.cos(th), 132 - 100 * Math.sin(th) - 16, R) + tx(180 + 60 * Math.cos(th) - 6, 132 - 60 * Math.sin(th) - 26, `${f(v.F, 1)} N`, R, "end", 11)
-      + ln(180, 132, 260, 132, S, 1.5, "4 3") + arc(180, 132, 36, 0, v.th, P) + tx(222, 128, `${f(v.th, 1)}&deg;`, P, "start", 11) + lbs(20, 30, [`${f(v.d, 2)} m in ${f(v.t, 1)} s`, "constant speed"])); },
+enWagon: (v) => { const th = v.th * Math.PI / 180, Lh = 70, hx = 180 + Lh * Math.cos(th), hy = 132 - Lh * Math.sin(th), px = hx + 26, g = 160, c = A;
+      const girl = circ(px, g - 126, 13, "#fff", c, 2.5) + ln(px, g - 113, px, g - 58, c, 3.5) + ln(px, g - 58, px - 14, g, c, 3.5) + ln(px, g - 58, px + 14, g, c, 3.5) + ln(px, g - 102, hx, hy, c, 3) + ln(px, g - 102, px + 18, g - 66, c, 3);
+      return svg(200, grd(20, 420, g) + `<rect x="70" y="110" width="110" height="34" rx="3" fill="#fecaca" stroke="${R}" stroke-width="2.5"/>` + circ(92, 150, 9, "#fff", T, 2.5) + circ(158, 150, 9, "#fff", T, 2.5)
+      + circ(108, 100, 10, "#fde68a", "#b45309", 2) + circ(140, 98, 11, "#fde68a", "#b45309", 2) + ln(180, 132, hx, hy, T, 2.5) + girl
+      + ar(180 + 12 * Math.cos(th) - 10 * Math.sin(th), 132 - 12 * Math.sin(th) - 10 * Math.cos(th), 180 + 62 * Math.cos(th) - 10 * Math.sin(th), 132 - 62 * Math.sin(th) - 10 * Math.cos(th), R) + tx(214, 74, `${f(v.F, 1)} N`, R, "end", 11)
+      + ln(180, 132, 270, 132, S, 1.5, "4 3") + arc(180, 132, 36, 0, v.th, P) + tx(222, 128, `${f(v.th, 1)}&deg;`, P, "start", 11) + lbs(20, 30, [`${f(v.d, 2)} m in ${f(v.t, 1)} s`, "constant speed"])); },
 
     enSlider: (v) => svg(190, grd(20, 420, 150) + `<g transform="rotate(-70 160 140)">${man(160, 160, A)}</g>` + ar(220, 100, 290, 100, G) + tx(255, 88, `${f(v.v, 1)} m/s`, G, "middle", 12) + ar(130, 140, 70, 140, R) + tx(100, 130, `${f(v.f, 0)} N`, R, "middle", 12)
       + dim(130, 172, 130 + v.d * 60, 172, `${f(v.d, 1)} m`, 130 + v.d * 30, 168) + lb(300, 40, `player: ${f(v.m, 1)} kg`)),

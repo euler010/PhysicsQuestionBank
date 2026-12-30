@@ -8472,7 +8472,7 @@ enWagon: (v) => { const th = v.th * Math.PI / 180, Lh = 70, hx = 180 + Lh * Math
       + ar(180 + 12 * Math.cos(th) - 10 * Math.sin(th), 132 - 12 * Math.sin(th) - 10 * Math.cos(th), 180 + 62 * Math.cos(th) - 10 * Math.sin(th), 132 - 62 * Math.sin(th) - 10 * Math.cos(th), R) + tx(214, 74, `${f(v.F, 1)} N`, R, "end", 11)
       + ln(180, 132, 270, 132, S, 1.5, "4 3") + arc(180, 132, 36, 0, v.th, P) + tx(222, 128, `${f(v.th, 1)}&deg;`, P, "start", 11) + lbs(20, 30, [`${f(v.d, 2)} m in ${f(v.t, 1)} s`, "constant speed"])); },
 
-    enSlider: (v) => svg(190, grd(20, 420, 150) + `<g transform="rotate(-70 160 140)">${man(160, 160, A)}</g>` + ar(220, 100, 290, 100, G) + tx(255, 88, `${f(v.v, 1)} m/s`, G, "middle", 12) + ar(130, 140, 70, 140, R) + tx(100, 130, `${f(v.f, 0)} N`, R, "middle", 12)
+    enSlider: (v) => svg(190, grd(20, 420, 150) + ln(165, 140, 202, 147, A, 3) + ln(165, 140, 198, 136, A, 3) + ln(165, 140, 143, 120, A, 3) + `<circle cx="136" cy="112" r="8" fill="${B}" stroke="${A}" stroke-width="2.5"/>` + ln(150, 126, 132, 146, A, 3) + ln(150, 126, 160, 106, A, 3) + ar(220, 100, 290, 100, G) + tx(255, 88, `${f(v.v, 1)} m/s`, G, "middle", 12) + ar(130, 140, 70, 140, R) + tx(100, 130, `${f(v.f, 0)} N`, R, "middle", 12)
       + dim(130, 172, 130 + v.d * 60, 172, `${f(v.d, 1)} m`, 130 + v.d * 30, 168) + lb(300, 40, `player: ${f(v.m, 1)} kg`)),
 
   };

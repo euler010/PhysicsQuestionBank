@@ -446,7 +446,7 @@ img,video{max-width:100%;height:auto}
           <div class="flex items-center gap-2">
             <h1 id="headerTitle" class="text-lg font-bold tracking-tight text-slate-900">Physics Question Library and Constructor</h1>
             <span id="modeBadge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">
-              Teacher Studio · v66
+              Teacher Studio · v67
             </span>
           </div>
           <p id="headerSubtitle" class="hidden text-sm text-slate-500"></p>
@@ -997,7 +997,7 @@ img,video{max-width:100%;height:auto}
     const PROBLEMS_PER_PAGE = 50;
 
     const UNIT_OPTIONS = [
-      "m", "cm", "mm", "km", "s", "kg", "m/s", "km/h", "m/s²", "g's", "N", "kN", "lb", "N/kg", "J", "W", "N·s", "kg·m/s", "°", "rad", "rev/min", "min", "days", "No units"
+      "m", "cm", "mm", "km", "s", "kg", "m/s", "km/h", "m/s²", "g's", "N", "kN", "lb", "N/kg", "N/m", "J", "W", "hp", "N·s", "kg·m/s", "°", "rad", "rev/min", "min", "days", "m³", "%", "No units"
     ];
     // Any unit a question uses is always offered, even if it is not in the list above (keeps exported apps working with new questions).
     function ensureUnitOption(u) { u = normalizeUnit(u); if (u && UNIT_OPTIONS.indexOf(u) < 0) UNIT_OPTIONS.splice(Math.max(0, UNIT_OPTIONS.length - 1), 0, u); }
@@ -1455,7 +1455,8 @@ img,video{max-width:100%;height:auto}
       const existingValues = new Set(baseTags.map(t => t.value));
       CED_UNITS.forEach(u => {
         if (!existingValues.has(u.tag) && questionLibrary.some(q => q.unitTag === u.tag)) {
-          baseTags.splice(2, 0, { label: u.tag + " (All)", value: u.tag, isUnit: true });
+          const at = baseTags.reduce((k, t, i) => t.isUnit ? i + 1 : k, 1);   // after the last unit button, so the units stay in order
+          baseTags.splice(at, 0, { label: u.tag + " (All)", value: u.tag, isUnit: true });
           existingValues.add(u.tag);
         }
       });
@@ -1707,6 +1708,8 @@ img,video{max-width:100%;height:auto}
       currentReviewApp.instances = {};
 
       chosenQuestions.forEach(q => { currentReviewApp.instances[q.id] = createQuestionInstance(q); });
+      // Offer every unit the chosen questions use from the start, so a new unit appearing in the menu never hints at an answer.
+      chosenQuestions.forEach(q => (q.parts || []).forEach(p => { ensureUnitOption(p.unit); (p.altUnitSolutions || []).forEach(a => ensureUnitOption(a.unit)); }));
     }
 
     function createQuestionInstance(q) {
@@ -2995,7 +2998,7 @@ img,video{max-width:100%;height:auto}
     requestAnimationFrame(frame);
     }
     
-    const APP_VERSION = "v66";
+    const APP_VERSION = "v67";
     const STUDIO_BADGE = "Teacher Studio \u00b7 " + APP_VERSION;
     let appMode = null;                       // "physics" | "fbd" | "both"
     let fbdStash = null;   // FBD choices from a loaded recipe, kept even while the FBD section is switched off

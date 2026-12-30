@@ -435,6 +435,7 @@ img,video{max-width:100%;height:auto}
     .text-xs:not(button):not(a) { font-size: 14px; line-height: 1.35; }
     button.text-xs.rounded-full { font-size: 14px; }
   </style>
+<style>#libraryFilterBar input[type=checkbox]{accent-color:#0A2472}.filter-dd-btn[disabled]{background:#f1f5f9}</style>
 </head>
 <body class="bg-slate-50 text-slate-900 min-h-screen">
 
@@ -446,7 +447,7 @@ img,video{max-width:100%;height:auto}
           <div class="flex items-center gap-2">
             <h1 id="headerTitle" class="text-lg font-bold tracking-tight text-slate-900">Physics Question Library and Constructor</h1>
             <span id="modeBadge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">
-              Teacher Studio · v70
+              Teacher Studio · v71
             </span>
           </div>
           <p id="headerSubtitle" class="hidden text-sm text-slate-500"></p>
@@ -631,7 +632,7 @@ img,video{max-width:100%;height:auto}
             Collapse All Folders
           </button>
           <button onclick="selectFilteredQuestions(true)" class="px-3 py-2 rounded-xl text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-100 transition">
-            Check All Shown
+            Select All Shown
           </button>
           <button onclick="clearAllSelections()" class="px-3 py-2 rounded-xl text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition">
             Clear Selection
@@ -642,12 +643,30 @@ img,video{max-width:100%;height:auto}
         </div>
       </div>
 
-      <!-- Unit and Topic Tag Filter Pills -->
+      <!-- Unit and Topic Filters: two check-box drop-downs plus "All Questions" -->
       <div class="mt-3 pt-3 border-t border-slate-100">
-        <div class="text-[11px] font-bold text-slate-400 mb-2">Filter by Unit or Topic Tag:</div>
-        <div id="topicFilterContainer" class="flex items-center gap-1.5 flex-wrap">
-          <!-- Populated dynamically -->
+        <div class="text-[11px] font-bold text-slate-400 mb-2">Show questions from:</div>
+        <div id="libraryFilterBar" class="flex flex-wrap items-center gap-2.5">
+          <div class="relative" data-filter-dd="unit">
+            <button type="button" id="unitFilterBtn" onclick="toggleFilterDropdown('unit')" class="filter-dd-btn px-3.5 py-2 rounded-xl text-sm font-semibold bg-white text-slate-800 border border-slate-300 hover:border-slate-400 shadow-sm transition flex items-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed">
+              <span id="unitFilterLabel">Units: none</span><svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div id="unitFilterPanel" class="hidden absolute left-0 bg-white border border-slate-200 rounded-xl shadow-lg p-2" style="z-index:40;margin-top:6px;width:22rem;max-width:90vw;max-height:24rem;overflow-y:auto"></div>
+          </div>
+          <div class="relative" data-filter-dd="topic">
+            <button type="button" id="topicFilterBtn" onclick="toggleFilterDropdown('topic')" class="filter-dd-btn px-3.5 py-2 rounded-xl text-sm font-semibold bg-white text-slate-800 border border-slate-300 hover:border-slate-400 shadow-sm transition flex items-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed">
+              <span id="topicFilterLabel">Topics: none</span><svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div id="topicFilterPanel" class="hidden absolute left-0 bg-white border border-slate-200 rounded-xl shadow-lg p-2" style="z-index:40;margin-top:6px;width:26rem;max-width:90vw;max-height:28rem;overflow-y:auto"></div>
+          </div>
+          <label class="flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-semibold text-slate-800 bg-slate-50 border border-slate-200 cursor-pointer select-none">
+            <input type="checkbox" id="filterAllCheckbox" onchange="setFilterAll(this.checked)" class="w-4 h-4 rounded border-slate-300 cursor-pointer" />
+            <span>All Questions <span id="filterAllCount" class="text-slate-500 font-medium"></span></span>
+          </label>
+          <button type="button" id="clearFiltersBtn" onclick="clearLibraryFilters()" class="hidden px-3 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition">Clear filters</button>
         </div>
+        <!-- kept so older code that looks for it still finds it -->
+        <div id="topicFilterContainer" class="hidden"></div>
       </div>
 
       <!-- Order Status Strip -->
@@ -1104,7 +1123,9 @@ img,video{max-width:100%;height:auto}
     let selectedQuestionsOrder = [];
     let visibleDiagramIds = new Set();
     let diagramStateBeforeArrange = null;
-    let activeFilterTag = "All";
+    let activeFilterTag = "All";   // no longer used for filtering; kept for older code paths
+    // Library filters. They start empty on every visit (nothing is remembered).
+    let filterUnits = new Set(), filterTopics = new Set(), filterAll = false;
     let currentLibraryPage = 1;
     let folderOpenState = {};
     let draggedQuestionId = null;
@@ -1336,49 +1357,72 @@ img,video{max-width:100%;height:auto}
     // LIBRARY FILTERING, PAGINATION, SELECTION, AND RENDERING
     // =========================================================================
     function renderTagFilterPills() {
-      const container = document.getElementById("topicFilterContainer");
-      if (!container) return;
-      const baseTags = [
-        { label: "All Questions", value: "All", isUnit: false },
-        { label: "Unit 1: Kinematics (All)", value: "Unit 1: Kinematics", isUnit: true },
-        { label: "Unit 2: Force and Translational Dynamics (All)", value: "Unit 2: Force and Translational Dynamics", isUnit: true }
-      ];
-      const existingValues = new Set(baseTags.map(t => t.value));
-      CED_UNITS.forEach(u => {
-        if (!existingValues.has(u.tag) && questionLibrary.some(q => q.unitTag === u.tag)) {
-          const at = baseTags.reduce((k, t, i) => t.isUnit ? i + 1 : k, 1);   // after the last unit button, so the units stay in order
-          baseTags.splice(at, 0, { label: u.tag + " (All)", value: u.tag, isUnit: true });
-          existingValues.add(u.tag);
-        }
-      });
-      getUniqueTopics().forEach(topic => {
-        if (!existingValues.has(topic)) {
-          baseTags.push({ label: topic.replace(/^Unit \d+:\s*/, ""), value: topic, isUnit: false });
-          existingValues.add(topic);
-        }
-      });
-      container.innerHTML = baseTags.map(tag => {
-        let count = tag.value === "All" ? questionLibrary.length : (tag.isUnit ? questionLibrary.filter(q => q.unitTag === tag.value).length : questionLibrary.filter(q => q.topic === tag.value).length);
-        return `<button type="button" onclick="setFilterTag('${tag.value.replace(/'/g, "\\'")}')" class="px-2.5 py-1 rounded-full text-xs font-semibold transition border ${activeFilterTag === tag.value ? 'bg-blue-600 text-white border-blue-600 shadow-sm' : 'bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200'}">${tag.label} <span class="opacity-75">(${count})</span></button>`;
+      const unitPanel = document.getElementById("unitFilterPanel"), topicPanel = document.getElementById("topicFilterPanel");
+      if (!unitPanel || !topicPanel) return;
+      const esc = (t) => t.replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+      const units = CED_UNITS.filter(u => questionLibrary.some(q => q.unitTag === u.tag));
+      const topicsOf = (tag) => getUniqueTopics().filter(t => questionLibrary.some(q => q.topic === t && q.unitTag === tag));
+      const row = (checked, disabled, onclick, label, count) => `<label class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-sm ${disabled ? 'text-slate-400 cursor-not-allowed' : 'text-slate-800 hover:bg-slate-50 cursor-pointer'}"><input type="checkbox" ${checked ? 'checked' : ''} ${disabled ? 'disabled' : ''} onchange="${onclick}" class="w-4 h-4 rounded border-slate-300 shrink-0 ${disabled ? '' : 'cursor-pointer'}" /><span class="flex-1">${label}</span><span class="text-xs ${disabled ? 'text-slate-300' : 'text-slate-500'}">${count}</span></label>`;
+      unitPanel.innerHTML = units.map(u => row(filterUnits.has(u.tag), false, `toggleFilterUnit('${esc(u.tag)}')`, u.tag, questionLibrary.filter(q => q.unitTag === u.tag).length)).join("");
+      topicPanel.innerHTML = units.map(u => {
+        const off = filterUnits.size > 0 && !filterUnits.has(u.tag);
+        return `<div class="px-2.5 pt-2 pb-1 text-xs font-bold ${off ? 'text-slate-300' : 'text-slate-500'}">${u.tag}</div>` + topicsOf(u.tag).map(t => row(filterTopics.has(t), off, `toggleFilterTopic('${esc(t)}')`, t.replace(/^Unit \d+:\s*/, ""), questionLibrary.filter(q => q.topic === t).length)).join("");
       }).join("");
+      const lbl = (n, one, many) => n === 0 ? "none" : (n === 1 ? one : n + " " + many);
+      const firstUnit = [...filterUnits][0] || "", firstTopic = ([...filterTopics][0] || "").replace(/^Unit \d+:\s*/, "");
+      document.getElementById("unitFilterLabel").textContent = "Units: " + lbl(filterUnits.size, firstUnit.replace(/^(Unit \d+):.*/, "$1"), "selected");
+      document.getElementById("topicFilterLabel").textContent = "Topics: " + lbl(filterTopics.size, firstTopic, "selected");
+      document.getElementById("filterAllCount").textContent = "(" + questionLibrary.length + ")";
+      const allBox = document.getElementById("filterAllCheckbox"); if (allBox) allBox.checked = filterAll;
+      ["unitFilterBtn", "topicFilterBtn"].forEach(id => { const b = document.getElementById(id); if (b) { b.disabled = filterAll; b.title = filterAll ? "Uncheck \u201cAll Questions\u201d to filter by unit or topic" : ""; } });
+      if (filterAll) closeFilterDropdowns();
+      const clr = document.getElementById("clearFiltersBtn"); if (clr) clr.classList.toggle("hidden", !(filterAll || filterUnits.size || filterTopics.size));
     }
 
-    function setFilterTag(tag) {
-      activeFilterTag = tag; currentLibraryPage = 1;
-      // Choosing a unit/topic shows each of its diagrams by default (you can still hide one with its Diagram button); "All" clears them.
+    function toggleFilterDropdown(which) {
+      if (filterAll) return;
+      const panel = document.getElementById(which + "FilterPanel"), other = document.getElementById((which === "unit" ? "topic" : "unit") + "FilterPanel");
+      if (other) other.classList.add("hidden");
+      if (panel) panel.classList.toggle("hidden");
+    }
+    function closeFilterDropdowns() { ["unitFilterPanel", "topicFilterPanel"].forEach(id => { const p = document.getElementById(id); if (p) p.classList.add("hidden"); }); }
+    document.addEventListener("click", (e) => { if (!e.target.closest || !e.target.closest("[data-filter-dd]")) closeFilterDropdowns(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeFilterDropdowns(); });
+
+    function applyLibraryFilters() {
+      currentLibraryPage = 1;
+      // Filtering by unit or topic shows each matching question's diagram (each can still be hidden); "All Questions" starts with them hidden.
       visibleDiagramIds = new Set();
-      if (tag !== "All") {
-        const isUnit = CED_UNITS.some(u => u.tag === tag);
-        questionLibrary.forEach(q => { if (q.diagram && (isUnit ? q.unitTag === tag : q.topic === tag)) visibleDiagramIds.add(q.id); });
-      } renderTagFilterPills(); renderLibraryList(); }
+      if (!filterAll) getFilteredQuestions().forEach(q => { if (q.diagram) visibleDiagramIds.add(q.id); });
+      renderTagFilterPills(); renderLibraryList();
+    }
+    function toggleFilterUnit(tag) {
+      if (filterUnits.has(tag)) filterUnits.delete(tag); else filterUnits.add(tag);
+      // Checking units narrows the topic list: drop any checked topic that is outside the checked units.
+      if (filterUnits.size) [...filterTopics].forEach(t => { const q = questionLibrary.find(x => x.topic === t); if (q && !filterUnits.has(q.unitTag)) filterTopics.delete(t); });
+      applyLibraryFilters();
+    }
+    function toggleFilterTopic(topic) { if (filterTopics.has(topic)) filterTopics.delete(topic); else filterTopics.add(topic); applyLibraryFilters(); }
+    function setFilterAll(on) { filterAll = !!on; applyLibraryFilters(); }
+    function clearLibraryFilters() { filterAll = false; filterUnits.clear(); filterTopics.clear(); applyLibraryFilters(); }
+    // Older entry point: "All", a unit tag or a topic name.
+    function setFilterTag(tag) {
+      filterUnits.clear(); filterTopics.clear(); filterAll = tag === "All";
+      if (!filterAll) { if (CED_UNITS.some(u => u.tag === tag)) filterUnits.add(tag); else filterTopics.add(tag); }
+      applyLibraryFilters();
+    }
     function handleLibrarySearch() { currentLibraryPage = 1; renderLibraryList(); }
+    function libraryFiltersEmpty() { return !filterAll && filterUnits.size === 0 && filterTopics.size === 0; }
 
     function getFilteredQuestions() {
       const qStr = (document.getElementById("librarySearchInput")?.value || "").trim().toLowerCase();
-      const isCedUnitFilter = CED_UNITS.some(u => u.tag === activeFilterTag);
+      // Nothing checked: show nothing, unless the teacher is searching (then search the whole library).
+      if (libraryFiltersEmpty() && !qStr) return [];
       return questionLibrary.filter(q => {
-        let matchesTag = activeFilterTag === "All" ? true : (isCedUnitFilter ? q.unitTag === activeFilterTag : q.topic === activeFilterTag);
-        if (!matchesTag) return false;
+        if (!filterAll) {
+          if (filterUnits.size && !filterUnits.has(q.unitTag)) return false;
+          if (filterTopics.size && !filterTopics.has(q.topic)) return false;
+        }
         if (!qStr) return true;
         const promptPreview = renderFormattedPrompt(q).toLowerCase();
         return q.id.toLowerCase().includes(qStr) || q.docNum.toLowerCase().includes(qStr) || q.title.toLowerCase().includes(qStr) || q.topic.toLowerCase().includes(qStr) || (q.unitTag && q.unitTag.toLowerCase().includes(qStr)) || promptPreview.includes(qStr);
@@ -1431,7 +1475,10 @@ img,video{max-width:100%;height:auto}
       if (!container) return;
       if (filtered.length === 0) {
         renderLibraryPagination(0, 0, 0, 0);
-        container.innerHTML = `<div class="bg-white rounded-2xl p-8 text-center border border-slate-200 text-slate-500">No questions match your current search or tag filter. Try selecting "All Questions" or clearing the search bar.</div>`;
+        const searching = (document.getElementById("librarySearchInput")?.value || "").trim();
+        container.innerHTML = libraryFiltersEmpty() && !searching
+          ? `<div class="bg-white rounded-2xl p-8 text-center border border-slate-200 text-slate-500">Check a unit or topic above to see questions.</div>`
+          : `<div class="bg-white rounded-2xl p-8 text-center border border-slate-200 text-slate-500">No questions match your current filters or search. Try another unit or topic, check &ldquo;All Questions,&rdquo; or clear the search bar.</div>`;
         return;
       }
       const totalPages = Math.max(1, Math.ceil(filtered.length / PROBLEMS_PER_PAGE));
@@ -2461,7 +2508,9 @@ img,video{max-width:100%;height:auto}
       }
 
       currentLibraryPage = 1;
-      renderLibraryList();
+      // Show the recipe's questions: check the units they come from.
+      filterAll = false; filterTopics.clear(); filterUnits = new Set(ids.map(id => (questionLibrary.find(q => q.id === id) || {}).unitTag).filter(Boolean));
+      applyLibraryFilters();
       let msg = 'Loaded "' + (recipe.appName || "your recipe") + '": ' + ids.length + (ids.length === 1 ? " question is" : " questions are") + " now selected in your saved order. Click Build a Review App to continue.";
       if (missing.length > 0) msg += " " + missing.length + (missing.length === 1 ? " question" : " questions") + " from the recipe could not be found in the library and " + (missing.length === 1 ? "was" : "were") + " skipped: " + missing.slice(0, 12).join(", ") + (missing.length > 12 ? ", and more" : "") + ".";
       const fromLanding = mgEl("landingView") && !mgEl("landingView").classList.contains("mg-hide");
@@ -2851,7 +2900,7 @@ img,video{max-width:100%;height:auto}
     requestAnimationFrame(frame);
     }
     
-    const APP_VERSION = "v70";
+    const APP_VERSION = "v71";
     const STUDIO_BADGE = "Teacher Studio \u00b7 " + APP_VERSION;
     let appMode = null;                       // "physics" | "fbd" | "both"
     let fbdStash = null;   // FBD choices from a loaded recipe, kept even while the FBD section is switched off

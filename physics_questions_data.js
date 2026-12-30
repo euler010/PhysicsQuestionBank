@@ -8263,7 +8263,7 @@ enBallThrow: (v) => { const th = v.th * Math.PI / 180, cy = 196 - 170 * Math.tan
       + carS(220, 160, A) + ar(200, 104, 270, 104, G) + tx(235, 92, `${f(v.v, 0)} km/h`, G, "middle", 12) + dim(300, 182, 392, 182, `${f(v.x, 1)} m`, 346, 178).replace('y="178"', 'y="198"')
       + lbs(20, 34, [`car: ${v.m.toLocaleString()} kg`, "stops in this distance", "k = ?"])),
 
-enTrampoline: (v) => svg(235, grd(20, 420, 214) + `<rect x="100" y="80" width="90" height="134" fill="#fde68a" stroke="#b45309" stroke-width="2.5"/>` + man(145, 80, A) + ar(170, 70, 170, 30, G) + tx(178, 44, `${f(v.v0, 1)} m/s`, G, "start", 12)
+enTrampoline: (v) => svg(235, grd(20, 420, 214) + `<rect x="100" y="80" width="90" height="134" fill="#fde68a" stroke="#b45309" stroke-width="2.5"/>` + man(180, 80, A) + ar(206, 70, 206, 30, G) + tx(212, 44, `${f(v.v0, 1)} m/s`, G, "start", 12)
       + ln(196, 190, 326, 190, A, 4) + ln(206, 190, 206, 214, T, 2.5) + ln(316, 190, 316, 214, T, 2.5) + ln(44, 80, 98, 80, S, 1, "3 3") + ln(44, 190, 190, 190, S, 1, "3 3")
       + dim(54, 80, 54, 190, `${f(v.h, 1)} m`, 48, 140, "end") + lbs(250, 70, [`artist: ${f(v.m, 0)} kg`, `k = ${sci(f(v.kE4, 1), 4)} N/m`, "how far down = ?"])),
 
@@ -8316,15 +8316,15 @@ enGlider: (v) => { const ex = 410, phi = Math.atan2(214 - 52, ex - 150) * 180 / 
       + ar(150, 34, 210, 34, G) + tx(214, 38, `${f(v.v0, 0)} km/h`, G, "start", 12) + dim(36, 54, 36, 214, `${v.h.toLocaleString()} m`, 42, 140, "start") + lbs(250, 90, [`glider + pilot: ${f(v.m, 0)} kg`, `lands at ${f(v.vf, 0)} km/h`]) + tx(420, 232, "(not to scale)", K, "end", 10)); },
 
 enPianoLift: (v) => svg(235, grd(20, 420, 214) + `<rect x="200" y="44" width="150" height="170" fill="#f8fafc" stroke="${T}" stroke-width="2.5"/>` + `<rect x="210" y="70" width="40" height="30" fill="#bfdbfe" stroke="${A}" stroke-width="2"/>`
-      + bx(268, 20, 66, 24, "#7c3aed", "#ddd6fe", `${f(v.P, 1)} hp`, 11) + ln(268, 32, 140, 32, T, 3) + ln(200, 46, 146, 46, T, 3) + circ(140, 40, 8, "#fff", T, 2.5) + ln(132, 40, 132, 160, T, 2) + bx(100, 160, 64, 50, "#92400e", "#fde68a", "piano")
-      + ln(60, 85, 208, 85, S, 1, "3 3") + dim(70, 214, 70, 85, `${f(v.h, 1)} m`, 64, 150, "end") + lbs(360, 120, [`${f(v.m, 0)} kg`, "time = ?"])),
+      + bx(268, 20, 66, 24, "#7c3aed", "#ddd6fe", `${f(v.P, 1)} hp`, 11) + ln(268, 32, 140, 32, T, 3) + ln(200, 46, 146, 46, T, 3) + circ(140, 40, 8, "#fff", T, 2.5) + ln(132, 40, 132, 186, T, 2) + bx(117, 186, 30, 24, "#92400e", "#fde68a") + tx(154, 204, "piano", K, "start", 11)
+      + ln(60, 85, 208, 85, S, 1, "3 3") + dim(70, 214, 70, 85, `${f(v.h, 1)} m`, 64, 150, "end") + lbs(356, 120, [`piano:`, `${f(v.m, 0)} kg`, "time = ?"])),
 
     enTackle: (v) => svg(190, grd(20, 420, 160) + man(150, 160, A) + man(250, 160, R) + ar(170, 90, 230, 90, G) + tx(200, 80, `${f(v.v, 1)} m/s`, G, "middle", 12) + lbs(290, 70, [`runner: ${f(v.m, 0)} kg`, `stopped in ${f(v.t, 2)} s`])),
 
     enCarCruise: (v) => svg(190, grd(20, 420, 150) + carS(200, 150, A) + ar(244, 126, 314, 126, G) + tx(280, 114, `${f(v.v, 0)} km/h`, G, "middle", 12) + ar(150, 120, 80, 120, R) + tx(116, 108, "drag = ?", R, "middle", 12)
       + lbs(20, 30, [`engine: ${f(v.P, 0)} hp`, "steady speed"])),
 
-    enShotPut: (v) => svg(190, grd(20, 420, 160) + man(150, 160, A) + ln(162, 126, 186, 116, A, 3) + circ(194, 112, 9, "#cbd5e1", T, 2.5) + ar(210, 112, 290, 112, G) + tx(250, 100, `0 &rarr; ${f(v.v, 0)} m/s`, G, "middle", 12)
+    enShotPut: (v) => svg(190, grd(20, 420, 160) + `<circle cx="150" cy="112" r="8" fill="${B}" stroke="${A}" stroke-width="2.5"/>` + ln(150, 120, 150, 142, A, 3) + ln(150, 142, 142, 160, A, 3) + ln(150, 142, 158, 160, A, 3) + ln(150, 126, 139, 134, A, 3) + ln(150, 126, 161, 118, A, 3) + circ(167, 113, 7, "#cbd5e1", T, 2.5) + ar(180, 113, 260, 113, G) + tx(220, 101, `0 &rarr; ${f(v.v, 0)} m/s`, G, "middle", 12)
       + lbs(300, 40, [`shot: ${f(v.m, 1)} kg`, `in ${f(v.t, 1)} s`])),
 
     enCarCoast: (v) => svg(190, grd(20, 420, 150) + carS(160, 150, A) + ar(204, 126, 280, 126, G) + tx(242, 114, `${f(v.v1, 0)} &rarr; ${f(v.v2, 0)} m/s`, G, "middle", 12)
@@ -8466,7 +8466,7 @@ enPoleVault: (v) => { const d = Math.hypot(190, 276), ux = 190 / d, uy = -276 / 
       + ar(150, 190, 150 + 50 * ux, 190 + 50 * uy, G) + tx(160 + 50 * ux, 196 + 50 * uy, `${f(v.v1, 1)} m/s`, G, "start", 12) + ln(110, 53, 316, 53, S, 1, "3 3") + ln(110, 190, 144, 190, S, 1, "3 3") + dim(118, 190, 118, 53, "rise = ?", 112, 124, "end") + lb(20, 30, `vaulter: ${f(v.m, 1)} kg`)); },
 
 enWagon: (v) => { const th = v.th * Math.PI / 180, Lh = 70, hx = 180 + Lh * Math.cos(th), hy = 132 - Lh * Math.sin(th), px = hx + 26, g = 160, c = A;
-      const girl = circ(px, g - 126, 13, "#fff", c, 2.5) + ln(px, g - 113, px, g - 58, c, 3.5) + ln(px, g - 58, px - 14, g, c, 3.5) + ln(px, g - 58, px + 14, g, c, 3.5) + ln(px, g - 102, hx, hy, c, 3) + ln(px, g - 102, px + 18, g - 66, c, 3);
+      const girl = `<path d="M ${px - 14} ${g - 124} Q ${px - 16} ${g - 146} ${px} ${g - 141} Q ${px + 16} ${g - 146} ${px + 14} ${g - 124} Q ${px + 24} ${g - 112} ${px + 20} ${g - 96} Q ${px + 13} ${g - 108} ${px + 11} ${g - 120} Q ${px} ${g - 134} ${px - 11} ${g - 120} Q ${px - 13} ${g - 108} ${px - 20} ${g - 96} Q ${px - 24} ${g - 112} ${px - 14} ${g - 124} Z" fill="#b45309" stroke="#78350f" stroke-width="1.5"/>` + circ(px, g - 126, 12, "#fff", c, 2.5) + ln(px, g - 114, px, g - 82, c, 3.5) + `<polygon points="${px},${g - 86} ${px - 18},${g - 50} ${px + 18},${g - 50}" fill="#fbcfe8" stroke="#db2777" stroke-width="2.5"/>` + ln(px - 7, g - 50, px - 11, g, c, 3.5) + ln(px + 7, g - 50, px + 11, g, c, 3.5) + ln(px, g - 102, hx, hy, c, 3) + ln(px, g - 102, px + 18, g - 66, c, 3);
       return svg(200, grd(20, 420, g) + `<rect x="70" y="110" width="110" height="34" rx="3" fill="#fecaca" stroke="${R}" stroke-width="2.5"/>` + circ(92, 150, 9, "#fff", T, 2.5) + circ(158, 150, 9, "#fff", T, 2.5)
       + circ(108, 100, 10, "#fde68a", "#b45309", 2) + circ(140, 98, 11, "#fde68a", "#b45309", 2) + ln(180, 132, hx, hy, T, 2.5) + girl
       + ar(180 + 12 * Math.cos(th) - 10 * Math.sin(th), 132 - 12 * Math.sin(th) - 10 * Math.cos(th), 180 + 62 * Math.cos(th) - 10 * Math.sin(th), 132 - 62 * Math.sin(th) - 10 * Math.cos(th), R) + tx(214, 74, `${f(v.F, 1)} N`, R, "end", 11)

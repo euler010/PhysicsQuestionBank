@@ -8143,11 +8143,10 @@ const DIAGRAM_DRAWERS = {
       + ln(100, 80, 120, 80, S, 1, "3 3") + ln(100, 172, 138, 172, S, 1, "3 3") + dim(108, 80, 108, 172, `h = ${f(v.h, 2)} m`, 100, 130, "end")
       + lbs(230, 120, [`head: ${f(v.m, 1)} kg`, "falls onto the nail", "work on nail = ?"])),
 
-    enPiano: (v) => { const x0 = 30, y0 = 214, th = v.th, Pp = onS(x0, y0, th, 250), M = onS(x0, y0, th, 175);
+    enPiano: (v) => { const x0 = 30, y0 = 214, th = v.th, Pp = onS(x0, y0, th, 250), M = onS(x0, y0, th, 183);
       return svg(235, slope(x0, y0, 400, th) + rot(th, Pp[0], Pp[1], bx(Pp[0] - 45, Pp[1] - 56, 90, 56, "#92400e", "#fde68a", "piano"))
-        + rot(th, M[0], M[1], man(M[0], M[1], A) + ln(M[0] + 10, M[1] - 34, M[0] + 30, M[1] - 34, A, 3))
-        + arc(x0, y0, 70, 0, th, P) + tx(x0 + 76, y0 - 8, `${f(v.th, 0)}&deg;`, P, "start", 12.5)
-        + lbs(20, 30, [`piano: ${f(v.m, 0)} kg`, `friction: ${f(v.fr, 0)} N`, `slides ${f(v.d, 1)} m down`, "at constant speed"])); },
+        + rot(th, M[0], M[1], circ(M[0], M[1] - 48, 8, B, A, 2.5) + ln(M[0], M[1] - 40, M[0], M[1] - 18, A, 3) + ln(M[0], M[1] - 18, M[0] - 8, M[1], A, 3) + ln(M[0], M[1] - 18, M[0] + 8, M[1], A, 3) + ln(M[0], M[1] - 35, M[0] + 22, M[1] - 41, A, 3) + ln(M[0], M[1] - 35, M[0] + 22, M[1] - 29, A, 3))
+        + arc(x0, y0, 70, 0, th, P) + tx(x0 + 76, y0 - 8, `${f(v.th, 0)}&deg;`, P, "start", 12.5)); },
 
     enMoversCrate: (v) => svg(200, grd(20, 420, 160) + bx(200, 96, 80, 64, "#92400e", "#fde68a", `${f(v.m, 1)} kg`) + man(150, 160, A) + man(120, 160, A)
       + ln(158, 128, 198, 128, A, 3) + ln(128, 128, 142, 128, A, 3) + ar(290, 128, 350, 128, G) + tx(320, 116, "constant v", G, "middle", 12)

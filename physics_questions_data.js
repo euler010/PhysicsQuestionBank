@@ -8133,14 +8133,14 @@ const DIAGRAM_DRAWERS = {
       + bx(128, 52, 44, 36, A, "#bfdbfe") + ln(96, 88, 126, 88, S, 1, "3 3") + ln(96, 150, 126, 150, S, 1, "3 3")
       + dim(104, 88, 104, 150, `h = ${f(v.hcm, 1)} cm`, 96, 124, "end") + lbs(228, 70, [`m = ${f(v.m, 2)} kg`, `k = ${f(v.k, 0)} N/m`, "dropped from rest", "compression x = ?"])),
 
-    enQuarterRamp: (v) => svg(235, `<path d="M 60 40 A 160 160 0 0 0 220 200 L 330 200 L 330 214 L 46 214 L 46 40 Z" fill="#e2e8f0" stroke="none"/>` + `<path d="M 60 40 A 160 160 0 0 0 220 200 L 330 200" fill="none" stroke="${T}" stroke-width="3"/>`
+    enQuarterRamp: (v) => svg(235, `<path d="M 60 14 L 60 40 A 160 160 0 0 0 220 200 L 330 200 L 330 214 L 46 214 L 46 14 Z" fill="#e2e8f0" stroke="none"/>` + `<path d="M 60 14 L 60 40 A 160 160 0 0 0 220 200 L 330 200" fill="none" stroke="${T}" stroke-width="3"/>`
       + ln(220, 40, 60, 40, O, 2, "5 4") + ln(220, 40, 220, 200, O, 2, "5 4") + tx(140, 32, `R = ${f(v.R, 2)} m`, "#b45309", "middle", 12.5)
-      + bx(52, 22, 18, 18, A, "#bfdbfe") + bx(250, 182, 18, 18, A, "#bfdbfe") + ar(274, 191, 318, 191, G) + tx(296, 176, `${f(v.v, 2)} m/s`, G, "middle", 12)
+      + bx(61.5, 22, 18, 18, A, "#bfdbfe") + bx(250, 182, 18, 18, A, "#bfdbfe") + ar(274, 191, 318, 191, G) + tx(296, 176, `${f(v.v, 2)} m/s`, G, "middle", 12)
       + lbs(250, 70, [`m = ${f(v.m, 1)} kg`, "starts from rest", "quarter circle"])),
 
     enHammer: (v) => svg(235, `<rect x="60" y="200" width="260" height="14" fill="#fde68a" stroke="#b45309" stroke-width="2"/>` + ln(150, 200, 150, 172, T, 3) + ln(140, 172, 160, 172, T, 3)
-      + `<rect x="122" y="56" width="56" height="24" rx="3" fill="#cbd5e1" stroke="${T}" stroke-width="2.5"/>` + `<rect x="176" y="62" width="110" height="11" rx="4" fill="#fde68a" stroke="#b45309" stroke-width="2"/>`
-      + ln(100, 80, 120, 80, S, 1, "3 3") + ln(100, 172, 138, 172, S, 1, "3 3") + dim(108, 80, 108, 172, `h = ${f(v.h, 2)} m`, 100, 130, "end")
+      + `<path d="M 161 47 L 268 45 Q 292 44 292 51 Q 292 58 268 57 L 161 55 Z" fill="#fde68a" stroke="#b45309" stroke-width="2"/>` + `<path d="M 246 45.4 L 268 45 Q 292 44 292 51 Q 292 58 268 57 L 246 56.6 Z" fill="#1e293b" stroke="${T}" stroke-width="2"/>` + `<path d="M 141 38 C 140 24 150 12 170 8 L 172 15 C 158 19 152 28 153 38 Z" fill="#cbd5e1" stroke="${T}" stroke-width="2"/>` + `<rect x="138" y="37" width="24" height="22" rx="2" fill="#cbd5e1" stroke="${T}" stroke-width="2.5"/>` + `<rect x="143" y="58" width="14" height="12" fill="#cbd5e1" stroke="${T}" stroke-width="2"/>` + `<rect x="139" y="69" width="22" height="11" rx="2" fill="#cbd5e1" stroke="${T}" stroke-width="2.5"/>`
+      + ln(100, 80, 136, 80, S, 1, "3 3") + ln(100, 172, 138, 172, S, 1, "3 3") + dim(108, 80, 108, 172, `h = ${f(v.h, 2)} m`, 100, 130, "end")
       + lbs(230, 120, [`head: ${f(v.m, 1)} kg`, "falls onto the nail", "work on nail = ?"])),
 
     enPiano: (v) => { const x0 = 30, y0 = 214, th = v.th, Pp = onS(x0, y0, th, 250), M = onS(x0, y0, th, 183);

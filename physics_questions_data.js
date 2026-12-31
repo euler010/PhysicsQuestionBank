@@ -8536,7 +8536,7 @@ enThrowUp: (v) => { const g = 210, top = 30, hy = g - 34, ymax = v.h0 + v.v * v.
         + ar(310, hb + 8, 310, 34, T) + tx(318, 42, "+y", K, "start", 12) + ln(304, g, 316, g, T, 2) + tx(320, g + 15, "y = 0", K, "start", 11) + tx(320, pf + 4, "y = ?", K, "start", 11)); },
 
     enRampMike: (v) => { const x0 = 40, y0 = 205, L = 300, th = v.th, top = onS(x0, y0, th, L - 14), mid = onS(x0, y0, th, L / 2);
-      return svg(225, slope(x0, y0, L, th) + man(top[0], top[1] + 1, A) + rot(th, mid[0], mid[1], tx(mid[0], mid[1] - 8, `${f(v.L, 2)} m`, K, "middle", 12.5))
+      return svg(225, slope(x0, y0, L, th) + ((x, y, k) => `<circle cx="${x}" cy="${y - 48}" r="8" fill="${B}" stroke="${A}" stroke-width="2.5"/>` + ln(x, y - 40, x, y - 18, A, 3) + ln(x - 12, y - 34, x + 12, y - 34, A, 3) + ln(x, y - 18, x - 8, y + 8 * k, A, 3) + ln(x, y - 18, x + 8, y - 8 * k, A, 3))(top[0], top[1], Math.tan(th * Math.PI / 180)) + rot(th, mid[0], mid[1], tx(mid[0], mid[1] - 8, `${f(v.L, 2)} m`, K, "middle", 12.5))
         + arc(x0, y0, 70, 0, th, P) + tx(x0 + 76, y0 - 6, `${f(v.th, 1)}&deg;`, P, "start", 12.5)
         + lbs(20, 30, [`Mike: ${f(v.m, 1)} kg`, "PE relative to the ground = ?"])); },
 

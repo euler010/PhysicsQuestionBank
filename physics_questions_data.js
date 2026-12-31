@@ -7925,9 +7925,9 @@ const DIAGRAM_DRAWERS = {
       + ln(190, 52, 310, 52, O, 2.5) + tx(262, 70, `r = ${f(v.r, 2)} m`, "#b45309", "middle", 12) + spin(190, 30, 34, 10, R)
       + man(294, 190, A) + lb(322, 90, `${f(v.rpm, 1)} rpm`) + lb(322, 116, `&mu;${sb("s")} = ?`) + lb(322, 150, "floor drops") + lb(322, 170, "away")),
 
-    swingRide: (v) => { const th = v.theta * Math.PI / 180, L = 150, x2 = 110 + L * Math.sin(th), y2 = 30 + L * Math.cos(th);
-      return svg(235, ln(110, 15, 110, 225, S, 1.5, "5 4") + dot(110, 30, T) + ln(110, 30, x2, y2, T, 2.5) + `<rect x="${x2 - 12}" y="${y2}" width="24" height="10" rx="3" fill="#fecaca" stroke="${R}" stroke-width="2"/>` + circ(x2, y2 - 8, 6, B, A, 2)
-        + `<path d="M 110 78 A 48 48 0 0 0 ${110 + 48 * Math.sin(th)} ${30 + 48 * Math.cos(th)}" fill="none" stroke="${P}" stroke-width="2"/>` + tx(128, 98, `${f(v.theta, 1)}&deg;`, P, "start", 12)
+    swingRide: (v) => { const th = v.theta * Math.PI / 180, L = 120, x2 = 110 + L * Math.sin(th), y2 = 30 + L * Math.cos(th);
+      return svg(235, ln(110, 15, 110, 225, S, 1.5, "5 4") + dot(110, 30, T) + ln(110, 30, x2, y2, T, 2.5) + ln(x2, y2, x2 - 26, y2 + 56, T, 1.5) + ln(x2, y2, x2 + 26, y2 + 56, T, 1.5) + `<rect x="${x2 - 28}" y="${y2 + 54}" width="56" height="6" rx="2" fill="#fecaca" stroke="${R}" stroke-width="2"/>` + circ(x2 + 2, y2 + 22, 7, B, A, 2.5) + ln(x2 + 2, y2 + 29, x2 + 2, y2 + 54, A, 3) + ln(x2 + 2, y2 + 54, x2 + 19, y2 + 54, A, 3) + ln(x2 + 19, y2 + 54, x2 + 20, y2 + 72, A, 3) + ln(x2 + 2, y2 + 36, x2 + 16, y2 + 38, A, 3)
+        + `<path d="M 110 78 A 48 48 0 0 0 ${110 + 48 * Math.sin(th)} ${30 + 48 * Math.cos(th)}" fill="none" stroke="${P}" stroke-width="2"/>` + tx(110 + 60 * Math.sin(th) + 6, 30 + 60 * Math.cos(th) + 4, `${f(v.theta, 1)}&deg;`, P, "start", 12)
         + lb(282, 70, `L = ${f(v.L, 1)} m`) + lb(282, 96, `m = ${f(v.m, 1)} kg`) + lb(282, 122, "boy + seat") + lb(282, 160, "path: horizontal circle")); },
 
     carCurveAccel: (v) => svg(235, `<path d="M 168 20 A 230 230 0 0 0 168 216" fill="none" stroke="${T}" stroke-width="2.5"/><path d="M 208 20 A 230 230 0 0 0 208 216" fill="none" stroke="${T}" stroke-width="2.5"/>`
@@ -7935,7 +7935,7 @@ const DIAGRAM_DRAWERS = {
       + lb(250, 160, `v: ${f(v.v0, 1)} &rarr; ${f(v.v1, 1)} m/s`) + lb(250, 184, `in ${f(v.t, 1)} s (uniform)`) + lb(250, 54, "top view")),
 
     bankedBlock: (v) => svg(235, `<polygon points="40,200 330,200 330,70" fill="#e2e8f0" stroke="${T}" stroke-width="2.5"/>`
-      + `<g transform="rotate(-24.1 185 135)"><rect x="160" y="111" width="50" height="26" rx="3" fill="#bfdbfe" stroke="${A}" stroke-width="2.5"/></g>`
+      + `<g transform="rotate(-24.15 185 135)"><rect x="160" y="108.5" width="50" height="26" rx="3" fill="#bfdbfe" stroke="${A}" stroke-width="2.5"/></g>`
       + `<path d="M 100 200 A 60 60 0 0 0 95 176" fill="none" stroke="${P}" stroke-width="2"/>` + tx(110, 190, "&theta; = ?", P, "start", 12)
       + lb(250, 34, `m = ${f(v.m, 1)} kg`) + lb(20, 34, `r = ${f(v.r, 1)} m`) + lb(20, 58, `v = ${f(v.v, 1)} m/s`) + lb(40, 225, "frictionless banked track (cross section)")),
 
@@ -7993,7 +7993,7 @@ const DIAGRAM_DRAWERS = {
       + `<rect x="196" y="160" width="48" height="18" rx="5" fill="#bfdbfe" stroke="${A}" stroke-width="2.5"/>` + ar(220, 156, 220, 96, R) + tx(232, 112, `F${sb("N")} = ${f(v.k, 2)} mg`, R, "start", 12.5)
       + ar(150, 170, 110, 170, G) + tx(110, 160, "v = ?", G, "end", 12.5) + lb(20, 22, `radius of curvature r = ${f(v.r, 1)} m`)),
 
-    rightAngleMasses: (v) => svg(235, ln(80, 50, 330, 50, S, 1.5, "5 4") + ln(80, 50, 80, 190, S, 1.5, "5 4") + `<path d="M 80 64 L 94 64 L 94 50" fill="none" stroke="${S}" stroke-width="1.5"/>`
+    rightAngleMasses: (v) => svg(235, ln(80, 50, 330, 50, S, 1.5, "5 4") + ln(80, 50, 80, 190, S, 1.5, "5 4")
       + circ(80, 50, 18, "#fde047", "#ca8a04", 2.5) + tx(80, 55, "A", T, "middle", 13) + circ(330, 50, 20, "#86efac", G, 2.5) + tx(330, 55, "B", T, "middle", 13) + circ(80, 190, 15, "#93c5fd", A, 2.5) + tx(80, 195, "C", T, "middle", 13)
       + tx(205, 40, `${f(v.dAB, 1)} m`, K, "middle", 12.5) + tx(66, 124, `${f(v.dAC, 1)} m`, K, "end", 12.5)
       + lb(220, 120, `m${sb("A")} = ${f(v.mA, 1)} kg`) + lb(220, 146, `m${sb("B")} = ${f(v.mB, 1)} kg`) + lb(220, 172, `m${sb("C")} = ${f(v.mC, 1)} kg`)),
@@ -8026,10 +8026,10 @@ const DIAGRAM_DRAWERS = {
       + lb(262, 100, `R = ${Math.round(v.RKm).toLocaleString()} km`) + lb(262, 126, `g = ${f(v.g, 2)} m/s&sup2;`) + lb(262, 160, "planet mass M = ?")),
 
     curveCarLevel: (v) => svg(235, circ(170, 118, 82, "none", S, 2, "6 5") + dot(170, 118) + ln(170, 118, 252, 118, O, 2.5) + tx(198, 110, `r = ${f(v.r, 0)} m`, "#b45309", "middle", 12)
-      + carTop(252, 118) + ar(252, 96, 252, 48, G) + tx(264, 62, `v = ${f(v.vKmh, 0)} km/h`, G, "start", 12.5) + lb(300, 150, `&mu;${sb("s")} = ?`) + lb(20, 225, "top view: level (unbanked) curve")),
+      + carTop(252, 118) + ar(252, 96, 252, 48, G) + tx(264, 62, `v = ${f(v.vKmh, 0)} km/h`, G, "start", 12.5) + lb(300, 150, `&mu;${sb("s")} = ?`) + lb(212, 225, "top view: level (unbanked) curve", "middle")),
 
     jetLoop: (v) => svg(235, circ(170, 112, 92, "none", S, 2, "6 5") + dot(170, 112) + ln(170, 112, 170, 204, O, 2) + tx(178, 160, "r = ?", "#b45309", "start", 12.5)
-      + `<polygon points="148,196 196,204 148,212" fill="#bfdbfe" stroke="${A}" stroke-width="2.5"/>` + ar(204, 204, 250, 204, G) + tx(256, 209, `v = ${f(v.vKmh, 0)} km/h`, G, "start", 12.5)
+      + `<path d="M 134 186 L 144 186 L 158 199 L 196 199 Q 210 201 212 204 Q 210 207 196 209 L 140 209 Q 133 208 134 200 Z" fill="#bfdbfe" stroke="${A}" stroke-width="2.5" stroke-linejoin="round"/>` + `<path d="M 160 205 L 186 205 L 170 218 L 159 218 Z" fill="#93c5fd" stroke="${A}" stroke-width="2" stroke-linejoin="round"/>` + `<path d="M 188 200 Q 197 198.5 203 202 L 189 202.5 Z" fill="#e0f2fe" stroke="${A}" stroke-width="1.5"/>` + ar(218, 204, 258, 204, G) + tx(264, 209, `v = ${f(v.vKmh, 0)} km/h`, G, "start", 12.5)
       + lb(290, 70, `a${sb("c")} &le; ${f(v.k, 1)} g`) + lb(290, 96, "at the lowest point")),
 
     ferrisWheel: (v) => { let s = ""; for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; s += ln(150, 105, 150 + 85 * Math.cos(a), 105 + 85 * Math.sin(a), S, 1.5) + `<rect x="${150 + 85 * Math.cos(a) - 7}" y="${105 + 85 * Math.sin(a) - 5}" width="14" height="12" rx="2" fill="#fecaca" stroke="${R}" stroke-width="1.5"/>`; }

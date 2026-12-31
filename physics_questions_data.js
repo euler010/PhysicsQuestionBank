@@ -8265,7 +8265,7 @@ const DIAGRAM_DRAWERS = {
         + tx(190, y(v.x0) + 20, `${f(v.m, 1)} kg`, T, "start", 12) + lbs(250, 60, [`k = ${f(v.k, 0)} N/m`, `spring end at ${f(v.x0, 0)} cm`, "released from rest", "lowest point = ?"])); },
 
 enBallThrow: (v) => { const th = v.th * Math.PI / 180, cy = 196 - 170 * Math.tan(th), py = 196 - 85 * Math.tan(th); return svg(235, grd(20, 420, 205) + `<path d="M 50 196 Q 220 ${cy.toFixed(1)} 390 196" fill="none" stroke="${S}" stroke-width="2" stroke-dasharray="6 5"/>` + circ(50, 196, 7, "#fecaca", R, 2.5)
-      + ar(50, 196, 50 + 80 * Math.cos(th), 196 - 80 * Math.sin(th), G) + tx(58 + 80 * Math.cos(th), 192 - 80 * Math.sin(th), `${f(v.v, 1)} m/s`, G, "start", 12) + ln(50, 196, 140, 196, S, 1.5, "4 3") + arc(50, 196, 40, 0, v.th, P) + tx(96, 190, `${f(v.th, 0)}&deg;`, P, "start", 12)
+      + ar(50, 196, 50 + 80 * Math.cos(th), 196 - 80 * Math.sin(th), G) + tx(42 + 80 * Math.cos(th), 188 - 80 * Math.sin(th), `${f(v.v, 1)} m/s`, G, "end", 12) + ln(50, 196, 140, 196, S, 1.5, "4 3") + arc(50, 196, 40, 0, v.th, P) + tx(96, 190, `${f(v.th, 0)}&deg;`, P, "start", 12)
       + dot(220, py, T) + tx(220, py - 14, "v = ? , h = ?", K, "middle", 12) + lb(300, 40, `ball: ${f(v.m, 0)} g`)); },
 
     enCarSpring: (v) => svg(200, grd(20, 420, 160) + `<rect x="392" y="80" width="18" height="80" fill="#cbd5e1" stroke="${T}" stroke-width="2.5"/>` + coil(300, 132, 392, 132, 7, 12, T) + ln(300, 116, 300, 148, T, 3)
@@ -8485,7 +8485,7 @@ enWagon: (v) => { const th = v.th * Math.PI / 180, Lh = 70, hx = 180 + Lh * Math
       + dim(130, 172, 130 + v.d * 60, 172, `${f(v.d, 1)} m`, 130 + v.d * 30, 168) + lb(300, 40, `player: ${f(v.m, 1)} kg`)),
 
     enDiver: (v) => svg(235, `<path d="M 20 60 L 120 60 L 126 90 L 112 130 L 124 175 L 116 214 L 20 214 Z" fill="#e2e8f0" stroke="${T}" stroke-width="2.5"/>` + `<rect x="116" y="196" width="310" height="18" fill="#bfdbfe" stroke="none"/>` + ln(116, 196, 425, 196, A, 2.5)
-      + man(96, 60, A) + ar(104, 40, 144, 40, G) + tx(150, 44, "v = ?", G, "start", 12) + `<path d="M 120 58 Q 210 60 260 196" fill="none" stroke="${S}" stroke-width="2" stroke-dasharray="6 5"/>`
+      + `<g fill="none" stroke="${A}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="104,38 110,17"/><polyline points="104,38 112,48 116,59"/><polyline points="104,38 94,47 83,41"/><polyline points="109,21 119,27 126,19"/><polyline points="109,21 98,28 91,22"/></g><circle cx="113" cy="9" r="7" fill="${B}" stroke="${A}" stroke-width="2.5"/>` + ar(134, 30, 174, 30, G) + tx(180, 34, "v = ?", G, "start", 12) + `<path d="M 120 58 Q 210 60 260 196" fill="none" stroke="${S}" stroke-width="2" stroke-dasharray="6 5"/>`
       + ln(130, 60, 330, 60, S, 1, "3 3") + dim(320, 60, 320, 196, `${f(v.h, 1)} m`, 326, 132, "start") + ar(262, 170, 272, 200, G) + tx(280, 186, `${f(v.v, 1)} m/s`, G, "start", 12)),
 
     enBlockOppose: (v) => svg(190, grd(20, 420, 150) + bx(70, 100, 70, 50, A, "#bfdbfe", `${f(v.m, 2)} kg`) + ar(146, 116, 216, 116, G) + tx(181, 104, `${f(v.v, 2)} m/s east`, G, "middle", 12)

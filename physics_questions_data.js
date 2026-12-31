@@ -8201,7 +8201,7 @@ const DIAGRAM_DRAWERS = {
       + circ(250, 80, 16, "#bfdbfe", A, 2.5) + ar(270, 80, 350, 80, G) + tx(310, 68, "? &times; v", G, "middle", 13) + tx(220, 120, `KE becomes ${v.n} &times; larger`, K, "middle", 12)
       + tx(120, 152, "b.", K, "middle", 13) + circ(80, 172, 12, "#bbf7d0", G, 2.5) + ar(96, 172, 160, 172, G) + tx(200, 177, "&rarr;", K, "middle", 18) + circ(250, 172, 12, "#bbf7d0", G, 2.5) + ar(266, 172, 266 + 64 / v.s, 172, G) + tx(276 + 64 / v.s, 177, `v &divide; ${v.s}`, G, "start", 13)),
 
-    enCarStop: (v) => svg(190, grd(20, 420, 150) + carS(150, 150, A) + ar(194, 126, 270, 126, G) + tx(232, 114, `${f(v.v, 0)} km/h`, G, "middle", 12.5) + `<rect x="352" y="104" width="8" height="46" fill="#cbd5e1" stroke="${T}" stroke-width="2"/>` + `<polygon points="336,86 356,72 376,86 356,100" fill="#fecaca" stroke="${R}" stroke-width="2.5"/>` + tx(356, 90, "STOP", R, "middle", 7)
+    enCarStop: (v) => svg(190, grd(20, 420, 150) + carS(150, 150, A) + ar(194, 126, 270, 126, G) + tx(232, 114, `${f(v.v, 0)} km/h`, G, "middle", 12.5) + `<rect x="352" y="102" width="8" height="48" fill="#cbd5e1" stroke="${T}" stroke-width="2"/>` + `<polygon points="372.6,92.9 362.9,102.6 349.1,102.6 339.4,92.9 339.4,79.1 349.1,69.4 362.9,69.4 372.6,79.1" fill="#fecaca" stroke="${R}" stroke-width="2.5"/>` + tx(356, 89.5, "STOP", R, "middle", 7.5)
       + lb(20, 30, `car: ${f(v.m, 0)} kg`) + lb(20, 180, "work to stop it = ?")),
 
     enBullets: (v) => { const bul = (x, y, s, c, fill) => `<path d="M ${x} ${y - 8 * s} L ${x + 30 * s} ${y - 8 * s} Q ${x + 48 * s} ${y} ${x + 30 * s} ${y + 8 * s} L ${x} ${y + 8 * s} Z" fill="${fill}" stroke="${c}" stroke-width="2.5"/>`;

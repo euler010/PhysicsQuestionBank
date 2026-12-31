@@ -8227,8 +8227,8 @@ const DIAGRAM_DRAWERS = {
       + ar(236, 130, 236, 84, R) + tx(244, 100, "T", R, "start", 13) + ar(272, 196, 272, 150, G) + tx(280, 178, `a = ${f(v.k, 2)}g`, G, "start", 12)
       + dim(160, 194, 160, 36, `${f(v.h, 1)} m`, 152, 120, "end")),
 
-    enSpringStore: (v) => svg(190, `<rect x="30" y="40" width="16" height="110" fill="#cbd5e1" stroke="${T}" stroke-width="2.5"/>` + grd(46, 420, 150) + coil(46, 120, 200, 120, 8, 12, T) + bx(200, 96, 56, 54, A, "#bfdbfe")
-      + ln(260, 160, 260, 70, S, 1.5, "5 4") + ln(200, 70, 200, 92, S, 1, "3 3") + dim(200, 76, 260, 76, "x = ?", 230, 66) + tx(282, 74, "natural length", K, "start", 11)
+    enSpringStore: (v) => svg(190, `<rect x="30" y="40" width="16" height="110" fill="#cbd5e1" stroke="${T}" stroke-width="2.5"/>` + grd(46, 420, 150) + coil(46, 120, 166, 120, 8, 12, T) + bx(166, 96, 56, 54, A, "#bfdbfe")
+      + ln(266, 160, 266, 70, S, 1.5, "5 4") + ln(222, 70, 222, 92, S, 1, "3 3") + dim(222, 76, 266, 76, "x = ?", 244, 66) + tx(284, 74, "natural length", K, "start", 11)
       + lbs(290, 112, [`k = ${f(v.k, 1)} N/m`, `stores ${f(v.E, 1)} J`])),
 
     enSpringStretch: (v) => { const s1 = v.x1 * 14, s2 = (v.x1 + v.x2) * 14; return svg(200, `<rect x="30" y="40" width="16" height="110" fill="#cbd5e1" stroke="${T}" stroke-width="2.5"/>` + coil(46, 100, 150 + s2, 100, 10, 11, T)

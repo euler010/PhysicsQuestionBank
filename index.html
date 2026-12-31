@@ -454,7 +454,7 @@ img,video{max-width:100%;height:auto}
           <div class="flex items-center gap-2">
             <h1 id="headerTitle" class="text-lg font-bold tracking-tight text-slate-900">Physics Question Library and Constructor</h1>
             <span id="modeBadge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">
-              Teacher Studio · v85
+              Teacher Studio · v86
             </span>
           </div>
           <p id="headerSubtitle" class="hidden text-sm text-slate-500"></p>
@@ -2075,8 +2075,10 @@ img,video{max-width:100%;height:auto}
         </div>
         <div class="q-fig-clear"></div>
       </div>`;
+      mgPlaceFig(stage);
     }
 
+    /* Wide screens: the picture starts level with the question's top row, using the empty space there (narrowed a little if the row needs more room); its blank top and bottom margins are trimmed. Phones keep it under the question text. */ function mgPlaceFig(stage) { if (!stage) return; const f = stage.querySelector('.q-fig'); if (!f) return; const card = stage.firstElementChild, wrap = stage.querySelector('.q-text-wrap'); if (!card || !wrap) return; const svg = f.querySelector('svg'); if (svg && !f.querySelector('input, button, select') && !svg.getAttribute('data-trimmed')) { try { const vb = svg.viewBox.baseVal, bb = svg.getBBox(); if (vb && vb.height && bb.height) { const pad = 8, y0 = Math.max(vb.y, bb.y - pad), y1 = Math.min(vb.y + vb.height, bb.y + bb.height + pad); if (y1 - y0 < vb.height - 4) svg.setAttribute('viewBox', vb.x + ' ' + y0 + ' ' + vb.width + ' ' + (y1 - y0)); svg.setAttribute('data-trimmed', '1'); } } catch (e) { } } if (f.parentElement !== wrap) wrap.insertBefore(f, wrap.firstChild); f.style.width = ''; if (window.innerWidth <= 700) return; const row = card.firstElementChild === f ? f.nextElementSibling : card.firstElementChild; if (!row || row === wrap) return; const items = row.querySelectorAll('button, span'); if (!items.length) return; const cs = getComputedStyle(card), cr = card.getBoundingClientRect(), z = cr.width / (card.offsetWidth || cr.width), left = cr.left + (parseFloat(cs.paddingLeft) || 0) * z, inner = cr.width - ((parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0)) * z; let used = 0; items.forEach(it => { used = Math.max(used, it.getBoundingClientRect().right - left); }); const figW = f.getBoundingClientRect().width, gap = 36 * z, room = inner - used - gap; if (room >= figW - 1) card.insertBefore(f, card.firstChild); else if (room >= inner * 0.33) { f.style.width = (room / inner * 100).toFixed(1) + '%'; card.insertBefore(f, card.firstChild); } } window.addEventListener('resize', () => mgPlaceFig(document.getElementById('activeQuestionStage')));
     function updatePartDraft(qId, pIdx) {
       const inst = currentReviewApp.instances[qId];
       if (!inst) return;
@@ -2934,7 +2936,7 @@ img,video{max-width:100%;height:auto}
     requestAnimationFrame(frame);
     }
     
-    const APP_VERSION = "v85";
+    const APP_VERSION = "v86";
     const STUDIO_BADGE = "Teacher Studio \u00b7 " + APP_VERSION;
     let appMode = null;                       // "physics" | "fbd" | "both"
     let fbdStash = null;   // FBD choices from a loaded recipe, kept even while the FBD section is switched off

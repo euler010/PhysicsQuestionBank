@@ -932,13 +932,13 @@ const DIAGRAM_DRAWERS = {
         <circle cx="170" cy="62" r="6" fill="${stroke}"/>
 
         <!-- Mass 1 (Left, Lower) -->
-        <rect x="110" y="135" width="60" height="52" rx="6" fill="${boxFill}" stroke="${accent}" stroke-width="2.5"/>
+        <rect x="114" y="135" width="52" height="52" rx="6" fill="${boxFill}" stroke="${accent}" stroke-width="2.5"/>
         <text x="140" y="152" text-anchor="middle" dominant-baseline="central" fill="${textCol}" font-size="15" font-weight="800">m<tspan baseline-shift="sub" font-size="11">1</tspan></text>
         
         <text x="140" y="176" text-anchor="middle" fill="${accent}" font-size="12" font-weight="700">${v.m1} kg</text>
 
         <!-- Mass 2 (Right, Higher) -->
-        <rect x="172" y="105" width="56" height="46" rx="6" fill="${boxFill}" stroke="#059669" stroke-width="2.5"/>
+        <rect x="177" y="105" width="46" height="46" rx="6" fill="${boxFill}" stroke="#059669" stroke-width="2.5"/>
         <text x="200" y="121" text-anchor="middle" dominant-baseline="central" fill="${textCol}" font-size="15" font-weight="800">m<tspan baseline-shift="sub" font-size="11">2</tspan></text>
         
         <text x="200" y="145" text-anchor="middle" fill="#059669" font-size="12" font-weight="700">${v.m2} kg</text>

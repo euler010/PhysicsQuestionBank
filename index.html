@@ -25,7 +25,7 @@
     .qgroup-pop { display: none; position: absolute; top: 100%; left: 0; padding-top: 6px; z-index: 40; }
     .qgroup-pop.right { left: auto; right: 0; }
     .qgroup:hover .qgroup-pop, .qgroup.open .qgroup-pop { display: block; }
-    .qgroup-pop-inner { display: flex; flex-wrap: wrap; gap: 0.375rem; width: max-content; max-width: min(22rem, 88vw); padding: 0.5rem; background: #fff; border: 1px solid #cbd5e1; border-radius: 0.75rem; box-shadow: 0 10px 25px rgba(15, 23, 42, 0.18); }
+    .qgroup-pop-inner { display: grid; grid-template-columns: repeat(var(--qc, 4), max-content); gap: 0.375rem; width: max-content; max-width: 92vw; padding: 0.5rem; background: #fff; border: 1px solid #cbd5e1; border-radius: 0.75rem; box-shadow: 0 10px 25px rgba(15, 23, 42, 0.18); } @media (max-width: 640px) { .qgroup-pop-inner { grid-template-columns: repeat(min(var(--qc, 4), 4), max-content); } }
     select.part-unit-select { width: 7rem; padding: 0.5rem 0.5rem; font-size: 0.8rem; }
     select.part-dir-select { max-width: 11rem; padding: 0.5rem 0.5rem; font-size: 0.8rem; }
     ::-webkit-scrollbar { width: 8px; height: 8px; }
@@ -447,7 +447,7 @@ img,video{max-width:100%;height:auto}
           <div class="flex items-center gap-2">
             <h1 id="headerTitle" class="text-lg font-bold tracking-tight text-slate-900">Physics Question Library and Constructor</h1>
             <span id="modeBadge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">
-              Teacher Studio · v74
+              Teacher Studio · v75
             </span>
           </div>
           <p id="headerSubtitle" class="hidden text-sm text-slate-500"></p>
@@ -1803,7 +1803,7 @@ img,video{max-width:100%;height:auto}
         if (hasCurrent) colorCls = "bg-blue-600 text-white border-blue-600 font-bold shadow-sm";
         const label = first === last ? `Question ${first + 1}` : `Questions ${first + 1} - ${last + 1}`;
         const alignRight = g >= Math.ceil(groupCount / 2);
-        html += `<div class="qgroup"><button type="button" onclick="toggleQuestionGroup(this)" style="font-size:calc(0.75rem + 2pt)" class="h-7 px-3 rounded-lg text-xs border transition inline-flex items-center justify-center gap-1 whitespace-nowrap ${colorCls}"><span>${label}</span>${allDone ? '<span class="text-[10px] leading-none">&#10003;</span>' : ''}</button><div class="qgroup-pop${alignRight ? ' right' : ''}"><div class="qgroup-pop-inner">${inner}</div></div></div>`;
+        html += `<div class="qgroup"><button type="button" onclick="toggleQuestionGroup(this)" style="font-size:calc(0.75rem + 2pt)" class="h-7 px-3 rounded-lg text-xs border transition inline-flex items-center justify-center gap-1 whitespace-nowrap ${colorCls}"><span>${label}</span>${allDone ? '<span class="text-[10px] leading-none">&#10003;</span>' : ''}</button><div class="qgroup-pop${alignRight ? ' right' : ''}"><div class="qgroup-pop-inner" style="--qc:${(last - first + 1) <= 3 ? (last - first + 1) : Math.ceil((last - first + 1) / 2)}">${inner}</div></div></div>`;
       }
       navContainer.innerHTML = html;
     }
@@ -2925,7 +2925,7 @@ img,video{max-width:100%;height:auto}
     requestAnimationFrame(frame);
     }
     
-    const APP_VERSION = "v74";
+    const APP_VERSION = "v75";
     const STUDIO_BADGE = "Teacher Studio \u00b7 " + APP_VERSION;
     let appMode = null;                       // "physics" | "fbd" | "both"
     let fbdStash = null;   // FBD choices from a loaded recipe, kept even while the FBD section is switched off

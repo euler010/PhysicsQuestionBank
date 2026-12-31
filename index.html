@@ -34,7 +34,7 @@
     .qgroup:hover .qgroup-pop, .qgroup.open .qgroup-pop { display: block; }
     .qgroup-pop-inner { display: grid; grid-template-columns: repeat(var(--qc, 4), max-content); gap: 0.375rem; width: max-content; max-width: 92vw; padding: 0.5rem; background: #fff; border: 1px solid #cbd5e1; border-radius: 0.75rem; box-shadow: 0 10px 25px rgba(15, 23, 42, 0.18); } @media (max-width: 640px) { .qgroup-pop-inner { grid-template-columns: repeat(min(var(--qc, 4), 4), max-content); } }
     select.part-unit-select { width: 7rem; padding: 0.5rem 0.5rem; font-size: 0.8rem; }
-    select.part-dir-select { max-width: 11rem; padding: 0.5rem 0.5rem; font-size: 0.8rem; }
+    select.part-dir-select { max-width: 11rem; padding: 0.5rem 0.5rem; font-size: 0.8rem; } input[id^=input-], select.part-unit-select, select.part-dir-select, button[onclick^=checkPartAnswer] { height: 2.25rem; box-sizing: border-box; padding-top: 0; padding-bottom: 0; }
     ::-webkit-scrollbar { width: 8px; height: 8px; }
     ::-webkit-scrollbar-track { background: #f1f5f9; }
     ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
@@ -454,7 +454,7 @@ img,video{max-width:100%;height:auto}
           <div class="flex items-center gap-2">
             <h1 id="headerTitle" class="text-lg font-bold tracking-tight text-slate-900">Physics Question Library and Constructor</h1>
             <span id="modeBadge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">
-              Teacher Studio · v81
+              Teacher Studio · v82
             </span>
           </div>
           <p id="headerSubtitle" class="hidden text-sm text-slate-500"></p>
@@ -2937,7 +2937,7 @@ img,video{max-width:100%;height:auto}
     requestAnimationFrame(frame);
     }
     
-    const APP_VERSION = "v81";
+    const APP_VERSION = "v82";
     const STUDIO_BADGE = "Teacher Studio \u00b7 " + APP_VERSION;
     let appMode = null;                       // "physics" | "fbd" | "both"
     let fbdStash = null;   // FBD choices from a loaded recipe, kept even while the FBD section is switched off

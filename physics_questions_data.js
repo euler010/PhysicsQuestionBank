@@ -8247,7 +8247,7 @@ const DIAGRAM_DRAWERS = {
 
     enSkierIncline: (v) => { const x0 = 30, y0 = 200, th = Math.max(v.th, 6), S1 = onS(x0, y0, th, 360); return svg(235, `<polygon points="${x0},${y0} ${S1[0]},${y0} ${S1[0]},${S1[1]}" fill="#e2e8f0" stroke="${T}" stroke-width="2.5"/>`
       + ((P) => skr(P[0], P[1], th, -1))(onS(x0, y0, th, 330))
-      + rot(th, x0, y0, dim(x0 + 4, y0 - 16, x0 + 300, y0 - 16, `${f(v.L, 0)} m`, x0 + 160, y0 - 24)) + arc(x0, y0, 90, 0, th, P) + tx(x0 + 96, y0 - 4, `${f(v.th, 1)}&deg;`, P, "start", 12.5)
+      + rot(th, x0, y0, dim(x0 + 4, y0 - 16, x0 + 300, y0 - 16, `${f(v.L, 0)} m`, x0 + 160, y0 - 24)) + arc(x0, y0, 90, 0, th, P) + tx(x0 + 92, y0 + 17, `${f(v.th, 1)}&deg;`, P, "start", 12.5)
       + lbs(20, 34, ["starts from rest", "frictionless"])); },
 
     enVine: (v) => svg(235, `<rect x="40" y="20" width="30" height="200" fill="#d6b48a" stroke="#92400e" stroke-width="2.5"/>` + ln(55, 30, 300, 30, "#92400e", 6) + ln(250, 30, 250, 212, "#15803d", 2.5)

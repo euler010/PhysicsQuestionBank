@@ -8158,8 +8158,8 @@ const DIAGRAM_DRAWERS = {
         + rot(th, M[0], M[1], circ(M[0], M[1] - 48, 8, B, A, 2.5) + ln(M[0], M[1] - 40, M[0], M[1] - 18, A, 3) + ln(M[0], M[1] - 18, M[0] - 8, M[1], A, 3) + ln(M[0], M[1] - 18, M[0] + 8, M[1], A, 3) + ln(M[0], M[1] - 35, M[0] + 22, M[1] - 41, A, 3) + ln(M[0], M[1] - 35, M[0] + 22, M[1] - 29, A, 3))
         + arc(x0, y0, 70, 0, th, P) + tx(x0 + 76, y0 - 8, `${f(v.th, 0)}&deg;`, P, "start", 12.5)); },
 
-    enMoversCrate: (v) => svg(200, grd(20, 420, 160) + bx(200, 96, 80, 64, "#92400e", "#fde68a", `${f(v.m, 1)} kg`) + man(150, 160, A) + man(120, 160, A)
-      + ln(158, 128, 198, 128, A, 3) + ln(128, 128, 142, 128, A, 3) + ar(290, 128, 350, 128, G) + tx(320, 116, "constant v", G, "middle", 12)
+    enMoversCrate: (v) => svg(200, grd(20, 420, 160) + bx(200, 96, 80, 64, "#92400e", "#fde68a", `${f(v.m, 1)} kg`) + ((hx, dx) => [dx, 0].map((d, i) => { const c = i ? A : "#93c5fd", p = (a) => `<polyline points="${a.map(q => q.join(",")).join(" ")}" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`, x = hx - d; return p([[x - 56, 160], [x - 46, 146], [x - 40, 132]]) + p([[x - 40, 132], [x - 28, 146], [x - 30, 160]]) + p([[x - 40, 132], [x - 22, 108]]) + p([[x - 22, 110], [x - 10, 120], [hx, 118]]) + p([[x - 24, 113], [x - 12, 126], [hx, 124]]) + circ(x - 15, 99, 8, B, c, 2.5); }).join(""))(200, 13)
+      + ar(290, 128, 350, 128, G) + tx(320, 116, "constant v", G, "middle", 12)
       + dim(200, 182, 380, 182, `d = ${f(v.d, 1)} m`, 290, 177) + lb(20, 30, `&mu;${sb("k")} = ${f(v.mu, 2)}`)),
 
     enCrate950: (v) => svg(235, grd(20, 420, 200) + tx(110, 26, "a. slide along floor", K, "middle", 12) + tx(330, 26, "b. lift straight up", K, "middle", 12)
@@ -8511,8 +8511,8 @@ enCrateIncline: (v) => { const th = v.th, r = th * Math.PI / 180, Xa = 120, drop
         + tx(px + L * Math.sin(a) / 2 + 12, py + L * Math.cos(a) / 2, `L = ${f(v.L, 2)} m`, K, "start", 12) + ln(bx0 + 14, by0, 300, by0, S, 1, "3 3") + ln(px + 10, py + L, 300, py + L, S, 1, "3 3")
         + dim(292, py + L, 292, by0, "h", 298, (py + L + by0) / 2 + 5, "start") + lb(296, 150, "released from rest")); },
 
-    enTruck: (v) => svg(190, grd(20, 420, 150) + `<path d="M 130 141 L 130 108 L 196 108 L 196 88 L 246 88 L 262 108 L 284 112 L 284 141 Z" fill="#bfdbfe" stroke="${A}" stroke-width="2.5"/>`
-      + circ(160, 141, 10, "#fff", T, 2.5) + circ(254, 141, 10, "#fff", T, 2.5) + ar(290, 112, 360, 112, G) + tx(325, 100, `${f(v.F, 1)} kN`, G, "middle", 12) + ar(124, 120, 64, 120, R) + tx(94, 108, `${f(v.R, 1)} kN`, R, "middle", 12)
+    enTruck: (v) => svg(190, grd(20, 420, 150) + `<path d="M 130 135 L 130 102 L 196 102 L 196 82 L 246 82 L 262 102 L 284 106 L 284 135 Z" fill="#bfdbfe" stroke="${A}" stroke-width="2.5"/>`
+      + circ(160, 139, 10, "#fff", T, 2.5) + circ(254, 139, 10, "#fff", T, 2.5) + ar(290, 108, 360, 108, G) + tx(325, 96, `${f(v.F, 1)} kN`, G, "middle", 12) + ar(124, 116, 64, 116, R) + tx(94, 104, `${f(v.R, 1)} kN`, R, "middle", 12)
       + lbs(20, 30, [`truck: ${v.m.toLocaleString()} kg, from rest`, `distance to reach ${f(v.v, 1)} m/s = ?`])),
 
     enCyclist: (v) => svg(200, grd(20, 420, 170) + circ(130, 142, 26, "none", T, 2.5) + circ(230, 142, 26, "none", T, 2.5) + ln(130, 142, 170, 142, T, 2.5) + ln(170, 142, 200, 104, T, 2.5) + ln(130, 142, 160, 104, T, 2.5) + ln(160, 104, 200, 104, T, 2.5) + ln(200, 104, 230, 142, T, 2.5) + ln(200, 104, 204, 94, T, 2.5)

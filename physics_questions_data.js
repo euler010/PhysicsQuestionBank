@@ -11127,7 +11127,7 @@ const PHYSICS_QUESTIONS = [
     baseVars: { m: 0.23, a: 9.6 },
     randomize: (b) => ({ m: rnd(b.m, 0.2, 2), a: rnd(9.20, 0.04, 2) }),
     renderPrompt: (v) => `A <strong>${v.m}-kg</strong> tennis ball is released from rest, and it falls downward at <strong>${v.a} m/s&sup2;</strong>. Find the air resistance force on the tennis ball.`,
-    parts: [{ label: "Air resistance force (F<sub>air</sub>)", unit: "N", acceptNegative: true, solve: (v) => v.m * (G_ACCEL - v.a), steps: (v, ans) => guidedSteps(
+    parts: [{ label: "Air resistance force (F<sub>air</sub>)", unit: "N", solve: (v) => v.m * (G_ACCEL - v.a), steps: (v, ans) => guidedSteps(
           `Two forces act on the falling ball: weight <em>m</em><em>g</em> = ${v.m} &times; 9.80 = ${(v.m * G_ACCEL).toFixed(4)} N downward, and air resistance <em>F</em><sub>air</sub> upward. Take down as positive. The ball accelerates at only ${v.a} m/s², which is less than <em>g</em>, so something is holding it back.`,
           `Newton's second law: <em>m</em><em>g</em> &minus; <em>F</em><sub>air</sub> = <em>m</em><em>a</em>, so <em>F</em><sub>air</sub> = <em>m</em>(<em>g</em> &minus; <em>a</em>).`,
           `Substitute: <em>F</em><sub>air</sub> = ${v.m}(9.80 &minus; ${v.a}) = <strong>${ans.toFixed(4)} N</strong>, directed upward (opposing the motion).`
@@ -11139,7 +11139,7 @@ const PHYSICS_QUESTIONS = [
     baseVars: { m: 1950, v0: 24.6, vf: 11.2, d: 55.0 },
     randomize: (b) => { const vf = rnd(b.vf, 0.15, 1); return { m: Math.round(rnd(b.m, 0.2, 0)), v0: Number((vf + rnd(b.v0 - b.vf, 0.2, 1)).toFixed(1)), vf, d: rnd(b.d, 0.2, 1) }; },
     renderPrompt: (v) => `A <strong>${v.m.toLocaleString()}-kg</strong> car slows from <strong>${v.v0} m/s</strong> to <strong>${v.vf} m/s</strong> over <strong>${v.d} m</strong>. What braking force is required?`,
-    parts: [{ label: "Braking force (F)", unit: "N", acceptNegative: true, solve: (v) => v.m * ((v.v0 * v.v0 - v.vf * v.vf) / (2 * v.d)), steps: (v, ans) => {
+    parts: [{ label: "Braking force (F)", unit: "N", solve: (v) => v.m * ((v.v0 * v.v0 - v.vf * v.vf) / (2 * v.d)), steps: (v, ans) => {
           const a = (v.v0 * v.v0 - v.vf * v.vf) / (2 * v.d);
           return guidedSteps(
             `Find the deceleration with the kinematic equation that has no time: <em>v</em><sub>f</sub>&sup2; = <em>v</em><sub>0</sub>&sup2; &minus; 2<em>a</em><em>d</em>, where <em>a</em> is the size of the deceleration.`,
@@ -11290,7 +11290,7 @@ const PHYSICS_QUESTIONS = [
     randomize: (b) => ({ m: rnd(b.m, 0.20, 1), den: randInt(2, 5) }),
     renderPrompt: (v) => `<strong>a.</strong> What is the acceleration of a <strong>${v.m}-kg</strong> skydiver, when the force of air resistance acting on her is ${({2:"one-half",3:"one-third",4:"one-fourth",5:"one-fifth"})[v.den]} of her weight?<br/><strong>b.</strong> After opening the parachute, she descends to the ground at a constant speed. What is the force of air resistance now?`,
     parts: [
-      { label: "a. Acceleration of skydiver (a)", unit: "m/s²", acceptNegative: true, solve: (v) => (1 - 1 / v.den) * G_ACCEL, steps: (v, ans) => guidedSteps(
+      { label: "a. Acceleration of skydiver (a)", unit: "m/s²", solve: (v) => (1 - 1 / v.den) * G_ACCEL, steps: (v, ans) => guidedSteps(
           `Take down as positive. Two forces act on the skydiver: her weight <em>m</em><em>g</em> (down) and air resistance, which is ${({2:"one-half",3:"one-third",4:"one-fourth",5:"one-fifth"})[v.den]} of her weight, <em>m</em><em>g</em>/${v.den} = ${(1 / v.den).toFixed(3)}<em>m</em><em>g</em> (up).`,
           `Net force: <em>F</em><sub>net</sub> = <em>m</em><em>g</em> &minus; ${(1 / v.den).toFixed(3)}<em>m</em><em>g</em> = ${(1 - 1 / v.den).toFixed(3)}<em>m</em><em>g</em>. Newton's second law: <em>a</em> = <em>F</em><sub>net</sub> / <em>m</em> = ${(1 - 1 / v.den).toFixed(3)}<em>g</em>. The mass (${v.m} kg) cancels.`,
           `Substitute: <em>a</em> = ${(1 - 1 / v.den).toFixed(3)} &times; 9.80 = <strong>${ans.toFixed(2)} m/s²</strong>, directed downward.`
@@ -11315,7 +11315,7 @@ const PHYSICS_QUESTIONS = [
     },
     renderPrompt: (v) => `A <strong>${v.m}-kg</strong> purse is dropped from the top of the Leaning Tower of Pisa, and it falls <strong>${v.h} m</strong> before reaching the ground with a speed of <strong>${v.vf} m/s</strong>. What was the average force of air resistance on the purse?`,
     parts: [
-      { label: "Average force of air resistance (F<sub>air</sub>)", unit: "N", acceptNegative: true, solve: (v) => v.m * (G_ACCEL - (v.vf * v.vf) / (2 * v.h)), steps: (v, ans) => {
+      { label: "Average force of air resistance (F<sub>air</sub>)", unit: "N", solve: (v) => v.m * (G_ACCEL - (v.vf * v.vf) / (2 * v.h)), steps: (v, ans) => {
           const a = (v.vf * v.vf) / (2 * v.h);
           return guidedSteps(
             `The purse falls slower than free fall would allow, so air resistance acts upward. First find its real acceleration from kinematics: it starts from rest, falls <em>h</em> = ${v.h} m, and hits at ${v.vf} m/s. <em>a</em> = <em>v</em><sub>f</sub>&sup2; / (2<em>h</em>) = ${v.vf}&sup2; / (2 &times; ${v.h}) = ${a.toFixed(2)} m/s².`,
@@ -11332,7 +11332,7 @@ const PHYSICS_QUESTIONS = [
     randomize: (b) => ({ m: Math.round(rnd(b.m, 0.20, 0)), vKmh: Math.round(rnd(b.vKmh, 0.20, 0)), t: rnd(b.t, 0.20, 2) }),
     renderPrompt: (v) => `An <strong>${v.m}-kg</strong> child is riding in a child-restraint chair, securely fastened to the seat of a car. Assume the car has a speed of <strong>${v.vKmh} km/hr</strong> when it hits a tree and is brought to rest in <strong>${v.t} s</strong>. Assuming constant deceleration during the collision, estimate the net horizontal force that the straps of the restraint chair exert on the child to hold her in the chair.`,
     parts: [
-      { label: "Net horizontal restraining force (F<sub>net</sub>)", unit: "N", acceptNegative: true, altUnitSolutions: [{ unit: "kN", solve: (v) => (v.m * ((v.vKmh / 3.6) / v.t)) / 1000 }], solve: (v) => v.m * ((v.vKmh / 3.6) / v.t), steps: (v, ans) => {
+      { label: "Net horizontal restraining force (F<sub>net</sub>)", unit: "N", altUnitSolutions: [{ unit: "kN", solve: (v) => (v.m * ((v.vKmh / 3.6) / v.t)) / 1000 }], solve: (v) => v.m * ((v.vKmh / 3.6) / v.t), steps: (v, ans) => {
           const v0 = v.vKmh / 3.6, a = v0 / v.t, F = v.m * a;
           return guidedSteps(
             `Convert the speed to m/s: <em>v</em><sub>0</sub> = ${v.vKmh} km/h &divide; 3.6 = ${v0.toFixed(2)} m/s. The child, fastened to the car, also goes from this speed to rest in ${v.t} s.`,

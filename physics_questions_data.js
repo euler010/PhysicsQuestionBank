@@ -8240,10 +8240,10 @@ const DIAGRAM_DRAWERS = {
       + rot(th, x0, y0, dim(x0 + 4, y0 - 16, x0 + 300, y0 - 16, `${f(v.L, 0)} m`, x0 + 160, y0 - 24)) + arc(x0, y0, 90, 0, th, P) + tx(x0 + 96, y0 - 4, `${f(v.th, 1)}&deg;`, P, "start", 12.5)
       + lbs(20, 34, ["starts from rest", "frictionless"])); },
 
-    enVine: (v) => svg(235, `<rect x="40" y="20" width="30" height="200" fill="#d6b48a" stroke="#92400e" stroke-width="2.5"/>` + ln(55, 30, 300, 30, "#92400e", 6) + ln(250, 30, 250, 170, "#15803d", 2.5)
-      + `<path d="M 250 170 A 140 140 0 0 0 345 133" fill="none" stroke="${S}" stroke-width="2" stroke-dasharray="6 5"/>` + grd(20, 420, 220)
-      + man(180, 220, R) + ar(196, 180, 236, 180, G) + tx(214, 168, `${f(v.v, 1)} m/s`, G, "middle", 12) + ln(330, 133, 420, 133, S, 1, "3 3") + ln(250, 172, 420, 172, S, 1, "3 3")
-      + dim(400, 172, 400, 133, "h = ?", 394, 158, "end")),
+    enVine: (v) => svg(235, `<rect x="40" y="20" width="30" height="200" fill="#d6b48a" stroke="#92400e" stroke-width="2.5"/>` + ln(55, 30, 300, 30, "#92400e", 6) + ln(250, 30, 250, 212, "#15803d", 2.5)
+      + `<path d="M 250 200 A 140 140 0 0 0 345 163" fill="none" stroke="${S}" stroke-width="2" stroke-dasharray="6 5"/>` + grd(20, 420, 220)
+      + `<path d="M 171 170 Q 170 158 180 157 Q 190 158 189 170 Q 192 180 190 188 L 186 186 Q 187 176 185 170 Q 180 165 175 170 Q 173 176 174 186 L 170 188 Q 168 180 171 170 Z" fill="#b45309" stroke="#78350f" stroke-width="1.5"/>` + circ(180, 172, 8, "#fff", R, 2.5) + ln(180, 180, 180, 188, R, 3) + `<polygon points="180,184 169,206 191,206" fill="#fecaca" stroke="${R}" stroke-width="2.5"/>` + ln(166, 193, 194, 193, R, 3) + ln(176, 206, 173, 220, R, 3) + ln(184, 206, 187, 220, R, 3) + ar(198, 180, 236, 180, G) + tx(216, 168, `${f(v.v, 1)} m/s`, G, "middle", 12) + ln(330, 163, 420, 163, S, 1, "3 3") + ln(164, 200, 420, 200, S, 1, "3 3")
+      + dim(400, 200, 400, 163, "h = ?", 394, 186, "end")),
 
     enHighJump: (v) => svg(235, grd(20, 420, 210) + ln(250, 210, 250, 92, T, 3) + ln(330, 210, 330, 92, T, 3) + ln(246, 96, 334, 96, R, 4)
       + `<path d="M 90 182 Q 290 0 420 150" fill="none" stroke="${S}" stroke-width="2" stroke-dasharray="6 5"/>` + dot(90, 182, A) + dot(290, 92, A) + ar(296, 82, 336, 82, G) + tx(316, 72, `${f(v.vt, 2)} m/s`, G, "middle", 12)
@@ -8287,7 +8287,7 @@ enTrampoline: (v) => svg(235, grd(20, 420, 214) + `<rect x="100" y="80" width="9
       + carS(200, 160, A) + ar(180, 104, 250, 104, G) + tx(215, 92, `${f(v.v, 0)} m/s`, G, "middle", 12) + lbs(20, 34, [`car: ${v.m.toLocaleString()} kg`, `max a = ${f(v.n, 1)} g`, "k = ?"])),
 
     enSlide: (v) => svg(235, grd(20, 420, 210) + `<path d="M 120 60 Q 170 60 220 140 Q 260 205 330 205" fill="none" stroke="${A}" stroke-width="5"/>` + ln(110, 60, 110, 210, T, 3) + ln(110, 60, 130, 60, T, 3)
-      + ln(90, 120, 110, 120, T, 2) + ln(90, 160, 110, 160, T, 2) + ln(90, 80, 90, 210, T, 3) + man(128, 58, R) + ar(330, 192, 380, 192, G) + tx(355, 182, `${f(v.v, 2)} m/s`, G, "middle", 12)
+      + ln(90, 120, 110, 120, T, 2) + ln(90, 160, 110, 160, T, 2) + ln(90, 80, 90, 210, T, 3) + circ(121, 31, 7, B, R, 2.5) + ln(121, 38, 123, 57, R, 3) + ln(123, 57, 141, 60.5, R, 3) + ln(141, 60.5, 154, 66, R, 3) + ln(122, 44, 130, 52, R, 3) + ln(130, 52, 134, 58.5, R, 3) + ar(330, 192, 380, 192, G) + tx(355, 182, `${f(v.v, 2)} m/s`, G, "middle", 12)
       + ln(60, 60, 104, 60, S, 1, "3 3") + dim(66, 210, 66, 60, `${f(v.h, 2)} m`, 60, 140, "end") + lbs(250, 40, [`child: ${f(v.m, 1)} kg`, "starts from rest"])),
 
     enSkierRunout: (v) => { const th = v.th, x0 = 30, sl = 190, top = onS(x0, 70, -th, 0), bot = [x0 + sl * Math.cos(th * Math.PI / 180), 70 + sl * Math.sin(th * Math.PI / 180)];

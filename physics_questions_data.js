@@ -8223,9 +8223,9 @@ const DIAGRAM_DRAWERS = {
     enSkid: (v) => svg(190, grd(20, 420, 140) + ln(60, 136, 330, 136, T, 3, "6 3") + ln(60, 128, 330, 128, T, 3, "6 3") + carS(360, 140, A) + dim(60, 162, 330, 162, `${f(v.L, 0)} m`, 195, 182)
       + lbs(20, 34, [`&mu;${sb("k")} = ${f(v.mu, 2)}`, "level road"]) + tx(240, 40, "speed when brakes locked = ?", K, "middle", 12)),
 
-    enCableLoad: (v) => svg(235, ln(140, 14, 300, 14, T, 4) + circ(220, 26, 10, "#fff", T, 2.5) + ln(220, 36, 220, 150, T, 2.5) + bx(190, 150, 60, 44, "#92400e", "#fde68a", `${f(v.m, 0)} kg`)
+    enCableLoad: (v) => svg(208, ln(140, 14, 300, 14, T, 4) + circ(220, 26, 10, "#fff", T, 2.5) + ln(220, 36, 220, 150, T, 2.5) + bx(190, 150, 60, 44, "#92400e", "#fde68a", `${f(v.m, 0)} kg`)
       + ar(236, 130, 236, 84, R) + tx(244, 100, "T", R, "start", 13) + ar(272, 196, 272, 150, G) + tx(280, 178, `a = ${f(v.k, 2)}g`, G, "start", 12)
-      + dim(160, 194, 160, 36, `${f(v.h, 1)} m`, 152, 120, "end") + lb(20, 225, "lifted from rest by one cable")),
+      + dim(160, 194, 160, 36, `${f(v.h, 1)} m`, 152, 120, "end")),
 
     enSpringStore: (v) => svg(190, `<rect x="30" y="40" width="16" height="110" fill="#cbd5e1" stroke="${T}" stroke-width="2.5"/>` + grd(46, 420, 150) + coil(46, 120, 200, 120, 8, 12, T) + bx(200, 96, 56, 54, A, "#bfdbfe")
       + ln(260, 160, 260, 70, S, 1.5, "5 4") + ln(200, 70, 200, 92, S, 1, "3 3") + dim(200, 76, 260, 76, "x = ?", 230, 66) + tx(282, 74, "natural length", K, "start", 11)
@@ -8534,8 +8534,7 @@ enThrowUp: (v) => { const g = 210, top = 30, hy = g - 34, ymax = v.h0 + v.v * v.
         + `<path d="M 20 ${g} L ${hx - 34} ${g} L ${hx - 34} ${hb.toFixed(1)} L ${hx + 34} ${hb.toFixed(1)} L ${hx + 34} ${g} L 420 ${g}" fill="none" stroke="${T}" stroke-width="2.5"/>`
         + man(hx, hb, A) + `<g opacity="0.4">${man(hx, pf, A)}</g>` + ln(hx + 16, pf, 300, pf, S, 1.5, "5 4") + tx(hx + 60, pf - 6, "highest point", K, "start", 11)
         + dim(104, g, 104, hb, `${f(v.d, 1)} cm`, 96, (g + hb) / 2 + 4, "end") + ln(100, hb, hx - 36, hb, S, 1, "3 3")
-        + ar(310, hb + 8, 310, 34, T) + tx(318, 42, "+y", K, "start", 12) + ln(304, g, 316, g, T, 2) + tx(320, g + 15, "y = 0", K, "start", 11) + tx(320, pf + 4, "y = ?", K, "start", 11)
-        + lbs(20, 34, [`boy: ${f(v.m, 1)} kg`, `gains ${f(v.dU, 0)} J of PE`])); },
+        + ar(310, hb + 8, 310, 34, T) + tx(318, 42, "+y", K, "start", 12) + ln(304, g, 316, g, T, 2) + tx(320, g + 15, "y = 0", K, "start", 11) + tx(320, pf + 4, "y = ?", K, "start", 11)); },
 
     enRampMike: (v) => { const x0 = 40, y0 = 205, L = 300, th = v.th, top = onS(x0, y0, th, L - 14), mid = onS(x0, y0, th, L / 2);
       return svg(225, slope(x0, y0, L, th) + man(top[0], top[1] + 1, A) + rot(th, mid[0], mid[1], tx(mid[0], mid[1] - 8, `${f(v.L, 2)} m`, K, "middle", 12.5))

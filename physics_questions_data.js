@@ -8436,7 +8436,7 @@ enRunIncline: (v) => { const ys = (x) => 214 - (x - 30) * 104 / 370, x = 190, yl
       + ar(70, 110, 20, 110, R) + tx(40, 100, "F", R, "middle", 13) + dim(80, 160, 400, 160, `${v.dkm.toLocaleString()} km`, 240, 154) + lb(270, 110, `mass ${sci(f(v.mE4, 1), 4)} kg`)),
 
 enHalfPipe: (v) => svg(235, `<path d="M 40 110 L 40 214 L 380 214 L 380 110 L 360 110 Q 360 205 270 205 L 150 205 Q 60 205 60 110 Z" fill="#fde68a" stroke="#b45309" stroke-width="2.5"/>`
-      + man(60, 110, A) + tx(48, 130, "A", T, "end", 13) + ln(60, 110, 380, 110, S, 1, "3 3") + man(370, 62, R) + tx(398, 54, "B", T, "start", 13) + ar(76, 80, 76, 110, G)
+      + man(60, 110, A) + tx(48, 130, "A", T, "end", 13) + ln(60, 110, 380, 110, S, 1, "3 3") + man(360, 62, R) + tx(388, 54, "B", T, "start", 13) + ar(76, 80, 76, 110, G)
       + dim(410, 110, 410, 62, `${f(v.h, 2)} m`, 404, 92, "end") + lb(150, 40, "frictionless")),
 
     enGolf: (v) => { const top = 40, g = 200, sc = (g - top) / v.H, y2 = top + v.dh * sc; return svg(235, grd(20, 420, g) + `<path d="M 40 ${g} Q 220 ${2 * top - g} 400 ${g}" fill="none" stroke="${S}" stroke-width="2" stroke-dasharray="6 5"/>` + circ(40, g - 6, 6, "#fff", T, 2.5)

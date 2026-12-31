@@ -8448,11 +8448,11 @@ enDartGun: (v) => { const a = 18, r = a * Math.PI / 180, mx = 75 + 35 * Math.cos
       + `<path d="M ${mx.toFixed(1)} ${my.toFixed(1)} Q ${cx.toFixed(1)} ${cy.toFixed(1)} ${ex} 214" fill="none" stroke="${S}" stroke-width="2" stroke-dasharray="6 5"/>` + ln(20, my, mx, my, S, 1, "3 3") + dim(28, my, 28, 214, `${f(v.h, 2)} m`, 34, 196, "start")
       + lbs(100, 158, [`k = ${f(v.k, 1)} N/m`, `dart: ${f(v.m, 2)} g`, `compressed ${f(v.x, 2)} cm`]) + tx(ex - 6, 204, "v = ?", K, "end", 12)); },
 
-    enFcosGraph: (v) => { const X0 = 60, Y0 = 18, W = 340, H = 186, xmax = 8, ymax = Math.ceil((v.F + 10) / 10) * 10, px = (x) => X0 + x / xmax * W, py = (y) => Y0 + (ymax - y) / ymax * H; let g = "";
+    enFcosGraph: (v) => { const X0 = 60, Y0 = 36, W = 340, H = 168, xmax = 8, ymax = Math.ceil((v.F + 10) / 10) * 10, px = (x) => X0 + x / xmax * W, py = (y) => Y0 + (ymax - y) / ymax * H; let g = "";
       for (let x = 1; x <= xmax; x++) g += ln(px(x), Y0, px(x), Y0 + H, "#e2e8f0", 1) + tx(px(x), Y0 + H + 14, x, K, "middle", 9.5);
       for (let y = 0; y <= ymax; y += 10) g += ln(X0, py(y), X0 + W, py(y), "#e2e8f0", 1) + tx(X0 - 6, py(y) + 4, y, K, "end", 9.5);
       return svg(235, g + ln(X0, Y0, X0, Y0 + H, T, 2) + ln(X0, Y0 + H, X0 + W, Y0 + H, T, 2) + `<polyline points="${[[0, 0], [v.x1, v.F], [v.x2, v.F], [7, 0]].map(p => px(p[0]).toFixed(1) + "," + py(p[1]).toFixed(1)).join(" ")}" fill="none" stroke="${A}" stroke-width="3"/>`
-        + tx(X0 + W, Y0 + H + 30, "position (m)", K, "end", 11) + tx(X0 + 6, Y0 + 10, "F cos &theta; (N)", K, "start", 11)); },
+        + tx(X0 + W, Y0 + H + 30, "position (m)", K, "end", 11) + tx(X0 - 4, Y0 - 9, "F cos &theta; (N)", K, "start", 11)); },
 
     enBucketRaise: (v) => svg(235, grd(20, 420, 214) + ln(100, 20, 300, 20, T, 4) + circ(200, 32, 12, "#fff", T, 2.5) + ln(188, 32, 188, 90, T, 2) + ln(212, 32, 212, 170, T, 2) + man(240, 214, A)
       + `<path d="M 172 90 L 204 90 L 199 120 L 177 120 Z" fill="#cbd5e1" stroke="${T}" stroke-width="2.5"/>` + `<path d="M 172 184 L 204 184 L 199 214 L 177 214 Z" fill="none" stroke="${S}" stroke-width="1.5" stroke-dasharray="4 3"/>`

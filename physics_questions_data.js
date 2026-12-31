@@ -8216,8 +8216,8 @@ const DIAGRAM_DRAWERS = {
       + ln(300 - pull * 0.55 - 4, 100, 400, 100, T, 3) + `<polygon points="400,100 388,94 388,106" fill="${T}"/>`
       + dim(300 - pull * 0.55, 130, 300, 130, `${f(v.d, 0)} cm`, 300 - pull * 0.27, 150) + lbs(20, 30, [`arrow: ${f(v.m, 0)} g`, `average force: ${f(v.F, 0)} N`]) + lb(20, 190, "speed when it leaves = ?")); },
 
-    enBraking: (v) => svg(200, grd(20, 420, 80) + carS(70, 80, A) + ar(110, 52, 150, 52, G) + tx(130, 42, "v", G, "middle", 13) + dim(70, 98, 200, 98, "d", 135, 116)
-      + grd(20, 420, 170) + carS(70, 170, R, "#fecaca") + ar(110, 142, 180, 142, G) + tx(188, 147, `${f(v.p, 0)}% faster`, G, "start", 13) + dim(70, 188, 330, 188, "? &times; d", 200, 206).replace('y="206"', 'y="200"')
+    enBraking: (v) => svg(214, grd(20, 420, 80) + carS(70, 80, A) + ar(110, 52, 150, 52, G) + tx(130, 42, "v", G, "middle", 13) + dim(70, 98, 200, 98, "d", 135, 116)
+      + grd(20, 420, 170) + carS(70, 170, R, "#fecaca") + ar(110, 142, 180, 142, G) + tx(188, 147, `${f(v.p, 0)}% faster`, G, "start", 13) + dim(70, 188, 330, 188, "? &times; d", 200, 207)
       + lb(240, 30, "same brakes, same road")),
 
     enSkid: (v) => svg(190, grd(20, 420, 140) + ln(60, 136, 330, 136, T, 3, "6 3") + ln(60, 128, 330, 128, T, 3, "6 3") + carS(360, 140, A) + dim(60, 162, 330, 162, `${f(v.L, 0)} m`, 195, 182)

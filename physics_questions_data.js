@@ -2917,7 +2917,7 @@ const DIAGRAM_DRAWERS = {
         <line x1="${cx}" y1="${cy - 17}" x2="${cx + 8}" y2="${cy - 1}" stroke="${textCol}" stroke-width="3"/>
         <line x1="${cx - 22}" y1="${cy - 36}" x2="${cx + 22}" y2="${cy - 36}" stroke="${textCol}" stroke-width="3"/>
         <path d="M ${cx + 100} ${cy} A 100 100 0 0 0 ${cx + 100 * Math.cos(t)} ${cy - 100 * Math.sin(t)}" fill="none" stroke="${accent}" stroke-width="2"/>
-        <text x="${cx + 108}" y="${cy + 20}" fill="${accent}" font-size="12.5" font-weight="800">&theta; = ${v.theta}&deg;</text>
+        <text x="${cx + 78}" y="${cy + 20}" fill="${accent}" font-size="12.5" font-weight="800">&theta; = ${v.theta}&deg;</text>
         <text x="${cx + 40}" y="${cy - 52}" fill="#475569" font-size="12" font-weight="700">m = ${v.m} kg</text>
       </svg>`;
   };

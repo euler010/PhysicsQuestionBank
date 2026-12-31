@@ -1,6 +1,6 @@
 // ============================================================================
 // PHYSICS QUESTION LIBRARY DATA (physics_questions_data.js)
-// 266 questions, plus the code that draws their diagrams.
+// 270 questions, plus the code that draws their diagrams.
 // Loaded by the Library App via <script src=".../physics_questions_data.js">
 //
 // What is in this file, top to bottom:
@@ -8521,6 +8521,27 @@ enThrowUp: (v) => { const g = 210, top = 30, hy = g - 34, ymax = v.h0 + v.v * v.
 
     enStep: (v) => svg(210, grd(20, 420, 180) + `<rect x="60" y="150" width="140" height="30" fill="#e2e8f0" stroke="${T}" stroke-width="2.5"/>` + man(150, 150, A) + `<path d="M 166 110 Q 220 90 250 176" fill="none" stroke="${S}" stroke-width="2" stroke-dasharray="6 5"/>` + man(270, 180, A)
       + ln(200, 150, 240, 150, S, 1, "3 3") + dim(230, 150, 230, 180, "", 0, 0) + tx(204, 172, `${f(v.h, 1)} cm`, K, "end", 12) + lbs(300, 50, [`child: ${f(v.m, 1)} kg`, "&Delta;PE = ?"])),
+    enBoxShelf: (v) => svg(220, grd(20, 420, 200) + `<rect x="146" y="104" width="10" height="96" fill="#cbd5e1" stroke="${T}" stroke-width="2"/>` + ln(116, 104, 186, 104, T, 3) + bx(131, 70, 40, 34, A, "#fde68a")
+      + ln(88, 104, 112, 104, S, 1, "3 3") + dim(96, 200, 96, 104, `${f(v.h, 1)} m`, 88, 157, "end")
+      + lbs(240, 70, [`PE = ${f(v.U, 0)} J`, "(relative to the ground)", "mass = ?"])),
+
+    enMarsBox: (v) => svg(220, `<rect x="20" y="200" width="400" height="14" fill="#fed7aa" stroke="none"/>` + ln(20, 200, 420, 200, "#c2410c", 2.5) + tx(380, 194, "Mars", "#c2410c", "end", 12)
+      + bx(131, 96, 40, 34, A, "#bfdbfe") + ln(88, 130, 128, 130, S, 1, "3 3") + dim(96, 200, 96, 130, `${f(v.h, 1)} m`, 88, 170, "end")
+      + lbs(220, 60, [`mass: ${f(v.m, 1)} kg`, `PE = ${f(v.U, 1)} J`, "(relative to the surface)", "g on Mars = ?"])),
+
+    enHoleJump: (v) => { const g = 150, S1 = 150, hb = g + v.d / 100 * S1, yTop = v.dU / (v.m * G_ACCEL) - v.d / 100, pf = g - yTop * S1, hx = 160;
+      return svg(235, `<rect x="20" y="${g}" width="400" height="${(hb - g + 18).toFixed(1)}" fill="#e2e8f0" stroke="none"/>` + `<rect x="${hx - 34}" y="${g}" width="68" height="${(hb - g).toFixed(1)}" fill="#fff" stroke="none"/>`
+        + `<path d="M 20 ${g} L ${hx - 34} ${g} L ${hx - 34} ${hb.toFixed(1)} L ${hx + 34} ${hb.toFixed(1)} L ${hx + 34} ${g} L 420 ${g}" fill="none" stroke="${T}" stroke-width="2.5"/>`
+        + man(hx, hb, A) + `<g opacity="0.4">${man(hx, pf, A)}</g>` + ln(hx + 16, pf, 300, pf, S, 1.5, "5 4") + tx(hx + 60, pf - 6, "highest point", K, "start", 11)
+        + dim(104, g, 104, hb, `${f(v.d, 1)} cm`, 96, (g + hb) / 2 + 4, "end") + ln(100, hb, hx - 36, hb, S, 1, "3 3")
+        + ar(310, hb + 8, 310, 34, T) + tx(318, 42, "+y", K, "start", 12) + ln(304, g, 316, g, T, 2) + tx(320, g + 15, "y = 0", K, "start", 11) + tx(320, pf + 4, "y = ?", K, "start", 11)
+        + lbs(20, 34, [`boy: ${f(v.m, 1)} kg`, `gains ${f(v.dU, 0)} J of PE`])); },
+
+    enRampMike: (v) => { const x0 = 40, y0 = 205, L = 300, th = v.th, top = onS(x0, y0, th, L - 14), mid = onS(x0, y0, th, L / 2);
+      return svg(225, slope(x0, y0, L, th) + man(top[0], top[1] + 1, A) + rot(th, mid[0], mid[1], tx(mid[0], mid[1] - 8, `${f(v.L, 2)} m`, K, "middle", 12.5))
+        + arc(x0, y0, 70, 0, th, P) + tx(x0 + 76, y0 - 6, `${f(v.th, 1)}&deg;`, P, "start", 12.5)
+        + lbs(20, 30, [`Mike: ${f(v.m, 1)} kg`, "PE relative to the ground = ?"])); },
+
 
   };
   const kit = __wepKit.toString(), kitBody = kit.slice(kit.indexOf("{") + 1, kit.lastIndexOf("}"));
@@ -12634,6 +12655,47 @@ const PHYSICS_QUESTIONS = [
     parts: [{ label: "Change in potential energy (&Delta;U<sub>g</sub>)", unit: "J", solve: (v) => -v.m * G_ACCEL * v.h / 100, steps: (v, ans) => guidedSteps(
           `He ends ${(v.h / 100).toFixed(3)} m lower than he started, so &Delta;<em>h</em> = &minus;${(v.h / 100).toFixed(3)} m.`,
           `&Delta;<em>U</em><sub>g</sub> = <em>m</em><em>g</em>&Delta;<em>h</em> = ${v.m} &times; 9.80 &times; (&minus;${(v.h / 100).toFixed(3)}) = <strong>${ans.toFixed(1)} J</strong> (negative, because he moves down).`) }]
+  },
+  {
+    id: "WEP-94", docNum: "Energy #94", title: "Mass of a Box from Its Potential Energy",
+    unitTag: "Unit 3: Work, Energy, and Power", topic: "Unit 3: Gravitational Potential Energy", diagram: "enBoxShelf",
+    baseVars: { h: 2.3, U: 138 },
+    randomize: (b) => ({ h: rnd(b.h, 0.25, 1), U: Math.round(rnd(b.U, 0.25, 0)) }),
+    renderPrompt: (v) => `A box is <strong>${v.h.toFixed(1)} m</strong> above the ground, and it has <strong>${v.U} J</strong> of potential energy relative to the ground. What is the mass of the box?`,
+    parts: [{ label: "Mass of the box (m)", unit: "kg", solve: (v) => v.U / (G_ACCEL * v.h), steps: (v, ans) => guidedSteps(
+          `Gravitational potential energy is <em>U</em><sub>g</sub> = <em>m</em><em>g</em><em>h</em>, so <em>m</em> = <em>U</em><sub>g</sub> / (<em>g</em><em>h</em>).`,
+          `<em>m</em> = ${v.U} / (9.80 &times; ${v.h}) = <strong>${ans.toFixed(2)} kg</strong>.`) }]
+  },
+  {
+    id: "WEP-95", docNum: "Energy #95", title: "Acceleration due to Gravity on Mars",
+    unitTag: "Unit 3: Work, Energy, and Power", topic: "Unit 3: Gravitational Potential Energy", diagram: "enMarsBox",
+    baseVars: { m: 6.0, h: 1.4, U: 31.2 },
+    randomize: (b) => { const m = rnd(b.m, 0.30, 1), h = rnd(b.h, 0.30, 1); return { m, h, U: Math.round(m * 3.71 * h * 10) / 10 }; },
+    renderPrompt: (v) => `${/^(8|11(\.|,|$)|18(\.|,|$))/.test(String(v.m.toFixed(1))) ? "An" : "A"} <strong>${v.m.toFixed(1)}-kg</strong> mass is <strong>${v.h.toFixed(1)} m</strong> above the surface of Mars, and it has <strong>${v.U.toFixed(1)} J</strong> of gravitational potential energy relative to the surface. What is the acceleration due to gravity on Mars?`,
+    parts: [{ label: "Acceleration due to gravity on Mars (g)", unit: "m/s²", solve: (v) => v.U / (v.m * v.h), steps: (v, ans) => guidedSteps(
+          `Use <em>U</em><sub>g</sub> = <em>m</em><em>g</em><em>h</em> and solve for <em>g</em>: <em>g</em> = <em>U</em><sub>g</sub> / (<em>m</em><em>h</em>).`,
+          `<em>g</em> = ${v.U} / (${v.m} &times; ${v.h}) = <strong>${ans.toFixed(2)} m/s&sup2;</strong>, a little more than a third of Earth's 9.80 m/s&sup2;.`) }]
+  },
+  {
+    id: "WEP-96", docNum: "Energy #96", title: "Boy Jumping out of a Hole",
+    unitTag: "Unit 3: Work, Energy, and Power", topic: "Unit 3: Gravitational Potential Energy", diagram: "enHoleJump",
+    baseVars: { m: 58.0, d: 29.0, dU: 281 },
+    randomize: (b) => { const m = rnd(b.m, 0.15, 1), d = rnd(b.d, 0.25, 1); let dU = Math.round(rnd(b.dU, 0.20, 0)); const minU = Math.ceil(m * G_ACCEL * (d / 100 + 0.10)); if (dU < minU) dU = minU; return { m, d, dU }; },
+    renderPrompt: (v) => `${/^(8|11(\.|,|$)|18(\.|,|$))/.test(String(v.m.toFixed(1))) ? "An" : "A"} <strong>${v.m.toFixed(1)}-kg</strong> boy is standing in a hole which is <strong>${v.d.toFixed(1)} cm</strong> below ground level. When he jumps, he gains <strong>${v.dU} J</strong> of gravitational potential energy. Use a vertical coordinate system in which the origin is at ground level and up is positive. How high above ground level is the boy when he&rsquo;s at his highest point?`,
+    parts: [{ label: "Position at his highest point (y)", unit: "m", solve: (v) => v.dU / (v.m * G_ACCEL) - v.d / 100, steps: (v, ans) => { const dh = v.dU / (v.m * G_ACCEL); return guidedSteps(
+          `He starts below the origin, so his starting position is <em>y</em><sub>0</sub> = &minus;${(v.d / 100).toFixed(3)} m.`,
+          `The gain in potential energy tells how far he rises: &Delta;<em>U</em><sub>g</sub> = <em>m</em><em>g</em>&Delta;<em>y</em>, so &Delta;<em>y</em> = ${v.dU} / (${v.m} &times; 9.80) = ${dh.toFixed(3)} m.`,
+          `<em>y</em> = <em>y</em><sub>0</sub> + &Delta;<em>y</em> = &minus;${(v.d / 100).toFixed(3)} + ${dh.toFixed(3)} = <strong>${ans.toFixed(3)} m</strong> (above ground level).`); } }]
+  },
+  {
+    id: "WEP-97", docNum: "Energy #97", title: "Potential Energy at the Top of a Ramp",
+    unitTag: "Unit 3: Work, Energy, and Power", topic: "Unit 3: Gravitational Potential Energy", diagram: "enRampMike",
+    baseVars: { L: 6.00, th: 25.0, m: 73.0 },
+    randomize: (b) => ({ L: rnd(b.L, 0.20, 2), th: rnd(b.th, 0.20, 1), m: rnd(b.m, 0.15, 1) }),
+    renderPrompt: (v) => `A ramp is <strong>${v.L.toFixed(2)} meters</strong> long and forms an angle of <strong>${v.th.toFixed(1)}&deg;</strong> with the ground. Mike stands at the top of the ramp, and his mass is <strong>${v.m.toFixed(1)} kg</strong>. What is his gravitational potential energy relative to the ground?`,
+    parts: [{ label: "Gravitational potential energy (U<sub>g</sub>)", unit: "J", solve: (v) => v.m * G_ACCEL * v.L * Math.sin(v.th * DEG2RAD), steps: (v, ans) => { const h = v.L * Math.sin(v.th * DEG2RAD); return guidedSteps(
+          `The ramp's length is along the slant, so the height of the top is <em>h</em> = <em>L</em> sin &theta; = ${v.L} &times; sin ${v.th}&deg; = ${h.toFixed(3)} m.`,
+          `<em>U</em><sub>g</sub> = <em>m</em><em>g</em><em>h</em> = ${v.m} &times; 9.80 &times; ${h.toFixed(3)} = <strong>${ans.toFixed(0)} J</strong>.`); } }]
   },
   {
     id: "WEP-22", docNum: "Energy #22", title: "Compression to Store Spring Energy",

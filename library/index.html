@@ -200,7 +200,7 @@ img,video{max-width:100%;height:auto}
 .gap-4{gap:1rem}
 .gap-5{gap:1.25rem}
 .overflow-hidden{overflow:hidden}
-.overflow-y-auto{overflow-y:auto}
+.overflow-y-auto{overflow-y:auto; scrollbar-gutter: stable}
 .whitespace-nowrap{white-space:nowrap}
 .rounded{border-radius:0.25rem}
 .rounded-2xl{border-radius:1rem}
@@ -659,13 +659,13 @@ img,video{max-width:100%;height:auto}
             <button type="button" id="unitFilterBtn" style="width:15rem;max-width:calc(100vw - 2.5rem);justify-content:space-between" onclick="toggleFilterDropdown('unit')" class="filter-dd-btn px-3.5 py-2 rounded-xl text-sm font-semibold bg-white text-slate-800 border border-slate-300 hover:border-slate-400 shadow-sm transition flex items-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed">
               <span id="unitFilterLabel" style="overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-width:0;text-align:left">Units: none</span><svg class="w-4 h-4 text-slate-500" style="flex-shrink:0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg>
             </button>
-            <div id="unitFilterPanel" class="hidden absolute left-0 bg-white border border-slate-200 rounded-xl shadow-lg p-2" style="z-index:40;margin-top:6px;width:22rem;max-width:90vw;max-height:24rem;overflow-y:auto"></div>
+            <div id="unitFilterPanel" class="hidden absolute left-0 bg-white border border-slate-200 rounded-xl shadow-lg p-2" style="z-index:40;margin-top:6px;width:22rem;max-width:90vw;max-height:24rem;overflow-y:auto;scrollbar-gutter:stable"></div>
           </div>
           <div class="relative" data-filter-dd="topic">
             <button type="button" id="topicFilterBtn" style="width:17rem;max-width:calc(100vw - 2.5rem);justify-content:space-between" onclick="toggleFilterDropdown('topic')" class="filter-dd-btn px-3.5 py-2 rounded-xl text-sm font-semibold bg-white text-slate-800 border border-slate-300 hover:border-slate-400 shadow-sm transition flex items-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed">
               <span id="topicFilterLabel" style="overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-width:0;text-align:left">Topics: none</span><svg class="w-4 h-4 text-slate-500" style="flex-shrink:0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg>
             </button>
-            <div id="topicFilterPanel" class="hidden absolute left-0 bg-white border border-slate-200 rounded-xl shadow-lg p-2" style="z-index:40;margin-top:6px;width:26rem;max-width:90vw;max-height:28rem;overflow-y:auto"></div>
+            <div id="topicFilterPanel" class="hidden absolute left-0 bg-white border border-slate-200 rounded-xl shadow-lg p-2" style="z-index:40;margin-top:6px;width:26rem;max-width:90vw;max-height:28rem;overflow-y:auto;scrollbar-gutter:stable"></div>
           </div>
           <label class="flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-semibold text-slate-800 bg-slate-50 border border-slate-200 cursor-pointer select-none">
             <input type="checkbox" id="filterAllCheckbox" onchange="setFilterAll(this.checked)" class="w-4 h-4 rounded border-slate-300 cursor-pointer" />

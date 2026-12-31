@@ -1639,7 +1639,7 @@ const DIAGRAM_DRAWERS = {
     return `<svg viewBox="0 0 360 170" class="w-full max-w-md mx-auto h-48 bg-slate-50 rounded-2xl border border-slate-200 p-3 shadow-xs select-none">
         <line x1="10" y1="135" x2="230" y2="135" stroke="${stroke}" stroke-width="2.5"/>
         <path d="M230 135 L230 75 L340 75 L340 150 L230 150 Z" fill="#e2e8f0" stroke="${stroke}" stroke-width="2"/>
-        <text x="285" y="64" font-size="13" font-weight="800" fill="${accent}" text-anchor="middle">Target (+${v.hTarget} m)</text>
+        <text x="292" y="36" font-size="13" font-weight="800" fill="${accent}" text-anchor="middle">Target (+${v.hTarget} m)</text>
         <g transform="translate(48, 118) rotate(-44)">
           <rect x="-14" y="-7" width="48" height="14" rx="3" fill="#1e293b"/>
         </g>

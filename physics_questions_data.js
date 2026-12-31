@@ -8208,7 +8208,7 @@ const DIAGRAM_DRAWERS = {
         + bul(60, 150, 1.45, "#92400e", "#fde68a") + ar(140, 150, 200, 150, G) + tx(170, 136, `v${sb("large")} = ?`, G, "middle", 12.5) + tx(60, 184, `mass ${v.n}m`, K, "start", 12) + lbs(270, 96, ["same kinetic", "energy"])); },
 
     enGlove: (v) => svg(200, circ(120, 100, 14, "#fff", R, 2.5) + ar(40, 100, 100, 100, G) + tx(70, 86, `${f(v.v, 0)} m/s`, G, "middle", 12)
-      + `<path d="M 150 70 Q 210 60 230 100 Q 210 140 150 130 Q 170 100 150 70 Z" fill="#fde68a" stroke="#92400e" stroke-width="2.5"/>` + ln(150, 150, 150, 170, S, 1, "3 3") + dim(150, 165, 150 + v.d * 2.2, 165, `${f(v.d, 0)} cm`, 150 + v.d * 1.1, 186) + tx(255, 104, "glove moves back", K, "start", 12)
+      + `<g stroke-linejoin="round" stroke-linecap="round"><path d="M 156 60 C 168 46 206 44 226 58 C 246 72 250 114 234 134 C 222 148 184 152 162 140 L 150 130 C 166 120 172 108 170 98 C 168 84 163 72 156 60 Z" fill="#e8a95b" stroke="#7c2d12" stroke-width="2.5"/><path d="M 170 98 C 172 108 166 120 150 130 L 162 140 C 176 130 184 114 182 98 C 180 82 172 66 160 56 L 156 60 C 163 72 168 84 170 98 Z" fill="#fde68a" stroke="#7c2d12" stroke-width="1.5"/><path d="M 186 50 C 200 64 206 80 206 100 M 204 48 C 218 62 224 80 224 102 M 220 54 C 232 68 238 86 238 106" fill="none" stroke="#7c2d12" stroke-width="1.5"/><path d="M 158 66 L 166 64 M 163 78 L 172 76 M 166 90 L 176 89 M 167 102 L 178 103 M 164 114 L 175 117 M 158 125 L 168 129" fill="none" stroke="#92400e" stroke-width="2"/><path d="M 196 146 C 210 150 224 146 232 138" fill="none" stroke="#7c2d12" stroke-width="5"/></g>` + ln(150, 150, 150, 170, S, 1, "3 3") + dim(150, 165, 150 + v.d * 2.2, 165, `${f(v.d, 0)} cm`, 150 + v.d * 1.1, 186) + tx(255, 104, "glove moves back", K, "start", 12)
       + lb(20, 30, `ball: ${f(v.m, 0)} g`)),
 
     enBowArrow: (v) => { const pull = Math.min(150, v.d * 1.8); return svg(200, `<path d="M 300 20 Q 360 100 300 180" fill="none" stroke="#92400e" stroke-width="5"/>` + ln(300, 20, 300 - pull * 0.55, 100, T, 1.5) + ln(300, 180, 300 - pull * 0.55, 100, T, 1.5)
@@ -8501,7 +8501,7 @@ enCrateIncline: (v) => { const th = v.th, r = th * Math.PI / 180, Xa = 120, drop
         + tx(px + L * Math.sin(a) / 2 + 12, py + L * Math.cos(a) / 2, `L = ${f(v.L, 2)} m`, K, "start", 12) + ln(bx0 + 14, by0, 300, by0, S, 1, "3 3") + ln(px + 10, py + L, 300, py + L, S, 1, "3 3")
         + dim(292, py + L, 292, by0, "h", 298, (py + L + by0) / 2 + 5, "start") + lb(296, 150, "released from rest")); },
 
-    enTruck: (v) => svg(190, grd(20, 420, 150) + `<path d="M 130 141 L 130 108 L 196 108 L 206 88 L 246 88 L 262 108 L 284 112 L 284 141 Z" fill="#bfdbfe" stroke="${A}" stroke-width="2.5"/>` + ln(196, 108, 196, 141, A, 2)
+    enTruck: (v) => svg(190, grd(20, 420, 150) + `<path d="M 130 141 L 130 108 L 196 108 L 196 88 L 246 88 L 262 108 L 284 112 L 284 141 Z" fill="#bfdbfe" stroke="${A}" stroke-width="2.5"/>`
       + circ(160, 141, 10, "#fff", T, 2.5) + circ(254, 141, 10, "#fff", T, 2.5) + ar(290, 112, 360, 112, G) + tx(325, 100, `${f(v.F, 1)} kN`, G, "middle", 12) + ar(124, 120, 64, 120, R) + tx(94, 108, `${f(v.R, 1)} kN`, R, "middle", 12)
       + lbs(20, 30, [`truck: ${v.m.toLocaleString()} kg, from rest`, `distance to reach ${f(v.v, 1)} m/s = ?`])),
 

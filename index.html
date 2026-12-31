@@ -454,7 +454,7 @@ img,video{max-width:100%;height:auto}
           <div class="flex items-center gap-2">
             <h1 id="headerTitle" class="text-lg font-bold tracking-tight text-slate-900">Physics Question Library and Constructor</h1>
             <span id="modeBadge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">
-              Teacher Studio · v79
+              Teacher Studio · v80
             </span>
           </div>
           <p id="headerSubtitle" class="hidden text-sm text-slate-500"></p>
@@ -2063,10 +2063,10 @@ img,video{max-width:100%;height:auto}
               <button type="button" onclick="goToReviewQuestion(${Math.max(0, currentReviewApp.currentIndex - 1)})" ${currentReviewApp.currentIndex === 0 ? 'disabled' : ''} title="Previous Question" class="w-12 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 disabled:opacity-40 disabled:hover:bg-slate-100 flex items-center justify-center transition"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/></svg></button>
               <button type="button" onclick="goToReviewQuestion(${Math.min(qs.length - 1, currentReviewApp.currentIndex + 1)})" ${currentReviewApp.currentIndex === qs.length - 1 ? 'disabled' : ''} title="Next Question" class="w-12 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 disabled:opacity-40 disabled:hover:bg-slate-100 flex items-center justify-center transition"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg></button>
             </div>
-            <span class="w-36 py-1 rounded-lg text-xs font-extrabold bg-blue-600 text-white text-center inline-block tabular-nums shrink-0">Question ${currentReviewApp.currentIndex + 1} of ${qs.length}</span>
-            <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 border border-slate-200">${activeQ.topic}</span>
+            <span style="height:1.75rem;box-sizing:border-box;padding-top:0;padding-bottom:0;line-height:1.75rem" class="w-36 py-1 rounded-lg text-xs font-extrabold bg-blue-600 text-white text-center inline-block tabular-nums shrink-0">Question ${currentReviewApp.currentIndex + 1} of ${qs.length}</span>
+            <span style="height:1.75rem;box-sizing:border-box;padding-top:0;padding-bottom:0;display:inline-flex;align-items:center" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 border border-slate-200">${activeQ.topic}</span>
           </div>
-          <button type="button" ${randomizationMode === "random" ? "" : 'style="display:none"'} onclick="regenerateSingleQuestion('${activeQ.id}')" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-800 border border-slate-200 transition flex items-center gap-1.5"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>Try New Numbers for This Problem</button>
+          <button type="button" ${randomizationMode === "random" ? "" : 'style="display:none"'} onclick="regenerateSingleQuestion('${activeQ.id}')" class="px-3.5 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-800 border border-slate-200 transition flex items-center gap-1.5" style="height:1.75rem;box-sizing:border-box;padding-top:0;padding-bottom:0"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>Try New Numbers for This Problem</button>
         </div>
         <div class="py-4 q-text-wrap">${diagramHTML}<p class="text-base leading-relaxed text-slate-800">${renderFormattedPrompt(activeQ, inst.vars)}</p></div>
         <div class="parts-grid${activeQ.diagram ? (activeParts.length > 2 ? ' below-fig' : ' beside-fig') : ''}">${partsHTML}</div>
@@ -2937,7 +2937,7 @@ img,video{max-width:100%;height:auto}
     requestAnimationFrame(frame);
     }
     
-    const APP_VERSION = "v79";
+    const APP_VERSION = "v80";
     const STUDIO_BADGE = "Teacher Studio \u00b7 " + APP_VERSION;
     let appMode = null;                       // "physics" | "fbd" | "both"
     let fbdStash = null;   // FBD choices from a loaded recipe, kept even while the FBD section is switched off

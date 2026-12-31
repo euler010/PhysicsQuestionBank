@@ -34,7 +34,7 @@
     .qgroup:hover .qgroup-pop, .qgroup.open .qgroup-pop { display: block; }
     .qgroup-pop-inner { display: grid; grid-template-columns: repeat(var(--qc, 4), max-content); gap: 0.375rem; width: max-content; max-width: 92vw; padding: 0.5rem; background: #fff; border: 1px solid #cbd5e1; border-radius: 0.75rem; box-shadow: 0 10px 25px rgba(15, 23, 42, 0.18); } @media (max-width: 640px) { .qgroup-pop-inner { grid-template-columns: repeat(min(var(--qc, 4), 4), max-content); } }
     select.part-unit-select { width: 7rem; padding: 0.5rem 0.5rem; font-size: 0.8rem; }
-    select.part-dir-select { max-width: 11rem; padding: 0.5rem 0.5rem; font-size: 0.8rem; } input[id^=input-], select.part-unit-select, select.part-dir-select, button[onclick^=checkPartAnswer] { height: 2.25rem; box-sizing: border-box; padding-top: 0; padding-bottom: 0; }
+    select.part-dir-select { max-width: 11rem; padding: 0.5rem 0.5rem; font-size: 0.8rem; } input[id^=input-], select.part-unit-select, select.part-dir-select, button[onclick^=checkPartAnswer] { height: 2.25rem; box-sizing: border-box; padding-top: 0; padding-bottom: 0; } @media (max-width: 759px), (max-height: 499px) { button, select, input[type=text], input:not([type]) { min-height: 44px !important; } #activeQuestionStage button, #questionNavPills button, header button, input[id^=input-], select.part-unit-select, select.part-dir-select { height: auto !important; } header { position: static !important; } }
     ::-webkit-scrollbar { width: 8px; height: 8px; }
     ::-webkit-scrollbar-track { background: #f1f5f9; }
     ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
@@ -168,8 +168,8 @@ img,video{max-width:100%;height:auto}
 .h-7{height:1.75rem}
 .h-8{height:2rem}
 .h-auto{height:auto}
-.min-h-screen{min-height:100vh}
-.max-h-\[90vh\]{max-height:90vh}
+.min-h-screen{min-height:calc(100 * var(--zvh, 1vh))}
+.max-h-\[90vh\]{max-height:calc(90 * var(--zvh, 1vh))}
 .flex-1{flex:1 1 0%}
 .shrink-0{flex-shrink:0}
 .-translate-y-1\/2{transform:translateY(-50.0%)}
@@ -454,7 +454,7 @@ img,video{max-width:100%;height:auto}
           <div class="flex items-center gap-2">
             <h1 id="headerTitle" class="text-lg font-bold tracking-tight text-slate-900">Physics Question Library and Constructor</h1>
             <span id="modeBadge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">
-              Teacher Studio · v82
+              Teacher Studio · v83
             </span>
           </div>
           <p id="headerSubtitle" class="hidden text-sm text-slate-500"></p>
@@ -1825,9 +1825,9 @@ img,video{max-width:100%;height:auto}
       const pop = group && group.querySelector(".qgroup-pop");
       if (!pop) return;
       pop.style.transform = "";
-      const r = pop.getBoundingClientRect(), vw = document.documentElement.clientWidth || window.innerWidth, margin = 6;
-      if (r.left < margin) pop.style.transform = "translateX(" + (margin - r.left) + "px)";
-      else if (r.right > vw - margin) pop.style.transform = "translateX(" + (vw - margin - r.right) + "px)";
+      const r = pop.getBoundingClientRect(), z = parseFloat(document.documentElement.style.zoom) || 1, vw = (document.documentElement.clientWidth || window.innerWidth) * z, margin = 6;
+      if (r.left < margin) pop.style.transform = "translateX(" + ((margin - r.left) / z) + "px)";
+      else if (r.right > vw - margin) pop.style.transform = "translateX(" + ((vw - margin - r.right) / z) + "px)";
     }
     document.addEventListener("mouseover", e => {
       const group = e.target.closest ? e.target.closest("#questionNavPills .qgroup") : null;
@@ -2937,7 +2937,7 @@ img,video{max-width:100%;height:auto}
     requestAnimationFrame(frame);
     }
     
-    const APP_VERSION = "v82";
+    const APP_VERSION = "v83";
     const STUDIO_BADGE = "Teacher Studio \u00b7 " + APP_VERSION;
     let appMode = null;                       // "physics" | "fbd" | "both"
     let fbdStash = null;   // FBD choices from a loaded recipe, kept even while the FBD section is switched off
@@ -3235,7 +3235,7 @@ img,video{max-width:100%;height:auto}
       const css = "@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');html,body{margin:0;height:100%;font-family:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;background:#f1f5f9;color:#0f172a}" +
         "body{display:flex;flex-direction:column}" +
         "#choose{position:relative;overflow:hidden;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}@media(min-height:640px){#choose{padding-bottom:calc(24px + 20vh)}}" +
-        "#flare{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#choose>*:not(canvas){position:relative;z-index:1}" +
+        "#flare{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#choose>*:not(canvas){position:relative;z-index:1;zoom:var(--ui,1)}" +
         "#pickPhysics{border-left-color:#0A2472!important}#pickPhysics .ic{background:#e0e6f4!important;color:#0A2472!important}#pickPhysics:hover .go{color:#0A2472!important}#mgResume button:first-of-type{background:#0A2472!important;border-color:#0A2472!important}#choose h1{font-size:24.65px;font-weight:800;margin:0 0 26px}#choose p{color:#64748b;font-size:14px;margin:0 0 28px}" +
         ".cards{display:flex;flex-direction:column;gap:12px;width:100%;max-width:540px}" +
         ".card{box-sizing:border-box;width:100%;cursor:pointer;display:grid;grid-template-columns:44px 1fr 22px;grid-template-rows:auto auto;column-gap:16px;align-items:center;text-align:left;background:#fff;border:1px solid #e2e8f0;border-left:6px solid #0A2472;border-radius:12px;padding:14px 18px 14px 16px;font:700 17px Inter,system-ui,sans-serif;color:#0f172a;transition:box-shadow .15s,transform .15s}#pickFbd{border-left-color:#059669}.card:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}.card .ic{grid-row:1/3;width:44px;height:44px;border-radius:10px;display:grid;place-items:center}#pickPhysics .ic{background:#dbeafe;color:#0A2472}#pickFbd .ic{background:#d1fae5;color:#059669}.card .tt{grid-column:2}.card .go{grid-column:3;grid-row:1/3;font-size:20px;color:#94a3b8;transition:color .15s}#pickPhysics:hover .go{color:#0A2472}#pickFbd:hover .go{color:#059669}" +
@@ -3260,7 +3260,7 @@ img,video{max-width:100%;height:auto}
         "}window.addEventListener('message',function(ev){var d=ev.data;if(!d||d.type!=='mg-switch')return;if(ev.source!==el('f-physics').contentWindow&&ev.source!==el('f-fbd').contentWindow)return;show(d.to==='fbd'?'fbd':'physics');});" +
         "el('pickPhysics').onclick=function(){show('physics')};el('pickFbd').onclick=function(){show('fbd')};";
       return "<!DOC" + "TYPE html>\n<html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><title>" + mgEsc(name) + "</title><style>" + css + "</style></head><body>" +
-        body + S + ">" + script + E + S + ">var MGKEY=" + mgJsStr(String(mgKey || "")) + ";" + mgProgressKit.toString() + ";(" + mgWrapTail.toString() + ")();" + E + S + ">(" + mgFit40.toString() + ")();" + E + "<" + "/body></html>";
+        body + S + ">" + script + E + S + ">var MGKEY=" + mgJsStr(String(mgKey || "")) + ";" + mgProgressKit.toString() + ";(" + mgWrapTail.toString() + ")();" + E + S + ">(" + mgFit40.toString() + ")();" + E + S + ">(function(){function f(){var w=innerWidth,h=innerHeight,s=(w<760||h<500)?1:Math.max(1,Math.min(w/1600,h/900));document.documentElement.style.setProperty('--ui',String(Math.round(s*1000)/1000));}f();addEventListener('resize',f);})();" + E + "<" + "/body></html>";
     }
 
     function buildCombinedHTML() {
@@ -3283,6 +3283,7 @@ img,video{max-width:100%;height:auto}
       mgEl("combinedPreview").classList.remove("mg-hide");
       document.body.style.overflow = "hidden";
     }
+    /* Screen fit: on screens larger than about 1600 x 900 (SmartBoard, 4K) the whole app is scaled up in proportion; laptops and phones are unchanged. */ function mgUiScale() { const f = () => { const w = window.innerWidth, h = window.innerHeight, phone = w < 760 || h < 500; let s = phone ? 1 : Math.max(1, Math.min(w / 1600, h / 900)); s = Math.round(s * 1000) / 1000; const d = document.documentElement; d.style.zoom = s > 1.001 ? String(s) : ''; d.style.setProperty('--zvh', (h / (s > 1.001 ? s : 1) / 100) + 'px'); }; f(); window.addEventListener('resize', f); window.addEventListener('orientationchange', f); }
     function closeCombinedPreview() {
       mgEl("combinedPreview").classList.add("mg-hide");
       mgEl("combinedPreviewFrame").srcdoc = "";
@@ -3290,7 +3291,7 @@ img,video{max-width:100%;height:auto}
     }
 
     window.addEventListener("DOMContentLoaded", () => {
-      if (window.STANDALONE_BOOT_CONFIG && document.body.style.overflow === "hidden") document.body.style.overflow = "";
+      if (window.STANDALONE_BOOT_CONFIG && document.body.style.overflow === "hidden") document.body.style.overflow = ""; if (window.STANDALONE_BOOT_CONFIG) mgUiScale();
       initScratchpadEvents();
       loadExternalGitHubQuestions();
       if (!window.STANDALONE_BOOT_CONFIG) showLanding();

@@ -14,7 +14,7 @@
     body { font-family: 'Inter', sans-serif; }
     .mono { font-family: Inter, system-ui, sans-serif; }
     /* Review app answer cards: two across on wider screens, one across on narrow ones. */
-    .parts-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; align-items: start; }
+    html { scrollbar-gutter: stable; } .parts-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; align-items: start; }
     @media (min-width: 1000px) {
       .parts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .parts-grid > .part-wide { grid-column: span 2; }
@@ -454,7 +454,7 @@ img,video{max-width:100%;height:auto}
           <div class="flex items-center gap-2">
             <h1 id="headerTitle" class="text-lg font-bold tracking-tight text-slate-900">Physics Question Library and Constructor</h1>
             <span id="modeBadge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">
-              Teacher Studio · v76
+              Teacher Studio · v77
             </span>
           </div>
           <p id="headerSubtitle" class="hidden text-sm text-slate-500"></p>
@@ -2932,7 +2932,7 @@ img,video{max-width:100%;height:auto}
     requestAnimationFrame(frame);
     }
     
-    const APP_VERSION = "v76";
+    const APP_VERSION = "v77";
     const STUDIO_BADGE = "Teacher Studio \u00b7 " + APP_VERSION;
     let appMode = null;                       // "physics" | "fbd" | "both"
     let fbdStash = null;   // FBD choices from a loaded recipe, kept even while the FBD section is switched off

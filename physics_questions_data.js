@@ -1001,7 +1001,7 @@ const DIAGRAM_DRAWERS = {
 
         <!-- Mass 2 on table -->
         <rect x="90" y="40" width="76" height="45" rx="6" fill="${boxFill}" stroke="#7c3aed" stroke-width="2.5"/>
-        <text x="128" y="55" text-anchor="middle" dominant-baseline="central" fill="${textCol}" font-size="15" font-weight="800">m<tspan baseline-shift="sub" font-size="11">2</tspan></text>
+        <text x="128" y="51" text-anchor="middle" dominant-baseline="central" fill="${textCol}" font-size="15" font-weight="800">m<tspan baseline-shift="sub" font-size="11">2</tspan></text>
         <rect x="100" y="64" width="56" height="20" rx="4" fill="#ffffff" stroke="#ddd6fe" stroke-width="1"/>
         <text x="128" y="78" text-anchor="middle" fill="#7c3aed" font-size="12" font-weight="700">${v.m2} kg</text>
 
@@ -1245,7 +1245,7 @@ const DIAGRAM_DRAWERS = {
         <path d="M ${x0 + 55} ${gy} A 55 55 0 0 0 ${x0 + 55 * c} ${gy - 55 * sn}" fill="none" stroke="${accent}" stroke-width="2.2"/>
         <text x="${x0 + 62}" y="${th < 16 ? gy + 17 : gy - 6}" text-anchor="start" fill="${accent}" font-size="12.5" font-weight="800">&theta; = ${th}&deg;</text>
         <g transform="translate(${px}, ${py}) rotate(${-th})">
-          <rect x="-32" y="-36" width="64" height="36" rx="5" fill="${boxFill}" stroke="${accent}" stroke-width="2.5"/>
+          <rect x="-48" y="-36" width="96" height="36" rx="5" fill="${boxFill}" stroke="${accent}" stroke-width="2.5"/>
           <text x="0" y="-18" text-anchor="middle" dominant-baseline="central" fill="${textCol}" font-size="12" font-weight="800">m<tspan baseline-shift="sub" font-size="9">2</tspan> = ${v.m2} kg</text>
         </g>
         <line x1="${ax}" y1="${ay}" x2="${Tx}" y2="${Ty}" stroke="${O}" stroke-width="3"/>
@@ -2303,7 +2303,7 @@ const DIAGRAM_DRAWERS = {
         <path d="M ${x0 + 55} ${gy} A 55 55 0 0 0 ${x0 + 55 * c} ${gy - 55 * sn}" fill="none" stroke="${accent}" stroke-width="2.2"/>
         <text x="${x0 + 62}" y="${th < 16 ? gy + 17 : gy - 6}" text-anchor="start" fill="${accent}" font-size="12.5" font-weight="800">&theta; = ${th}&deg;</text>
         <g transform="translate(${px}, ${py}) rotate(${-th})">
-          <rect x="-32" y="-36" width="64" height="36" rx="5" fill="${boxFill}" stroke="${accent}" stroke-width="2.5"/>
+          <rect x="-48" y="-36" width="96" height="36" rx="5" fill="${boxFill}" stroke="${accent}" stroke-width="2.5"/>
           <text x="0" y="-18" text-anchor="middle" dominant-baseline="central" fill="${textCol}" font-size="12" font-weight="800">m<tspan baseline-shift="sub" font-size="9">2</tspan> = ${v.m2} kg</text>
         </g>
         <line x1="${ax}" y1="${ay}" x2="${Tx}" y2="${Ty}" stroke="${O}" stroke-width="3"/>
@@ -2541,7 +2541,7 @@ const DIAGRAM_DRAWERS = {
         <line x1="${hx - 70 * Math.cos(t)}" y1="${hy - 70 * Math.sin(t) - 22}" x2="${hx - 70 * Math.cos(t) + 100}" y2="${hy - 70 * Math.sin(t) - 22}" stroke="${stroke}" stroke-width="1.5" stroke-dasharray="5 4"/>
         <path d="M ${hx - 70 * Math.cos(t) + 45} ${hy - 70 * Math.sin(t) - 22} A 45 45 0 0 1 ${hx - 70 * Math.cos(t) + 45 * Math.cos(t)} ${hy - 70 * Math.sin(t) - 22 + 45 * Math.sin(t)}" fill="none" stroke="${accent}" stroke-width="2"/>
         <text x="${hx - 70 * Math.cos(t) + 50}" y="${hy - 70 * Math.sin(t) - 28}" fill="${accent}" font-size="12.5" font-weight="800">&theta; = ${v.theta}&deg;</text>
-        <text x="${hx - 70 * Math.cos(t) + 108}" y="${hy - 70 * Math.sin(t) - 18}" fill="${forceCol}" font-size="13" font-weight="800">F = ${v.F} N</text>
+        <text x="${hx - 20 * Math.cos(t) + 10}" y="${hy - 20 * Math.sin(t) - 8}" fill="${forceCol}" font-size="13" font-weight="800">F = ${v.F} N</text>
       </svg>`;
   };
     var s = __orig(v);
@@ -2600,7 +2600,7 @@ const DIAGRAM_DRAWERS = {
         ${arrow(fx, fy, fx + L * Math.cos(t), fy - L * Math.sin(t), forceCol)}
         <path d="M ${fx + 70} ${fy} A 70 70 0 0 0 ${fx + 70 * Math.cos(t)} ${fy - 70 * Math.sin(t)}" fill="none" stroke="${accent}" stroke-width="2"/>
         <text x="${fx + 78}" y="${fy - 14}" fill="${accent}" font-size="12.5" font-weight="800">&theta; = ${v.theta}&deg;</text>
-        <text x="${fx + L * Math.cos(t) + 20}" y="${fy - L * Math.sin(t) + 30}" fill="${forceCol}" font-size="13" font-weight="800">F = ${v.F} N</text>
+        <text x="${fx + L * Math.cos(t) + 14}" y="${fy - L * Math.sin(t) - 2}" fill="${forceCol}" font-size="13" font-weight="800">F = ${v.F} N</text>
         <text x="300" y="60" fill="#475569" font-size="12" font-weight="700">m = ${v.m} kg</text>
       </svg>`;
   };
@@ -8233,7 +8233,7 @@ const DIAGRAM_DRAWERS = {
 
     enSpringStretch: (v) => { const s1 = v.x1 * 14, s2 = (v.x1 + v.x2) * 14; return svg(200, `<rect x="30" y="40" width="16" height="110" fill="#cbd5e1" stroke="${T}" stroke-width="2.5"/>` + coil(46, 100, 150 + s2, 100, 10, 11, T)
       + ln(150, 60, 150, 140, S, 1.5, "5 4") + ln(150 + s1, 60, 150 + s1, 140, S, 1.5, "5 4") + ln(150 + s2, 60, 150 + s2, 140, S, 1.5, "5 4")
-      + dim(150, 150, 150 + s1, 150, `${f(v.x1, 1)} cm`, 150 + s1 / 2, 170) + dim(150 + s1, 150, 150 + s2, 150, `+${f(v.x2, 1)} cm`, 150 + (s1 + s2) / 2, 170)
+      + dim(150, 150, 150 + s1, 150, "", 0, 0) + tx(144, 155, `${f(v.x1, 1)} cm`, K, "end", 12.5) + dim(150 + s1, 150, 150 + s2, 150, `+${f(v.x2, 1)} cm`, 150 + (s1 + s2) / 2, 170)
       + tx(150, 52, "relaxed", K, "middle", 11) + lb(20, 30, `first ${f(v.x1, 1)} cm takes ${f(v.W1, 1)} J`) + lb(20, 194, "extra work for the next stretch = ?")); },
 
     enSkierIncline: (v) => { const x0 = 30, y0 = 200, th = Math.max(v.th, 6), S1 = onS(x0, y0, th, 360); return svg(235, `<polygon points="${x0},${y0} ${S1[0]},${y0} ${S1[0]},${S1[1]}" fill="#e2e8f0" stroke="${T}" stroke-width="2.5"/>`

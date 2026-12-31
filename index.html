@@ -454,7 +454,7 @@ img,video{max-width:100%;height:auto}
           <div class="flex items-center gap-2">
             <h1 id="headerTitle" class="text-lg font-bold tracking-tight text-slate-900">Physics Question Library and Constructor</h1>
             <span id="modeBadge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">
-              Teacher Studio · v80
+              Teacher Studio · v81
             </span>
           </div>
           <p id="headerSubtitle" class="hidden text-sm text-slate-500"></p>
@@ -2072,10 +2072,10 @@ img,video{max-width:100%;height:auto}
         <div class="parts-grid${activeQ.diagram ? (activeParts.length > 2 ? ' below-fig' : ' beside-fig') : ''}">${partsHTML}</div>
         <div class="q-fig-clear mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
           <div class="flex items-center gap-2 flex-wrap">
-            <button onclick="goToReviewQuestion(${Math.max(0, currentReviewApp.currentIndex - 1)})" ${currentReviewApp.currentIndex === 0 ? 'disabled' : ''} class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 border border-slate-200 disabled:opacity-40 hover:bg-slate-200 transition">&larr; Previous Problem</button>
-            ${hasSteps ? `<button type="button" onclick="toggleQuestionSolutions('${activeQ.id}')" class="px-4 py-2 rounded-xl text-xs font-bold bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-100 transition inline-flex items-center gap-1.5"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>${stepsShown ? 'Hide Solution Steps' : 'Solution Steps'}</button>` : ''}
+            <button onclick="goToReviewQuestion(${Math.max(0, currentReviewApp.currentIndex - 1)})" ${currentReviewApp.currentIndex === 0 ? 'disabled' : ''} class="px-4 py-2 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 border border-slate-200 disabled:opacity-40 hover:bg-slate-200 transition" style="height:1.75rem;box-sizing:border-box;padding-top:0;padding-bottom:0">&larr; Previous Problem</button>
+            ${hasSteps ? `<button type="button" onclick="toggleQuestionSolutions('${activeQ.id}')" class="px-4 py-2 rounded-lg text-xs font-bold bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-100 transition inline-flex items-center gap-1.5" style="height:1.75rem;box-sizing:border-box;padding-top:0;padding-bottom:0"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>${stepsShown ? 'Hide Solution Steps' : 'Solution Steps'}</button>` : ''}
           </div>
-          <button onclick="goToReviewQuestion(${Math.min(qs.length - 1, currentReviewApp.currentIndex + 1)})" ${currentReviewApp.currentIndex === qs.length - 1 ? 'disabled' : ''} class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 border border-slate-200 disabled:opacity-40 hover:bg-slate-200 transition">Next Problem &rarr;</button>
+          <button onclick="goToReviewQuestion(${Math.min(qs.length - 1, currentReviewApp.currentIndex + 1)})" ${currentReviewApp.currentIndex === qs.length - 1 ? 'disabled' : ''} class="px-4 py-2 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 border border-slate-200 disabled:opacity-40 hover:bg-slate-200 transition" style="height:1.75rem;box-sizing:border-box;padding-top:0;padding-bottom:0">Next Problem &rarr;</button>
         </div>
       </div>`;
     }
@@ -2937,7 +2937,7 @@ img,video{max-width:100%;height:auto}
     requestAnimationFrame(frame);
     }
     
-    const APP_VERSION = "v80";
+    const APP_VERSION = "v81";
     const STUDIO_BADGE = "Teacher Studio \u00b7 " + APP_VERSION;
     let appMode = null;                       // "physics" | "fbd" | "both"
     let fbdStash = null;   // FBD choices from a loaded recipe, kept even while the FBD section is switched off

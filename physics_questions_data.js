@@ -8166,9 +8166,9 @@ const DIAGRAM_DRAWERS = {
 
     enShelves: (v) => { const g = 214, sc = 176 / (v.h1 + 4 * v.s + v.hb + 14), yS = (i) => g - (v.h1 + i * v.s) * sc; let s = `<rect x="80" y="${(yS(4) - 34).toFixed(1)}" width="200" height="${(g - yS(4) + 34).toFixed(1)}" fill="none" stroke="#92400e" stroke-width="2.5"/>`;
       for (let i = 0; i < 5; i++) { const y = yS(i); s += ln(80, y, 280, y, "#92400e", 3); for (let b = 0; b < 8; b++) s += `<rect x="${90 + b * 22}" y="${(y - 19).toFixed(1)}" width="14" height="19" fill="${["#bfdbfe", "#fecaca", "#bbf7d0", "#fde68a"][(b + i) % 4]}" stroke="${T}" stroke-width="1.2"/>`; }
-      for (let b = 0; b < 4; b++) s += `<rect x="${300 + (b % 2) * 6}" y="${g - 6 - b * 6}" width="40" height="6" fill="${["#bfdbfe", "#fecaca", "#bbf7d0", "#fde68a"][b]}" stroke="${T}" stroke-width="1.2"/>`;
+      for (let b = 0; b < 4; b++) s += `<rect x="${292 + b * 32}" y="${g - 6}" width="26" height="6" fill="${["#bfdbfe", "#fecaca", "#bbf7d0", "#fde68a"][b]}" stroke="${T}" stroke-width="1.2"/>`;
       return svg(235, grd(20, 420, g) + s + dim(64, g, 64, yS(0), `${f(v.h1, 1)} cm`, 58, (g + yS(0)) / 2 + 4, "end") + dim(64, yS(0), 64, yS(1), `${f(v.s, 1)} cm`, 58, (yS(0) + yS(1)) / 2 + 4, "end")
-        + tx(322, g - 46, "books start", K, "middle", 11) + tx(322, g - 32, "flat on floor", K, "middle", 11)
+        + tx(351, g - 30, "books start", K, "middle", 11) + tx(351, g - 16, "flat on floor", K, "middle", 11)
         + lbs(300, 40, [`${v.n} books per shelf`, `${f(v.m, 2)} kg each`, `${f(v.hb, 1)} cm tall`, "5 shelves"])); },
 
     enCartRamp: (v) => { const x0 = 30, y0 = 214, th = v.th, C = onS(x0, y0, th, 220), tip = [C[0] - 24, C[1] - 40], phi = v.phi * Math.PI / 180, tail = [tip[0] - 70 * Math.cos(phi), tip[1] - 70 * Math.sin(phi)];

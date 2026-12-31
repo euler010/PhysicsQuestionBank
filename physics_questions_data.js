@@ -11077,12 +11077,12 @@ const PHYSICS_QUESTIONS = [
     randomize: (b) => ({ vi: rnd(b.vi, 0.15, 2), vf: rnd(b.vf, 0.15, 2), dtMs: rnd(b.dtMs, 0.15, 2), m: rnd(b.m, 0.15, 3) }),
     renderPrompt: (v) => `A <strong>${v.m}-kg</strong> ball hits a cushion at <strong>&minus;${v.vi} m/s</strong> and rebounds at <strong>+${v.vf} m/s</strong> in <strong>${v.dtMs} ms</strong>.<br/><strong>a.</strong> What is the ball’s average acceleration?<br/><strong>b.</strong> What is the average net force on the ball?`,
     parts: [
-      { label: "a. Average acceleration (a<sub>avg</sub>)", unit: "m/s²", acceptNegative: true, solve: (v) => (v.vi + v.vf) / (v.dtMs * 1e-3), steps: (v, ans) => guidedSteps(
+      { label: "a. Average acceleration (a<sub>avg</sub>)", unit: "m/s²", solve: (v) => (v.vi + v.vf) / (v.dtMs * 1e-3), steps: (v, ans) => guidedSteps(
           `Choose the direction of the rebound as positive. The ball's velocity changes from <em>v</em><sub>i</sub> = &minus;${v.vi} m/s to <em>v</em><sub>f</sub> = +${v.vf} m/s. Convert the time: ${v.dtMs} ms = ${v.dtMs} &times; 10<sup>&minus;3</sup> s.`,
           `Average acceleration: <em>a</em><sub>avg</sub> = &Delta;<em>v</em> / &Delta;<em>t</em> = (<em>v</em><sub>f</sub> &minus; <em>v</em><sub>i</sub>) / &Delta;<em>t</em>. The change in velocity is +${v.vf} &minus; (&minus;${v.vi}) = +${(v.vf + v.vi).toFixed(2)} m/s, because the velocity reverses direction.`,
           `Substitute: <em>a</em><sub>avg</sub> = ${(v.vf + v.vi).toFixed(2)} / (${v.dtMs} &times; 10<sup>&minus;3</sup>) = <strong>${ans.toFixed(1)} m/s²</strong>, directed away from the cushion.`
         )},
-      { label: "b. Average net force (F<sub>avg</sub>)", unit: "N", acceptNegative: true, solve: (v) => v.m * ((v.vi + v.vf) / (v.dtMs * 1e-3)), steps: (v, ans) => {
+      { label: "b. Average net force (F<sub>avg</sub>)", unit: "N", solve: (v) => v.m * ((v.vi + v.vf) / (v.dtMs * 1e-3)), steps: (v, ans) => {
           const a = (v.vi + v.vf) / (v.dtMs * 1e-3);
           return guidedSteps(
             `Use Newton's second law with the average acceleration from part a, <em>a</em><sub>avg</sub> = ${a.toFixed(1)} m/s², and the ball's mass ${v.m} kg.`,
@@ -11197,12 +11197,12 @@ const PHYSICS_QUESTIONS = [
     randomize: (b) => ({ m: Math.round(rnd(b.m, 0.18, 0)), v0: rnd(b.v0, 0.18, 1), d: rnd(b.d, 0.18, 1) }),
     renderPrompt: (v) => `A <strong>${v.m.toLocaleString()}-kg</strong> car is traveling at a velocity of <strong>${v.v0} m/s</strong>. The car slows down and comes to rest over a distance of <strong>${v.d} meters</strong>.<br/><strong>a.</strong> What is the acceleration of the car?<br/><strong>b.</strong> What is the net force required to bring the car to a rest?`,
     parts: [
-      { label: "a. Acceleration of the car (a)", unit: "m/s²", acceptNegative: true, solve: (v) => -(v.v0 * v.v0) / (2 * v.d), steps: (v, ans) => guidedSteps(
+      { label: "a. Acceleration of the car (a)", unit: "m/s²", solve: (v) => -(v.v0 * v.v0) / (2 * v.d), steps: (v, ans) => guidedSteps(
           `Known: initial velocity <em>v</em><sub>0</sub> = ${v.v0} m/s, final velocity 0, distance <em>d</em> = ${v.d} m. No time is given, so use the equation without time. Take the car's direction of motion as positive.`,
           `<em>v</em>&sup2; = <em>v</em><sub>0</sub>&sup2; + 2<em>a</em><em>d</em> with <em>v</em> = 0 gives <em>a</em> = &minus;<em>v</em><sub>0</sub>&sup2; / (2<em>d</em>).`,
           `Substitute: <em>a</em> = &minus;(${v.v0})&sup2; / (2 &times; ${v.d}) = <strong>${ans.toFixed(2)} m/s²</strong>. The negative sign means the acceleration points opposite to the car's motion.`
         )},
-      { label: "b. Net braking force (F<sub>net</sub>)", unit: "N", acceptNegative: true, solve: (v) => -v.m * ((v.v0 * v.v0) / (2 * v.d)), steps: (v, ans) => {
+      { label: "b. Net braking force (F<sub>net</sub>)", unit: "N", solve: (v) => -v.m * ((v.v0 * v.v0) / (2 * v.d)), steps: (v, ans) => {
           const a = -(v.v0 * v.v0) / (2 * v.d);
           return guidedSteps(
             `The net force on the car is found with Newton's second law, using the acceleration from part a: <em>a</em> = ${a.toFixed(2)} m/s². The mass is ${v.m} kg.`,
@@ -11256,7 +11256,7 @@ const PHYSICS_QUESTIONS = [
     },
     renderPrompt: (v) => `A boat has a mass of <strong>${v.m.toLocaleString()} kg</strong>. Its engines generate a drive force of <strong>${v.Fdrive.toLocaleString()} N due west</strong>, while the wind exerts a force of <strong>${v.Fwind} N due east</strong> and the water exerts a resistive force of <strong>${v.Fwater.toLocaleString()} N due east</strong>. Take west to be the negative direction. What is the boat’s acceleration, with the correct sign?`,
     parts: [
-      { label: "Boat acceleration (a)", unit: "m/s²", acceptNegative: true, solve: (v) => (-v.Fdrive + v.Fwind + v.Fwater) / v.m, steps: (v, ans) => {
+      { label: "Boat acceleration (a)", unit: "m/s²", solve: (v) => (-v.Fdrive + v.Fwind + v.Fwater) / v.m, steps: (v, ans) => {
           const Fnet = -v.Fdrive + v.Fwind + v.Fwater;
           return guidedSteps(
             `Take west as negative, so east is positive. The drive force points west: &minus;${v.Fdrive} N. The wind and the water both push east: +${v.Fwind} N and +${v.Fwater} N.`,
@@ -12450,10 +12450,10 @@ const PHYSICS_QUESTIONS = [
     baseVars: { m: 985, v: 92 },
     randomize: (b) => ({ m: Math.round(rnd(b.m, 0.20, 0) / 5) * 5, v: Math.round(rnd(b.v, 0.20, 0)) }),
     renderPrompt: (v) => `How much work must be done to stop ${/^(8|11(\.|,|$)|18(\.|,|$))/.test(String(v.m)) ? "an" : "a"} <strong>${v.m}-kg</strong> car traveling at <strong>${v.v} km/hr</strong>?`,
-    parts: [{ label: "Work to stop the car (W)", unit: "J", acceptNegative: true, solve: (v) => -0.5 * v.m * Math.pow(v.v / 3.6, 2), steps: (v, ans) => guidedSteps(
+    parts: [{ label: "Work to stop the car (W)", unit: "J", solve: (v) => -0.5 * v.m * Math.pow(v.v / 3.6, 2), steps: (v, ans) => guidedSteps(
           `Convert the speed: ${v.v} km/h &divide; 3.6 = ${(v.v / 3.6).toFixed(2)} m/s.`,
           `By the work-energy theorem, the work equals the change in kinetic energy: <em>W</em> = 0 &minus; &frac12;<em>m</em><em>v</em>&sup2; = &minus;&frac12;(${v.m})(${(v.v / 3.6).toFixed(2)})&sup2; = <strong>${ans.toExponential(3)} J</strong>.`,
-          `The work is negative because the stopping force points opposite the car's motion. Its size, ${Math.abs(ans).toExponential(3)} J, is also accepted.`) }]
+          `The work is negative because the stopping force points opposite the car's motion.`) }]
   },
   {
     id: "WEP-16", docNum: "Energy #16", title: "Two Bullets with the Same Kinetic Energy",

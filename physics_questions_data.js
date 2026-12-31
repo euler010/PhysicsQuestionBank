@@ -8173,7 +8173,7 @@ const DIAGRAM_DRAWERS = {
 
     enCartRamp: (v) => { const x0 = 30, y0 = 214, th = v.th, C = onS(x0, y0, th, 220), tip = [C[0] - 24, C[1] - 40], phi = v.phi * Math.PI / 180, tail = [tip[0] - 70 * Math.cos(phi), tip[1] - 70 * Math.sin(phi)];
       return svg(235, slope(x0, y0, 400, th) + rot(th, C[0], C[1], `<rect x="${C[0] - 32}" y="${C[1] - 44}" width="64" height="30" rx="3" fill="#bfdbfe" stroke="${A}" stroke-width="2.5"/>` + circ(C[0] - 20, C[1] - 7, 7, "#fff", T, 2.5) + circ(C[0] + 20, C[1] - 7, 7, "#fff", T, 2.5))
-        + ar(tail[0], tail[1], tip[0], tip[1], R) + ln(tail[0], tail[1], tail[0] + 118, tail[1], S, 1.5, "5 4") + arc(tail[0], tail[1], 52, -v.phi, 0, P) + tx(tail[0] + 60, tail[1] + 11.5, `${f(v.phi, 0)}&deg;`, P, "start", 12) + tx(tail[0] - 4, tail[1] - 8, "F", R, "middle", 13)
+        + ar(tail[0], tail[1], tip[0], tip[1], R) + ln(tail[0], tail[1], tail[0] + 118, tail[1], S, 1.5, "5 4") + arc(tail[0], tail[1], 52, -v.phi, 0, P) + tx(tail[0] + 50, tail[1] - 6, `${f(v.phi, 0)}&deg;`, P, "start", 12) + tx(tail[0] - 4, tail[1] - 8, "F", R, "middle", 13)
         + arc(x0, y0, 80, 0, th, P) + tx(x0 + 86, y0 - 6, `${f(v.th, 0)}&deg;`, P, "start", 12.5)
         + lbs(20, 30, [`cart: ${f(v.m, 0)} kg, no friction`, `pushed ${f(v.d, 1)} m up the ramp`])); },
 

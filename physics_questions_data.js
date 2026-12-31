@@ -8126,6 +8126,14 @@ const DIAGRAM_DRAWERS = {
   const rot = (deg, cx, cy, inner) => `<g transform="rotate(${-deg} ${cx} ${cy})">${inner}</g>`;
   const slope = (x0, y0, len, deg) => { const r = deg * Math.PI / 180, x1 = x0 + len * Math.cos(r), y1 = y0 - len * Math.sin(r); return `<polygon points="${x0},${y0} ${x1.toFixed(1)},${y0} ${x1.toFixed(1)},${y1.toFixed(1)}" fill="#e2e8f0" stroke="${T}" stroke-width="2.5"/>`; };
   const onS = (x0, y0, deg, s) => { const r = deg * Math.PI / 180; return [x0 + s * Math.cos(r), y0 - s * Math.sin(r)]; };
+  // A skier in a crouch on skis, going downhill. (x, y) is a point on the slope, deg its angle (as for rot), dir = -1 when downhill is to the left, 1 when to the right.
+  const skr = (x, y, deg, dir, c) => { c = c || A; const L = (a) => a.map(p => p.join(",")).join(" ");
+    const g = `<path d="M 22 -2 L -24 -2 Q -31 -2 -33 -8" fill="none" stroke="${T}" stroke-width="3"/>`
+      + `<polyline points="${L([[4, -4], [-4, -16], [3, -27]])}" fill="none" stroke="${c}" stroke-width="3"/>`
+      + `<polyline points="${L([[-1, -4], [-9, -16], [3, -27]])}" fill="none" stroke="${c}" stroke-width="3"/>`
+      + ln(3, -27, -7, -41, c, 3) + circ(-12, -49, 7, "#fff", c, 2.5)
+      + `<polyline points="${L([[-6, -39], [-15, -32], [-18, -28]])}" fill="none" stroke="${c}" stroke-width="3"/>` + ln(-18, -28, 18, -36, S, 2);
+    return rot(deg, x, y, `<g transform="translate(${x} ${y}) scale(${-dir} 1)">${g}</g>`); };
 
   }
   const D = {
@@ -8236,7 +8244,7 @@ const DIAGRAM_DRAWERS = {
       + tx(150, 52, "relaxed", K, "middle", 11) + lb(20, 30, `first ${f(v.x1, 1)} cm takes ${f(v.W1, 1)} J`) + lb(20, 194, "extra work for the next stretch = ?")); },
 
     enSkierIncline: (v) => { const x0 = 30, y0 = 200, th = Math.max(v.th, 6), S1 = onS(x0, y0, th, 360); return svg(235, `<polygon points="${x0},${y0} ${S1[0]},${y0} ${S1[0]},${S1[1]}" fill="#e2e8f0" stroke="${T}" stroke-width="2.5"/>`
-      + rot(th, S1[0] - 30, S1[1] + 3, man(S1[0] - 30, S1[1] - 2, A) + ln(S1[0] - 52, S1[1] - 1, S1[0] - 8, S1[1] - 1, T, 3))
+      + ((P) => skr(P[0], P[1], th, -1))(onS(x0, y0, th, 330))
       + rot(th, x0, y0, dim(x0 + 4, y0 - 16, x0 + 300, y0 - 16, `${f(v.L, 0)} m`, x0 + 160, y0 - 24)) + arc(x0, y0, 90, 0, th, P) + tx(x0 + 96, y0 - 4, `${f(v.th, 1)}&deg;`, P, "start", 12.5)
       + lbs(20, 34, ["starts from rest", "frictionless"])); },
 
@@ -8292,7 +8300,7 @@ enTrampoline: (v) => svg(235, grd(20, 420, 214) + `<rect x="100" y="80" width="9
 
     enSkierRunout: (v) => { const th = v.th, x0 = 30, sl = 190, top = onS(x0, 70, -th, 0), bot = [x0 + sl * Math.cos(th * Math.PI / 180), 70 + sl * Math.sin(th * Math.PI / 180)];
       return svg(235, `<polygon points="${x0},70 ${bot[0].toFixed(1)},${bot[1].toFixed(1)} 425,${bot[1].toFixed(1)} 425,${bot[1] + 12} ${x0},${bot[1] + 12}" fill="#e2e8f0" stroke="none"/>` + ln(x0, 70, bot[0], bot[1], T, 2.5) + ln(bot[0], bot[1], 425, bot[1], T, 2.5)
-        + rot(-th, x0 + 26, 70 + 26 * Math.tan(th * Math.PI / 180), man(x0 + 26, 68 + 26 * Math.tan(th * Math.PI / 180), A)) + rot(-th, x0, 70, dim(x0, 54, x0 + sl, 54, `${f(v.L, 0)} m`, x0 + sl / 2, 46))
+        + skr(x0 + 40 * Math.cos(th * Math.PI / 180), 70 + 40 * Math.sin(th * Math.PI / 180), -th, 1) + rot(-th, x0, 70, dim(x0, 6, x0 + sl, 6, `${f(v.L, 0)} m`, x0 + sl / 2, -2))
         + arc(bot[0], bot[1], 50, 180 - th, 180, P) + tx(bot[0] - 60, bot[1] - 4, `${f(v.th, 0)}&deg;`, P, "end", 12)
         + dim(bot[0], bot[1] + 26, 420, bot[1] + 26, "d = ?", (bot[0] + 420) / 2, bot[1] + 22) + lbs(250, 40, [`&mu;${sb("k")} = ${f(v.mu, 2)} everywhere`, "starts from rest"])); },
 
@@ -8301,13 +8309,13 @@ enTrampoline: (v) => svg(235, grd(20, 420, 214) + `<rect x="100" y="80" width="9
       + lbs(290, 40, [`ball: ${f(v.m, 0)} g`, "dropped from rest", `hits at ${f(v.v, 1)} m/s`])),
 
     enSkierLong: (v) => { const x0 = 30, y0 = 214, th = Math.max(v.th, 10), T1 = onS(x0, y0, th, 380); return svg(235, `<polygon points="${x0},${y0} ${T1[0]},${y0} ${T1[0]},${T1[1]}" fill="#e2e8f0" stroke="${T}" stroke-width="2.5"/>`
-      + rot(th, T1[0] - 30, T1[1] + 3, man(T1[0] - 30, T1[1] - 2, A)) + rot(th, x0, y0, dim(x0 + 6, y0 - 16, x0 + 320, y0 - 16, `${f(v.L, 0)} m`, x0 + 160, y0 - 24))
+      + ((P) => skr(P[0], P[1], th, -1))(onS(x0, y0, th, 345)) + rot(th, x0, y0, dim(x0 + 6, y0 - 16, x0 + 320, y0 - 16, `${f(v.L, 0)} m`, x0 + 160, y0 - 24))
       + arc(x0, y0, 80, 0, th, P) + tx(x0 + 86, y0 - 4, `${f(v.th, 0)}&deg;`, P, "start", 12.5) + tx(70, 232, `speed at bottom: ${f(v.v, 1)} m/s`, G, "start", 11)
       + lbs(20, 30, [`skier: ${f(v.m, 0)} kg`, "starts from rest"])); },
 
-    enCliffShot: (v) => { const th = v.th * Math.PI / 180; return svg(235, `<rect x="20" y="90" width="110" height="124" fill="#e2e8f0" stroke="${T}" stroke-width="2.5"/>` + grd(130, 425, 214)
-      + `<path d="M 120 86 Q 260 ${86 - 140 * Math.tan(th)} 410 214" fill="none" stroke="${S}" stroke-width="2" stroke-dasharray="6 5"/>` + `<g transform="rotate(${-v.th} 110 84)"><rect x="96" y="78" width="40" height="12" rx="3" fill="#cbd5e1" stroke="${T}" stroke-width="2.5"/></g>`
-      + ar(120, 84, 120 + 70 * Math.cos(th), 84 - 70 * Math.sin(th), G) + tx(126 + 70 * Math.cos(th), 78 - 70 * Math.sin(th), `${f(v.v, 0)} m/s`, G, "start", 12) + arc(120, 86, 34, 0, v.th, P) + tx(160, 82, `${f(v.th, 1)}&deg;`, P, "start", 11)
+    enCliffShot: (v) => { const th = v.th * Math.PI / 180, mx = 110 + 26 * Math.cos(th), my = 84 - 26 * Math.sin(th), kk = (410 - mx) / 2 / Math.cos(th), cx = mx + kk * Math.cos(th), cy = my - kk * Math.sin(th); return svg(235, `<rect x="20" y="90" width="110" height="124" fill="#e2e8f0" stroke="${T}" stroke-width="2.5"/>` + grd(130, 425, 214)
+      + `<path d="M ${mx.toFixed(1)} ${my.toFixed(1)} Q ${cx.toFixed(1)} ${cy.toFixed(1)} 410 214" fill="none" stroke="${S}" stroke-width="2" stroke-dasharray="6 5"/>` + `<g transform="rotate(${-v.th} 110 84)"><rect x="96" y="78" width="40" height="12" rx="3" fill="#cbd5e1" stroke="${T}" stroke-width="2.5"/></g>`
+      + ar(mx, my, mx + 64 * Math.cos(th), my - 64 * Math.sin(th), G) + tx(mx + 6 + 64 * Math.cos(th), my - 6 - 64 * Math.sin(th), `${f(v.v, 0)} m/s`, G, "start", 12) + ln(mx, my, mx + 44, my, S, 1, "3 3") + arc(mx, my, 34, 0, v.th, P) + tx(mx + 40, my + 2, `${f(v.th, 1)}&deg;`, P, "start", 11)
       + dim(146, 90, 146, 214, `${f(v.h, 0)} m`, 152, 160, "start") + tx(380, 200, "v = ?", K, "middle", 12)); },
 
 enGlider: (v) => { const ex = 410, phi = Math.atan2(214 - 52, ex - 150) * 180 / Math.PI; return svg(235, grd(20, 425, 214) + `<path d="M 60 50 L 100 46 L 108 30 L 114 46 L 140 48 L 100 56 Z" fill="#bfdbfe" stroke="${A}" stroke-width="2.5"/>` + ln(70, 50, 150, 50, A, 2.5)

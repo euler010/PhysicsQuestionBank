@@ -1154,20 +1154,14 @@ const DIAGRAM_DRAWERS = {
         <line x1="345" y1="45" x2="445" y2="45" stroke="${stroke}" stroke-width="3"/>
 
         <!-- Left Person -->
-        <circle cx="65" cy="22" r="8" fill="${boxFill}" stroke="${textCol}" stroke-width="2.5"/>
-        <line x1="65" y1="30" x2="65" y2="45" stroke="${textCol}" stroke-width="2.8"/>
-        <line x1="65" y1="45" x2="56" y2="55" stroke="${textCol}" stroke-width="2.8"/>
-        <line x1="65" y1="45" x2="74" y2="55" stroke="${textCol}" stroke-width="2.8"/>
+        <polyline points="54,55 57,48 62,44" fill="none" stroke="${textCol}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><polyline points="62,44 70,49 73,55" fill="none" stroke="${textCol}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><polyline points="62,44 56,26" fill="none" stroke="${textCol}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><polyline points="56,26 76,36" fill="none" stroke="${textCol}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><polyline points="57,30 76,36" fill="none" stroke="${textCol}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="52" cy="17" r="8" fill="${boxFill}" stroke="${textCol}" stroke-width="2.5"/>
 
         <!-- Right Person -->
-        <circle cx="395" cy="14" r="8" fill="${boxFill}" stroke="${textCol}" stroke-width="2.5"/>
-        <line x1="395" y1="22" x2="395" y2="36" stroke="${textCol}" stroke-width="2.8"/>
-        <line x1="395" y1="36" x2="386" y2="45" stroke="${textCol}" stroke-width="2.8"/>
-        <line x1="395" y1="36" x2="404" y2="45" stroke="${textCol}" stroke-width="2.8"/>
+        <polyline points="406,45 403,38 398,34" fill="none" stroke="${textCol}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><polyline points="398,34 390,39 387,45" fill="none" stroke="${textCol}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><polyline points="398,34 403,15" fill="none" stroke="${textCol}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><polyline points="403,15 384,26" fill="none" stroke="${textCol}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><polyline points="402,19 384,26" fill="none" stroke="${textCol}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="407" cy="6" r="8" fill="${boxFill}" stroke="${textCol}" stroke-width="2.5"/>
 
         <!-- Ropes to Rock -->
-        <line x1="72" y1="38" x2="230" y2="112" stroke="#d97706" stroke-width="3.5"/>
-        <line x1="388" y1="30" x2="230" y2="112" stroke="#d97706" stroke-width="3.5"/>
+        <line x1="76" y1="36" x2="230" y2="112" stroke="#d97706" stroke-width="3.5"/>
+        <line x1="384" y1="26" x2="230" y2="112" stroke="#d97706" stroke-width="3.5"/>
 
         <!-- Horizontal Reference Line at Rock Knot -->
         <line x1="125" y1="112" x2="335" y2="112" stroke="#94a3b8" stroke-dasharray="4 4" stroke-width="1.5"/>
@@ -1355,7 +1349,7 @@ const DIAGRAM_DRAWERS = {
     // crate sits on the slope; rope leaves its right side parallel to the slope
     const s = 0.34, px = x0 + run * s, py = gy - H * s;
     const ax = px + 28 * c - 17 * sn, ay = py - 28 * sn - 17 * c;
-    const hx = 305, L = (hx - ax) / c, hy = ay - L * sn;
+    const sX = Math.max(285, Math.min(410, ax + (ay - (yTop - 46)) / Math.tan(t))), sY = ay - (sX - ax) * Math.tan(t), hx = sX - 22 * c, hy = sY + 22 * sn;
     const mx = (ax + hx) / 2, my = (ay + hy) / 2;
     const mx0 = 338, shY = yTop - 40;
     const fLabel = (v.F !== undefined) ? "F = " + v.F + " N" : "F = ?";
@@ -1371,11 +1365,7 @@ const DIAGRAM_DRAWERS = {
         </g>
         <line x1="${ax}" y1="${ay}" x2="${hx}" y2="${hy}" stroke="#d97706" stroke-width="3"/>
         <text x="${mx - 30}" y="${my - 20}" text-anchor="middle" fill="#b45309" font-size="13" font-weight="700">${fLabel}</text>
-        <circle cx="${mx0}" cy="${yTop - 50}" r="9" fill="${boxFill}" stroke="${textCol}" stroke-width="2.5"/>
-        <line x1="${mx0}" y1="${yTop - 41}" x2="${mx0}" y2="${yTop - 20}" stroke="${textCol}" stroke-width="3"/>
-        <line x1="${mx0}" y1="${yTop - 20}" x2="${mx0 - 9}" y2="${yTop}" stroke="${textCol}" stroke-width="3"/>
-        <line x1="${mx0}" y1="${yTop - 20}" x2="${mx0 + 9}" y2="${yTop}" stroke="${textCol}" stroke-width="3"/>
-        <line x1="${mx0}" y1="${shY}" x2="${hx}" y2="${hy}" stroke="${textCol}" stroke-width="2.5"/>
+        <g fill="none" stroke="${textCol}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="${sX - 16},${yTop} ${sX - 12},${yTop - 12} ${sX - 6},${yTop - 22}"/><polyline points="${sX - 6},${yTop - 22} ${sX + 2},${yTop - 11} ${sX + 2},${yTop}"/><polyline points="${sX - 6},${yTop - 22} ${sX},${sY}"/><polyline points="${sX},${sY} ${hx},${hy}"/><polyline points="${sX - 1},${sY + 4} ${hx},${hy}"/></g><circle cx="${sX + 4}" cy="${sY - 10}" r="8" fill="${boxFill}" stroke="${textCol}" stroke-width="2.5"/>
         <text x="230" y="230" text-anchor="middle" fill="#475569" font-size="12" font-weight="700">${note}</text>
       </svg>`;
   };
@@ -1881,7 +1871,7 @@ const DIAGRAM_DRAWERS = {
         <circle cx="280" cy="137" r="4.5" fill="${forceCol}"/>
         <line x1="75" y1="34" x2="75" y2="140" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="3,3"/>
         <text x="66" y="90" font-size="13" font-weight="800" fill="${textCol}" text-anchor="end">h = ${v.hKm} km</text>
-        <text x="172" y="156" font-size="13" font-weight="800" fill="${accent}" text-anchor="middle">Lead Distance Δx</text>
+        <text x="140" y="156" font-size="13" font-weight="800" fill="${accent}" text-anchor="middle">Lead Distance Δx</text>
       </svg>`;
   };
     var s = __orig(v);
@@ -2717,20 +2707,14 @@ const DIAGRAM_DRAWERS = {
         <line x1="345" y1="45" x2="445" y2="45" stroke="${stroke}" stroke-width="3"/>
 
         <!-- Left Person -->
-        <circle cx="65" cy="22" r="8" fill="${boxFill}" stroke="${textCol}" stroke-width="2.5"/>
-        <line x1="65" y1="30" x2="65" y2="45" stroke="${textCol}" stroke-width="2.8"/>
-        <line x1="65" y1="45" x2="56" y2="55" stroke="${textCol}" stroke-width="2.8"/>
-        <line x1="65" y1="45" x2="74" y2="55" stroke="${textCol}" stroke-width="2.8"/>
+        <polyline points="54,55 57,48 62,44" fill="none" stroke="${textCol}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><polyline points="62,44 70,49 73,55" fill="none" stroke="${textCol}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><polyline points="62,44 56,26" fill="none" stroke="${textCol}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><polyline points="56,26 76,36" fill="none" stroke="${textCol}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><polyline points="57,30 76,36" fill="none" stroke="${textCol}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="52" cy="17" r="8" fill="${boxFill}" stroke="${textCol}" stroke-width="2.5"/>
 
         <!-- Right Person -->
-        <circle cx="395" cy="14" r="8" fill="${boxFill}" stroke="${textCol}" stroke-width="2.5"/>
-        <line x1="395" y1="22" x2="395" y2="36" stroke="${textCol}" stroke-width="2.8"/>
-        <line x1="395" y1="36" x2="386" y2="45" stroke="${textCol}" stroke-width="2.8"/>
-        <line x1="395" y1="36" x2="404" y2="45" stroke="${textCol}" stroke-width="2.8"/>
+        <polyline points="406,45 403,38 398,34" fill="none" stroke="${textCol}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><polyline points="398,34 390,39 387,45" fill="none" stroke="${textCol}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><polyline points="398,34 403,15" fill="none" stroke="${textCol}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><polyline points="403,15 384,26" fill="none" stroke="${textCol}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><polyline points="402,19 384,26" fill="none" stroke="${textCol}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="407" cy="6" r="8" fill="${boxFill}" stroke="${textCol}" stroke-width="2.5"/>
 
         <!-- Ropes to Rock -->
-        <line x1="72" y1="38" x2="230" y2="112" stroke="#d97706" stroke-width="3.5"/>
-        <line x1="388" y1="30" x2="230" y2="112" stroke="#d97706" stroke-width="3.5"/>
+        <line x1="76" y1="36" x2="230" y2="112" stroke="#d97706" stroke-width="3.5"/>
+        <line x1="384" y1="26" x2="230" y2="112" stroke="#d97706" stroke-width="3.5"/>
 
         <!-- Horizontal Reference Line at Rock Knot -->
         <line x1="125" y1="112" x2="335" y2="112" stroke="#94a3b8" stroke-dasharray="4 4" stroke-width="1.5"/>
@@ -4323,7 +4307,7 @@ const DIAGRAM_DRAWERS = {
     const car = (x, y) => `<path d="M ${x} ${y - 7} L ${x} ${y - 22} L ${x + 18} ${y - 26} L ${x + 34} ${y - 46} L ${x + 80} ${y - 46} L ${x + 98} ${y - 26} L ${x + 115} ${y - 22} L ${x + 115} ${y - 7} Z" fill="#e2e8f0" stroke="${S}" stroke-width="2.5"/><circle cx="${x + 28}" cy="${y - 11}" r="11" fill="#475569" stroke="${S}" stroke-width="2"/><circle cx="${x + 88}" cy="${y - 11}" r="11" fill="#475569" stroke="${S}" stroke-width="2"/>`;
     const dim = (x1, x2, y, lab) => `<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="${S}" stroke-width="1.5"/><line x1="${x1}" y1="${y - 6}" x2="${x1}" y2="${y + 6}" stroke="${S}" stroke-width="1.5"/><line x1="${x2}" y1="${y - 6}" x2="${x2}" y2="${y + 6}" stroke="${S}" stroke-width="1.5"/>` + tx((x1 + x2) / 2, y + 17, lab, "#475569", "middle", 12);
     const svg = (h, inner) => `<svg viewBox="0 0 440 ${h}" class="w-full max-w-md mx-auto ${h <= 190 ? "h-48" : h <= 215 ? "h-56" : "h-60"} bg-slate-50 rounded-2xl border border-slate-200 p-3 shadow-xs">${inner}</svg>`;
-    return svg(205, `<circle cx="200" cy="85" r="22" fill="#d9f99d" stroke="#65a30d" stroke-width="2.5"/>` + `<path d="M 180 80 Q 200 70 220 80" fill="none" stroke="#fff" stroke-width="2"/>` + ar(200, 112, 200, 185, A) + tx(214, 165, "mg", A, "start") + ar(200, 58, 200, 16, R) + tx(214, 36, "F" + sb("air") + " = ?", R, "start") + ar(280, 60, 280, 130, "#475569") + tx(292, 100, `a = ${v.a} m/s&sup2;`, "#475569", "start") + tx(120, 92, `${v.m} kg ball`, T, "middle"));
+    return svg(205, `<circle cx="200" cy="85" r="22" fill="#d9f99d" stroke="#65a30d" stroke-width="2.5"/>` + `<path d="M 180 80 Q 200 70 220 80" fill="none" stroke="#fff" stroke-width="2"/>` + ar(200, 112, 200, 185, A) + tx(214, 165, "F" + sb("g"), A, "start") + ar(200, 58, 200, 16, R) + tx(214, 36, "F" + sb("air") + " = ?", R, "start") + ar(280, 60, 280, 130, "#475569") + tx(292, 100, `a = ${v.a} m/s&sup2;`, "#475569", "start") + tx(120, 92, `${v.m} kg ball`, T, "middle"));
   };
     var s = __orig(v);
     var rgb = function (h) { h = h.replace('#', ''); if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2]; return [parseInt(h.substr(0, 2), 16), parseInt(h.substr(2, 2), 16), parseInt(h.substr(4, 2), 16)]; };
@@ -4897,7 +4881,7 @@ const DIAGRAM_DRAWERS = {
     const car = (x, y) => `<path d="M ${x} ${y - 7} L ${x} ${y - 22} L ${x + 18} ${y - 26} L ${x + 34} ${y - 46} L ${x + 80} ${y - 46} L ${x + 98} ${y - 26} L ${x + 115} ${y - 22} L ${x + 115} ${y - 7} Z" fill="#e2e8f0" stroke="${S}" stroke-width="2.5"/><circle cx="${x + 28}" cy="${y - 11}" r="11" fill="#475569" stroke="${S}" stroke-width="2"/><circle cx="${x + 88}" cy="${y - 11}" r="11" fill="#475569" stroke="${S}" stroke-width="2"/>`;
     const dim = (x1, x2, y, lab) => `<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="${S}" stroke-width="1.5"/><line x1="${x1}" y1="${y - 6}" x2="${x1}" y2="${y + 6}" stroke="${S}" stroke-width="1.5"/><line x1="${x2}" y1="${y - 6}" x2="${x2}" y2="${y + 6}" stroke="${S}" stroke-width="1.5"/>` + tx((x1 + x2) / 2, y + 17, lab, "#475569", "middle", 12);
     const svg = (h, inner) => `<svg viewBox="0 0 440 ${h}" class="w-full max-w-md mx-auto ${h <= 190 ? "h-48" : h <= 215 ? "h-56" : "h-60"} bg-slate-50 rounded-2xl border border-slate-200 p-3 shadow-xs">${inner}</svg>`;
-    return svg(185, `<rect x="15" y="140" width="410" height="35" fill="#bae6fd" opacity="0.8"/>` + `<path d="M 110 128 L 330 128 L 360 138 L 300 148 L 140 148 L 80 138 Z" fill="#fca5a5" stroke="#7f1d1d" stroke-width="2.5"/>` + man(220, 128) + `<line x1="170" y1="80" x2="270" y2="120" stroke="${S}" stroke-width="3"/>` + tx(220, 172, `person ${v.mPerson} kg + kayak ${v.mKayak} kg`, "#475569", "middle", 11) + ar(375, 110, 425, 110, R) + tx(398, 98, "F", R) + tx(220, 28, `from rest to ${v.vf} m/s in ${v.dCm} cm`, "#475569", "middle", 12));
+    return svg(185, `<rect x="15" y="140" width="410" height="35" fill="#bae6fd" opacity="0.8"/>` + `<path d="M 110 128 L 330 128 L 360 138 L 300 148 L 140 148 L 80 138 Z" fill="#fca5a5" stroke="#7f1d1d" stroke-width="2.5"/>` + `<line x1="176" y1="92" x2="268" y2="134" stroke="#78350f" stroke-width="3"/><ellipse cx="176" cy="92" rx="9" ry="4" transform="rotate(24 176 92)" fill="#fde68a" stroke="#78350f" stroke-width="2"/><ellipse cx="268" cy="134" rx="9" ry="4" transform="rotate(24 268 134)" fill="#fde68a" stroke="#78350f" stroke-width="2"/><g fill="none" stroke="${T}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="220,130 222,104"/><polyline points="222,108 212,114 206,105"/><polyline points="222,108 232,116 237,113"/></g><circle cx="224" cy="95" r="7.5" fill="${B}" stroke="${T}" stroke-width="2.5"/>` + tx(220, 172, `person ${v.mPerson} kg + kayak ${v.mKayak} kg`, "#475569", "middle", 11) + ar(375, 110, 425, 110, R) + tx(398, 98, "F", R) + tx(220, 28, `from rest to ${v.vf} m/s in ${v.dCm} cm`, "#475569", "middle", 12));
   };
     var s = __orig(v);
     var rgb = function (h) { h = h.replace('#', ''); if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2]; return [parseInt(h.substr(0, 2), 16), parseInt(h.substr(2, 2), 16), parseInt(h.substr(4, 2), 16)]; };
@@ -5324,7 +5308,7 @@ const DIAGRAM_DRAWERS = {
     const car = (x, y) => `<path d="M ${x} ${y - 7} L ${x} ${y - 22} L ${x + 18} ${y - 26} L ${x + 34} ${y - 46} L ${x + 80} ${y - 46} L ${x + 98} ${y - 26} L ${x + 115} ${y - 22} L ${x + 115} ${y - 7} Z" fill="#e2e8f0" stroke="${S}" stroke-width="2.5"/><circle cx="${x + 28}" cy="${y - 11}" r="11" fill="#475569" stroke="${S}" stroke-width="2"/><circle cx="${x + 88}" cy="${y - 11}" r="11" fill="#475569" stroke="${S}" stroke-width="2"/>`;
     const dim = (x1, x2, y, lab) => `<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="${S}" stroke-width="1.5"/><line x1="${x1}" y1="${y - 6}" x2="${x1}" y2="${y + 6}" stroke="${S}" stroke-width="1.5"/><line x1="${x2}" y1="${y - 6}" x2="${x2}" y2="${y + 6}" stroke="${S}" stroke-width="1.5"/>` + tx((x1 + x2) / 2, y + 17, lab, "#475569", "middle", 12);
     const svg = (h, inner) => `<svg viewBox="0 0 440 ${h}" class="w-full max-w-md mx-auto ${h <= 190 ? "h-48" : h <= 215 ? "h-56" : "h-60"} bg-slate-50 rounded-2xl border border-slate-200 p-3 shadow-xs">${inner}</svg>`;
-    return svg(195, gnd(165) + `<rect x="345" y="55" width="30" height="110" fill="#cbd5e1" stroke="${S}" stroke-width="2.5"/>` + car(200, 165) + `<circle cx="253" cy="134" r="7" fill="${B}" stroke="${T}" stroke-width="2.5"/><line x1="253" y1="141" x2="253" y2="160" stroke="${T}" stroke-width="3"/>` + ar(40, 60, 150, 60, A) + tx(95, 48, `${v.v0Kmh} km/h`, A) + ar(240, 40, 190, 40, R) + tx(215, 28, `a = ${v.gLimit} g (max survivable)`, R, "middle", 11) + tx(100, 110, `${v.m} kg person`, "#475569", "middle", 12));
+    return svg(195, gnd(165) + `<rect x="345" y="55" width="30" height="110" fill="#cbd5e1" stroke="${S}" stroke-width="2.5"/>` + car(200, 165) + `<path d="M 240 124 Q 238 124 238 127 L 241 153 L 274 153 L 274 147 L 248 147 L 246 127 Q 246 124 243 124 Z" fill="#93c5fd" stroke="${T}" stroke-width="2" stroke-linejoin="round"/><g fill="none" stroke="${T}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="251,133 252,145 268,145 270,156"/><polyline points="252,137 262,141 268,138"/></g><line x1="253" y1="134" x2="256" y2="146" stroke="#dc2626" stroke-width="2"/><circle cx="252" cy="126" r="6.5" fill="${B}" stroke="${T}" stroke-width="2.5"/>` + ar(40, 60, 150, 60, A) + tx(95, 48, `${v.v0Kmh} km/h`, A) + ar(240, 40, 190, 40, R) + tx(215, 28, `a = ${v.gLimit} g (max survivable)`, R, "middle", 11) + tx(100, 110, `${v.m} kg person`, "#475569", "middle", 12));
   };
     var s = __orig(v);
     var rgb = function (h) { h = h.replace('#', ''); if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2]; return [parseInt(h.substr(0, 2), 16), parseInt(h.substr(2, 2), 16), parseInt(h.substr(4, 2), 16)]; };
@@ -6066,7 +6050,7 @@ const DIAGRAM_DRAWERS = {
     const car = (x, y) => `<path d="M ${x} ${y - 7} L ${x} ${y - 22} L ${x + 18} ${y - 26} L ${x + 34} ${y - 46} L ${x + 80} ${y - 46} L ${x + 98} ${y - 26} L ${x + 115} ${y - 22} L ${x + 115} ${y - 7} Z" fill="#e2e8f0" stroke="${S}" stroke-width="2.5"/><circle cx="${x + 28}" cy="${y - 11}" r="11" fill="#475569" stroke="${S}" stroke-width="2"/><circle cx="${x + 88}" cy="${y - 11}" r="11" fill="#475569" stroke="${S}" stroke-width="2"/>`;
     const dim = (x1, x2, y, lab) => `<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="${S}" stroke-width="1.5"/><line x1="${x1}" y1="${y - 6}" x2="${x1}" y2="${y + 6}" stroke="${S}" stroke-width="1.5"/><line x1="${x2}" y1="${y - 6}" x2="${x2}" y2="${y + 6}" stroke="${S}" stroke-width="1.5"/>` + tx((x1 + x2) / 2, y + 17, lab, "#475569", "middle", 12);
     const svg = (h, inner) => `<svg viewBox="0 0 440 ${h}" class="w-full max-w-md mx-auto ${h <= 190 ? "h-48" : h <= 215 ? "h-56" : "h-60"} bg-slate-50 rounded-2xl border border-slate-200 p-3 shadow-xs">${inner}</svg>`;
-    return svg(205, gnd(140) + car(30, 140) + `<g opacity="0.35">` + car(210, 140) + `</g>` + `<line x1="400" y1="40" x2="400" y2="140" stroke="${S}" stroke-width="2" stroke-dasharray="5 4"/>` + tx(88, 84, `v = ${v.v0} m/s`, A) + ar(150, 56, 210, 56, A) + tx(180, 46, `reaction time ${v.tRxn} s`, "#475569", "middle", 11) + dim(145, 270, 168, "reaction distance") + ar(285, 56, 395, 56, R) + tx(340, 46, `braking: a = ${v.decel} m/s&sup2;`, R, "middle", 11) + dim(270, 400, 168, "braking distance") + tx(220, 207, "total distance before stopping = ?", "#475569", "middle", 12));
+    return svg(205, gnd(140) + car(30, 140) + `<g opacity="0.35">` + car(210, 140) + `</g>` + `<line x1="400" y1="40" x2="400" y2="140" stroke="${S}" stroke-width="2" stroke-dasharray="5 4"/>` + tx(88, 84, `v = ${v.v0} m/s`, A) + ar(150, 56, 210, 56, A) + tx(180, 46, `reaction time ${v.tRxn} s`, "#475569", "middle", 11) + dim(145, 270, 168, "reaction distance") + ar(285, 56, 395, 56, R) + tx(335, 46, `braking: a = ${v.decel} m/s&sup2;`, R, "middle", 11) + dim(270, 400, 168, "braking distance") + tx(220, 207, "total distance before stopping = ?", "#475569", "middle", 12));
   };
     var s = __orig(v);
     var rgb = function (h) { h = h.replace('#', ''); if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2]; return [parseInt(h.substr(0, 2), 16), parseInt(h.substr(2, 2), 16), parseInt(h.substr(4, 2), 16)]; };
@@ -6694,9 +6678,9 @@ const DIAGRAM_DRAWERS = {
     const svg = (h, inner) => `<svg viewBox="0 0 440 ${h}" class="w-full max-w-md mx-auto ${h <= 190 ? "h-48" : h <= 215 ? "h-56" : "h-60"} bg-slate-50 rounded-2xl border border-slate-200 p-3 shadow-xs">${inner}</svg>`;
     const gy = 200, bl = 130, bx = 148;
     const ball = `<circle cx="${bx}" cy="112" r="6" fill="#ffffff" stroke="${R}" stroke-width="2"/>`;
-    const person = `<circle cx="96" cy="112" r="9" fill="${B}" stroke="${T}" stroke-width="2.5"/><line x1="96" y1="121" x2="96" y2="158" stroke="${T}" stroke-width="3"/><line x1="96" y1="158" x2="86" y2="${gy}" stroke="${T}" stroke-width="3"/><line x1="96" y1="158" x2="108" y2="${gy}" stroke="${T}" stroke-width="3"/><line x1="96" y1="134" x2="126" y2="134" stroke="${T}" stroke-width="3"/>`;
+    const person = `<g fill="none" stroke="${T}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="80,${gy} 86,178 94,160"/><polyline points="94,160 108,180 112,${gy}"/><polyline points="94,160 99,128"/><polyline points="99,131 110,140 120,136"/><polyline points="99,131 106,145 120,137"/></g><circle cx="101" cy="117" r="9" fill="${B}" stroke="${T}" stroke-width="2.5"/>`;
     const bat = `<line x1="120" y1="136" x2="${bx + 6}" y2="122" stroke="#b45309" stroke-width="7" stroke-linecap="round"/>`;
-    return svg(215, gnd(gy) + `<line x1="60" y1="${bl}" x2="260" y2="${bl}" stroke="${S}" stroke-width="1.5" stroke-dasharray="5 4"/>` + tx(266, bl + 4, "bat level", "#475569", "start", 12) + person + bat + ball + ar(bx, 100, bx, 36, A) + tx(bx - 8, 70, "pop-up", A, "end", 12) + tx(bx - 8, 86, "(straight up)", A, "end", 12) + `<line x1="110" y1="30" x2="250" y2="30" stroke="${S}" stroke-width="1.5" stroke-dasharray="5 4"/>` + tx(256, 34, "apex = ? above the ground", "#475569", "start", 12) + ar(bx + 40, 60, bx + 40, 192, G) + tx(bx + 52, 150, "falls back down", G, "start", 12) + tx(bx + 52, 166, "and lands on the turf", G, "start", 12) + `<line x1="330" y1="${bl}" x2="330" y2="${gy}" stroke="${S}" stroke-width="1.5"/><line x1="324" y1="${bl}" x2="336" y2="${bl}" stroke="${S}" stroke-width="1.5"/><line x1="324" y1="${gy}" x2="336" y2="${gy}" stroke="${S}" stroke-width="1.5"/>` + tx(342, 160, `${v.dropDist} m`, "#475569", "start", 13) + tx(342, 176, "bat level above", "#475569", "start", 11) + tx(342, 190, "the turf", "#475569", "start", 11) + tx(330, 76, `airborne ${v.tTotal} s`, O, "middle", 13));
+    return svg(215, gnd(gy) + `<line x1="60" y1="${bl}" x2="260" y2="${bl}" stroke="${S}" stroke-width="1.5" stroke-dasharray="5 4"/>` + tx(266, bl + 4, "bat level", "#475569", "start", 12) + person + bat + ball + ar(bx, 100, bx, 36, A) + tx(bx - 8, 70, "pop-up", A, "end", 12) + tx(bx - 8, 86, "(straight up)", A, "end", 12) + `<line x1="110" y1="30" x2="250" y2="30" stroke="${S}" stroke-width="1.5" stroke-dasharray="5 4"/>` + tx(256, 34, "apex = ? above the ground", "#475569", "start", 12) + ar(bx + 40, 60, bx + 40, 192, G) + tx(bx + 52, 146, "falls back", G, "start", 12) + tx(bx + 52, 162, "down and lands", G, "start", 12) + tx(bx + 52, 178, "on the turf", G, "start", 12) + `<line x1="330" y1="${bl}" x2="330" y2="${gy}" stroke="${S}" stroke-width="1.5"/><line x1="324" y1="${bl}" x2="336" y2="${bl}" stroke="${S}" stroke-width="1.5"/><line x1="324" y1="${gy}" x2="336" y2="${gy}" stroke="${S}" stroke-width="1.5"/>` + tx(342, 160, `${v.dropDist} m`, "#475569", "start", 13) + tx(342, 176, "bat level above", "#475569", "start", 11) + tx(342, 190, "the turf", "#475569", "start", 11) + tx(330, 76, `airborne ${v.tTotal} s`, O, "middle", 13));
   };
     var s = __orig(v);
     var rgb = function (h) { h = h.replace('#', ''); if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2]; return [parseInt(h.substr(0, 2), 16), parseInt(h.substr(2, 2), 16), parseInt(h.substr(4, 2), 16)]; };
@@ -7008,7 +6992,7 @@ const DIAGRAM_DRAWERS = {
     const car = (x, y) => `<path d="M ${x} ${y - 7} L ${x} ${y - 22} L ${x + 18} ${y - 26} L ${x + 34} ${y - 46} L ${x + 80} ${y - 46} L ${x + 98} ${y - 26} L ${x + 115} ${y - 22} L ${x + 115} ${y - 7} Z" fill="#e2e8f0" stroke="${S}" stroke-width="2.5"/><circle cx="${x + 28}" cy="${y - 11}" r="11" fill="#475569" stroke="${S}" stroke-width="2"/><circle cx="${x + 88}" cy="${y - 11}" r="11" fill="#475569" stroke="${S}" stroke-width="2"/>`;
     const dim = (x1, x2, y, lab) => `<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="${S}" stroke-width="1.5"/><line x1="${x1}" y1="${y - 6}" x2="${x1}" y2="${y + 6}" stroke="${S}" stroke-width="1.5"/><line x1="${x2}" y1="${y - 6}" x2="${x2}" y2="${y + 6}" stroke="${S}" stroke-width="1.5"/>` + tx((x1 + x2) / 2, y + 17, lab, "#475569", "middle", 12);
     const svg = (h, inner) => `<svg viewBox="0 0 440 ${h}" class="w-full max-w-md mx-auto ${h <= 190 ? "h-48" : h <= 215 ? "h-56" : "h-60"} bg-slate-50 rounded-2xl border border-slate-200 p-3 shadow-xs">${inner}</svg>`;
-    return svg(250, `<rect x="15" y="190" width="410" height="35" fill="#bae6fd" opacity="0.8"/><rect x="15" y="60" width="160" height="12" fill="#cbd5e1" stroke="${S}" stroke-width="2.5"/><rect x="40" y="72" width="14" height="118" fill="#cbd5e1" stroke="${S}" stroke-width="2"/><rect x="130" y="72" width="14" height="118" fill="#cbd5e1" stroke="${S}" stroke-width="2"/>` + `<path d="M 141 10 Q 140 -2 150 -3 Q 160 -2 159 10 Q 162 20 160 28 L 156 26 Q 157 16 155 10 Q 150 5 145 10 Q 143 16 144 26 L 140 28 Q 138 20 141 10 Z" fill="#b45309" stroke="#78350f" stroke-width="1.5"/>` + `<circle cx="150" cy="12" r="8" fill="${B}" stroke="${T}" stroke-width="2.5"/><line x1="150" y1="20" x2="150" y2="26" stroke="${T}" stroke-width="3"/><polygon points="150,24 139,46 161,46" fill="#f9a8d4" stroke="${T}" stroke-width="2.5"/><line x1="146" y1="46" x2="143" y2="60" stroke="${T}" stroke-width="3"/><line x1="154" y1="46" x2="157" y2="60" stroke="${T}" stroke-width="3"/><line x1="150" y1="28" x2="163" y2="23" stroke="${T}" stroke-width="3"/><line x1="150" y1="28" x2="140" y2="38" stroke="${T}" stroke-width="3"/>` + `<circle cx="168" cy="22" r="6" fill="#94a3b8" stroke="${S}" stroke-width="2"/>` + ar(178, 6, 238, 6, A) + tx(244, 10, `v${sb("0")} = ${v.v0} m/s`, A, "start", 12) + `<path d="M 174 22 Q 280 22 340 186" fill="none" stroke="${S}" stroke-width="2" stroke-dasharray="6 5"/><circle cx="340" cy="190" r="6" fill="#94a3b8" stroke="${S}" stroke-width="2"/>` + `<line x1="10" y1="60" x2="10" y2="190" stroke="${S}" stroke-width="1.5"/>` + tx(22, 130, "h = ?", "#475569", "start", 12) + dim(176, 340, 212, "x = ?") + tx(185, 140, `falls ${v.tFall} s`, "#475569", "start", 12) + tx(185, 158, "final speed = ?", "#475569", "start", 12));
+    return svg(250, `<rect x="15" y="190" width="410" height="35" fill="#bae6fd" opacity="0.8"/><rect x="15" y="60" width="160" height="12" fill="#cbd5e1" stroke="${S}" stroke-width="2.5"/><rect x="40" y="72" width="14" height="118" fill="#cbd5e1" stroke="${S}" stroke-width="2"/><rect x="130" y="72" width="14" height="118" fill="#cbd5e1" stroke="${S}" stroke-width="2"/>` + `<path d="M 141 10 Q 140 -2 150 -3 Q 160 -2 159 10 Q 162 20 160 28 L 156 26 Q 157 16 155 10 Q 150 5 145 10 Q 143 16 144 26 L 140 28 Q 138 20 141 10 Z" fill="#b45309" stroke="#78350f" stroke-width="1.5"/>` + `<circle cx="150" cy="12" r="8" fill="${B}" stroke="${T}" stroke-width="2.5"/><line x1="150" y1="20" x2="150" y2="26" stroke="${T}" stroke-width="3"/><polygon points="150,24 139,46 161,46" fill="#f9a8d4" stroke="${T}" stroke-width="2.5"/><line x1="146" y1="46" x2="143" y2="60" stroke="${T}" stroke-width="3"/><line x1="154" y1="46" x2="157" y2="60" stroke="${T}" stroke-width="3"/><line x1="150" y1="28" x2="163" y2="23" stroke="${T}" stroke-width="3"/><line x1="150" y1="28" x2="140" y2="38" stroke="${T}" stroke-width="3"/>` + `<circle cx="168" cy="22" r="6" fill="#94a3b8" stroke="${S}" stroke-width="2"/>` + ar(178, 6, 238, 6, A) + tx(244, 10, `v${sb("0")} = ${v.v0} m/s`, A, "start", 12) + `<path d="M 174 22 Q 280 22 340 186" fill="none" stroke="${S}" stroke-width="2" stroke-dasharray="6 5"/><circle cx="340" cy="190" r="6" fill="#94a3b8" stroke="${S}" stroke-width="2"/>` + `<line x1="10" y1="60" x2="10" y2="190" stroke="${S}" stroke-width="1.5"/>` + tx(6, 130, "h = ?", "#475569", "end", 12) + dim(176, 340, 212, "x = ?") + tx(185, 140, `falls ${v.tFall} s`, "#475569", "start", 12) + tx(185, 158, "final speed = ?", "#475569", "start", 12));
   };
     var s = __orig(v);
     var rgb = function (h) { h = h.replace('#', ''); if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2]; return [parseInt(h.substr(0, 2), 16), parseInt(h.substr(2, 2), 16), parseInt(h.substr(4, 2), 16)]; };
@@ -7329,7 +7313,7 @@ const DIAGRAM_DRAWERS = {
       + `<path d="M 200 96 Q 204 84 220 84 L 236 88 L 240 96 L 224 104 L 204 104 Z" fill="#fde68a" stroke="${O}" stroke-width="2.5" stroke-linejoin="round"/><rect x="214" y="98" width="22" height="14" rx="3" fill="#cbd5e1" stroke="${S}" stroke-width="2"/>`
       + `<line x1="192" y1="82" x2="214" y2="82" stroke="${T}" stroke-width="5" stroke-linecap="round"/><line x1="236" y1="82" x2="246" y2="80" stroke="${T}" stroke-width="3" stroke-linecap="round"/><line x1="200" y1="108" x2="176" y2="112" stroke="${S}" stroke-width="3" stroke-linecap="round"/>`
       + `<circle cx="212" cy="56" r="8" fill="${B}" stroke="${A}" stroke-width="2.5"/><line x1="208" y1="64" x2="203" y2="80" stroke="${A}" stroke-width="3.5" stroke-linecap="round"/><line x1="210" y1="68" x2="242" y2="80" stroke="${A}" stroke-width="3" stroke-linecap="round"/><line x1="203" y1="80" x2="218" y2="98" stroke="${A}" stroke-width="3" stroke-linecap="round"/>`;
-    return svg(235, `<path d="M 40 225 Q 220 20 400 225 Z" fill="#e2e8f0" stroke="${S}" stroke-width="2.5"/>` + bike + ar(220, 44, 220, 6, R) + tx(232, 26, "F" + sb("N") + " = ?", R, "start", 13) + ar(220, 134, 220, 182, A) + tx(232, 168, "mg", A, "start", 13) + ar(70, 70, 130, 70, G) + tx(100, 60, `v = ${v.v} m/s`, G, "middle", 12) + tx(276, 62, `${v.m} kg`, "#475569", "start", 12) + tx(276, 76, "(bike + rider)", "#475569", "start", 11) + tx(228, 212, `r = ${v.r} m (radius of the hill)`, "#475569", "start", 11));
+    return svg(235, `<path d="M 40 225 Q 220 20 400 225 Z" fill="#e2e8f0" stroke="${S}" stroke-width="2.5"/>` + bike + ar(220, 44, 220, 6, R) + tx(232, 26, "F" + sb("N") + " = ?", R, "start", 13) + ar(220, 134, 220, 182, A) + tx(232, 168, "F" + sb("g"), A, "start", 13) + ar(70, 70, 130, 70, G) + tx(100, 60, `v = ${v.v} m/s`, G, "middle", 12) + tx(276, 62, `${v.m} kg`, "#475569", "start", 12) + tx(276, 76, "(bike + rider)", "#475569", "start", 11) + tx(228, 212, `r = ${v.r} m (radius of the hill)`, "#475569", "start", 11));
   };
     var s = __orig(v);
     var rgb = function (h) { h = h.replace('#', ''); if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2]; return [parseInt(h.substr(0, 2), 16), parseInt(h.substr(2, 2), 16), parseInt(h.substr(4, 2), 16)]; };
@@ -8312,7 +8296,7 @@ enTrampoline: (v) => svg(235, grd(20, 420, 214) + `<rect x="100" y="80" width="9
 
     enSkierLong: (v) => { const x0 = 30, y0 = 214, th = Math.max(v.th, 10), T1 = onS(x0, y0, th, 380); return svg(235, `<polygon points="${x0},${y0} ${T1[0]},${y0} ${T1[0]},${T1[1]}" fill="#e2e8f0" stroke="${T}" stroke-width="2.5"/>`
       + ((P) => skr(P[0], P[1], th, -1))(onS(x0, y0, th, 345)) + rot(th, x0, y0, dim(x0 + 6, y0 - 16, x0 + 320, y0 - 16, `${f(v.L, 0)} m`, x0 + 160, y0 - 24))
-      + arc(x0, y0, 80, 0, th, P) + tx(x0 + 86, y0 - 4, `${f(v.th, 0)}&deg;`, P, "start", 12.5) + tx(70, 232, `speed at bottom: ${f(v.v, 1)} m/s`, G, "start", 11)
+      + arc(x0, y0, 80, 0, th, P) + tx(x0 + 82, y0 + 17, `${f(v.th, 0)}&deg;`, P, "start", 12.5) + tx(410, 232, `speed at bottom: ${f(v.v, 1)} m/s`, G, "end", 11)
       + lbs(20, 30, [`skier: ${f(v.m, 0)} kg`, "starts from rest"])); },
 
     enCliffShot: (v) => { const th = v.th * Math.PI / 180, mx = 110 + 26 * Math.cos(th), my = 84 - 26 * Math.sin(th), kk = (410 - mx) / 2 / Math.cos(th), cx = mx + kk * Math.cos(th), cy = my - kk * Math.sin(th); return svg(235, `<rect x="20" y="90" width="110" height="124" fill="#e2e8f0" stroke="${T}" stroke-width="2.5"/>` + grd(130, 425, 214)
@@ -8322,13 +8306,13 @@ enTrampoline: (v) => svg(235, grd(20, 420, 214) + `<rect x="100" y="80" width="9
 
 enGlider: (v) => { const ex = 410, phi = Math.atan2(214 - 52, ex - 150) * 180 / Math.PI; return svg(235, grd(20, 425, 214) + `<path d="M 60 50 L 100 46 L 108 30 L 114 46 L 140 48 L 100 56 Z" fill="#bfdbfe" stroke="${A}" stroke-width="2.5"/>` + ln(70, 50, 150, 50, A, 2.5)
       + ln(150, 52, ex, 214, S, 2, "6 5") + arc(ex, 214, 60, 180 - phi, 180, P) + tx(ex - 70, 206, `${f(v.th, 0)}&deg;`, P, "end", 12)
-      + ar(150, 34, 210, 34, G) + tx(214, 38, `${f(v.v0, 0)} km/h`, G, "start", 12) + dim(36, 54, 36, 214, `${v.h.toLocaleString()} m`, 42, 140, "start") + lbs(250, 90, [`glider + pilot: ${f(v.m, 0)} kg`, `lands at ${f(v.vf, 0)} km/h`]) + tx(420, 232, "(not to scale)", K, "end", 10)); },
+      + ar(150, 34, 210, 34, G) + tx(214, 38, `${f(v.v0, 0)} km/h`, G, "start", 12) + dim(36, 54, 36, 214, `${v.h.toLocaleString()} m`, 42, 140, "start") + lbs(262, 66, [`glider + pilot: ${f(v.m, 0)} kg`, `lands at ${f(v.vf, 0)} km/h`]) + tx(420, 232, "(not to scale)", K, "end", 10)); },
 
 enPianoLift: (v) => svg(235, grd(20, 420, 214) + `<rect x="200" y="44" width="150" height="170" fill="#f8fafc" stroke="${T}" stroke-width="2.5"/>` + `<rect x="210" y="70" width="40" height="30" fill="#bfdbfe" stroke="${A}" stroke-width="2"/>`
       + bx(268, 20, 66, 24, "#7c3aed", "#ddd6fe", `${f(v.P, 1)} hp`, 11) + ln(268, 32, 140, 32, T, 3) + ln(200, 46, 146, 46, T, 3) + circ(140, 40, 8, "#fff", T, 2.5) + ln(132, 40, 132, 186, T, 2) + bx(117, 186, 30, 24, "#92400e", "#fde68a") + tx(154, 204, "piano", K, "start", 11)
       + ln(60, 85, 208, 85, S, 1, "3 3") + dim(70, 214, 70, 85, `${f(v.h, 1)} m`, 64, 150, "end") + lbs(356, 120, [`piano:`, `${f(v.m, 0)} kg`, "time = ?"])),
 
-    enTackle: (v) => svg(190, grd(20, 420, 160) + man(150, 160, A) + man(250, 160, R) + ar(170, 90, 230, 90, G) + tx(200, 80, `${f(v.v, 1)} m/s`, G, "middle", 12) + lbs(290, 70, [`runner: ${f(v.m, 0)} kg`, `stopped in ${f(v.t, 2)} s`])),
+    enTackle: (v) => svg(190, grd(20, 420, 160) + `<g fill="none" stroke="${A}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="150,139 156,118"/><polyline points="150,139 158,149 162,160"/><polyline points="150,139 140,148 129,142"/><polyline points="155,122 165,128 172,120"/><polyline points="155,122 144,129 137,123"/></g><circle cx="159" cy="110" r="7.5" fill="${B}" stroke="${A}" stroke-width="2.5"/>` + man(250, 160, R) + ar(170, 90, 230, 90, G) + tx(200, 80, `${f(v.v, 1)} m/s`, G, "middle", 12) + lbs(290, 70, [`runner: ${f(v.m, 0)} kg`, `stopped in ${f(v.t, 2)} s`])),
 
     enCarCruise: (v) => svg(190, grd(20, 420, 150) + carS(200, 150, A) + ar(244, 126, 314, 126, G) + tx(280, 114, `${f(v.v, 0)} km/h`, G, "middle", 12) + ar(150, 120, 80, 120, R) + tx(116, 108, "drag = ?", R, "middle", 12)
       + lbs(20, 30, [`engine: ${f(v.P, 0)} hp`, "steady speed"])),
@@ -8397,7 +8381,7 @@ enRopeSwing: (v) => { const th = Math.acos(1 - v.v * v.v / (2 * G_ACCEL * v.L)),
       + `<path d="M 120 60 L 210 200 L 260 200" fill="none" stroke="${A}" stroke-width="4"/>` + ln(140, 50, 380, 50, S, 1, "3 3") + dim(372, 50, 372, 196, `${f(v.h, 0)} m`, 366, 126, "end") + tx(85, 40, "upper", K, "middle", 11) + tx(330, 192, "lower", K, "middle", 11)
       + lbs(250, 90, [`${f(v.P, 0)} MW for ${f(v.t, 1)} h`])),
 
-    enPitch: (v) => svg(190, grd(20, 420, 150) + man(60, 150, A) + circ(84, 112, 6, "#fff", R, 2.5) + ar(96, 112, 160, 112, G) + tx(128, 100, `${f(v.v, 1)} m/s`, G, "middle", 12) + `<polygon points="380,150 400,140 420,150" fill="#fff" stroke="${T}" stroke-width="2"/>` + tx(400, 134, "plate", K, "middle", 11)
+    enPitch: (v) => svg(190, grd(20, 420, 150) + `<g fill="none" stroke="${A}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="40,150 46,138 56,126"/><polyline points="56,126 68,136 74,150"/><polyline points="56,126 66,104"/><polyline points="66,107 76,110 80,112"/><polyline points="66,107 54,112 48,104"/></g><circle cx="70" cy="95" r="7.5" fill="${B}" stroke="${A}" stroke-width="2.5"/>` + circ(84, 112, 6, "#fff", R, 2.5) + ar(96, 112, 160, 112, G) + tx(128, 100, `${f(v.v, 1)} m/s`, G, "middle", 12) + `<polygon points="380,150 400,140 420,150" fill="#fff" stroke="${T}" stroke-width="2"/>` + tx(400, 134, "plate", K, "middle", 11)
       + dim(84, 172, 400, 172, `${f(v.d, 1)} m`, 242, 168) + tx(300, 106, `${f(100 - v.pct, 0)}% of the speed at the plate`, K, "middle", 11) + lb(20, 30, `ball: ${f(v.m, 0)} g`)),
 
     enEscape: (v) => svg(200, circ(130, 100, 70, "#bfdbfe", A, 2.5) + dot(130, 100, T) + ln(130, 100, 200, 100, O, 2.5) + tx(165, 92, "R", "#b45309", "middle", 13) + `<polygon points="268,100 240,92 240,108" fill="#fecaca" stroke="${R}" stroke-width="2"/>` + ar(272, 100, 330, 100, G) + tx(300, 88, "escape", G, "middle", 12)
@@ -8442,12 +8426,12 @@ enHalfPipe: (v) => svg(235, `<path d="M 40 110 L 40 214 L 380 214 L 380 110 L 36
       + dim(410, 110, 410, 62, `${f(v.h, 2)} m`, 404, 92, "end") + lb(150, 40, "frictionless")),
 
     enGolf: (v) => { const top = 40, g = 200, sc = (g - top) / v.H, y2 = top + v.dh * sc; return svg(235, grd(20, 420, g) + `<path d="M 40 ${g} Q 220 ${2 * top - g} 400 ${g}" fill="none" stroke="${S}" stroke-width="2" stroke-dasharray="6 5"/>` + circ(40, g - 6, 6, "#fff", T, 2.5)
-      + dot(220, top + 0.5 * 0, T) + ln(220, top, 430, top, S, 1, "3 3") + ar(40, g - 6, 80, g - 70, G) + tx(86, g - 70, `${f(v.v, 1)} m/s`, G, "start", 12)
+      + dot(220, top + 0.5 * 0, T) + ln(220, top, 430, top, S, 1, "3 3") + ar(40, g - 6, 80, g - 70, G) + tx(62, g - 22, `${f(v.v, 1)} m/s`, G, "start", 12)
       + dot(220 + 180 * Math.sqrt(v.dh / v.H), y2, R) + ln(220 + 180 * Math.sqrt(v.dh / v.H), y2, 430, y2, S, 1, "3 3") + dim(424, top, 424, y2, `${f(v.dh, 1)} m`, 418, (top + y2) / 2 + 4, "end")
       + dim(30, g, 30, top, `${f(v.H, 1)} m`, 36, 120, "start") + lb(250, 222, `ball: ${f(v.m, 1)} g`)); },
 
-enSkierBoat: (v) => { const th = v.th * Math.PI / 180, sx = 76, sy = 186, bx2 = sx + 200 * Math.cos(th), by = sy - 200 * Math.sin(th);
-      const skier = ln(40, 222, 92, 222, T, 3) + ln(62, 220, 58, 200, A, 3) + ln(58, 200, 56, 178, A, 3) + circ(52, 168, 7, "#fff", A, 2.5) + ln(56, 180, sx, sy, A, 3) + ln(57, 186, sx, sy, A, 3);
+enSkierBoat: (v) => { const th = v.th * Math.PI / 180, sx = 76, sy = 160, bx2 = sx + 200 * Math.cos(th), by = sy - 200 * Math.sin(th);
+      const shx = sx - 22 * Math.cos(th), shy = sy + 22 * Math.sin(th), hpx = shx - 8, hpy = shy + 20, skier = ln(34, 222, 90, 222, T, 3) + `<g fill="none" stroke="${A}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="${hpx + 6},220 ${hpx + 12},${(hpy + 220) / 2} ${hpx},${hpy}"/><polyline points="${hpx},${hpy} ${shx},${shy}"/><polyline points="${shx},${shy} ${sx},${sy}"/><polyline points="${shx + 1},${shy + 4} ${sx},${sy}"/></g>` + circ(shx - 4, shy - 10, 7, "#fff", A, 2.5);
       return svg(235, `<path d="M ${bx2 - 10} ${by - 18} L ${bx2 + 80} ${by - 18} Q ${bx2 + 110} ${by} ${bx2 + 80} ${by + 18} L ${bx2 - 10} ${by + 18} Z" fill="#f8fafc" stroke="${T}" stroke-width="2.5"/>`
       + ln(sx, sy, bx2 - 10, by, T, 2) + skier + ln(sx, sy, sx + 200, sy, S, 1.5, "5 4") + arc(sx, sy, 60, 0, v.th, P) + tx(sx + 66, sy - 8, `${f(v.th, 1)}&deg;`, P, "start", 12)
       + ar(sx + 220, sy + 24, sx + 290, sy + 24, G) + tx(sx + 255, sy + 42, `v = ${f(v.v, 2)} m/s`, G, "middle", 12) + lbs(20, 30, [`tension: ${f(v.T, 0)} N`, `for ${f(v.t, 2)} s`]) + tx(sx + 100 * Math.cos(th) - 10, sy - 100 * Math.sin(th) - 8, "rope", K, "end", 11)); },
@@ -8486,9 +8470,9 @@ enWagon: (v) => { const th = v.th * Math.PI / 180, Lh = 70, hx = 180 + Lh * Math
 
     enDiver: (v) => svg(235, `<path d="M 20 60 L 120 60 L 126 90 L 112 130 L 124 175 L 116 214 L 20 214 Z" fill="#e2e8f0" stroke="${T}" stroke-width="2.5"/>` + `<rect x="116" y="196" width="310" height="18" fill="#bfdbfe" stroke="none"/>` + ln(116, 196, 425, 196, A, 2.5)
       + `<g fill="none" stroke="${A}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="104,38 110,17"/><polyline points="104,38 112,48 116,59"/><polyline points="104,38 94,47 83,41"/><polyline points="109,21 119,27 126,19"/><polyline points="109,21 98,28 91,22"/></g><circle cx="113" cy="9" r="7" fill="${B}" stroke="${A}" stroke-width="2.5"/>` + ar(134, 30, 174, 30, G) + tx(180, 34, "v = ?", G, "start", 12) + `<path d="M 120 58 Q 210 60 260 196" fill="none" stroke="${S}" stroke-width="2" stroke-dasharray="6 5"/>`
-      + ln(130, 60, 330, 60, S, 1, "3 3") + dim(320, 60, 320, 196, `${f(v.h, 1)} m`, 326, 132, "start") + ar(262, 170, 272, 200, G) + tx(280, 186, `${f(v.v, 1)} m/s`, G, "start", 12)),
+      + ln(130, 60, 330, 60, S, 1, "3 3") + dim(320, 60, 320, 196, `${f(v.h, 1)} m`, 326, 132, "start") + ar(262, 170, 272, 200, G) + tx(256, 186, `${f(v.v, 1)} m/s`, G, "end", 12)),
 
-    enBlockOppose: (v) => svg(190, grd(20, 420, 150) + bx(70, 100, 70, 50, A, "#bfdbfe", `${f(v.m, 2)} kg`) + ar(146, 116, 216, 116, G) + tx(181, 104, `${f(v.v, 2)} m/s east`, G, "middle", 12)
+    enBlockOppose: (v) => svg(190, grd(20, 420, 150) + bx(70, 100, 70, 50, A, "#bfdbfe", `${f(v.m, 2)} kg`) + ar(146, 116, 216, 116, G) + tx(150, 104, `${f(v.v, 2)} m/s east`, G, "start", 12)
       + ar(70, 136, 26, 136, R) + tx(48, 126, `${f(v.F, 2)} N`, R, "middle", 11) + ln(330, 100, 330, 150, S, 1.5, "5 4") + dim(105, 172, 330, 172, `${f(v.d, 2)} m`, 218, 168) + tx(330, 92, "speed = ?", K, "middle", 12)),
 
     enPelican: (v) => svg(235, `<ellipse cx="80" cy="52" rx="24" ry="9" fill="#fff" stroke="${T}" stroke-width="2.5"/>` + `<path d="M 60 50 L 46 46 L 50 54 Z" fill="#fff" stroke="${T}" stroke-width="2"/>` + `<path d="M 70 46 Q 74 16 98 20 Q 88 32 88 46 Z" fill="#e2e8f0" stroke="${T}" stroke-width="2"/>` + circ(108, 44, 7, "#fff", T, 2.5) + `<path d="M 114 42 L 142 47 L 114 50 Z" fill="#fde68a" stroke="${O}" stroke-width="2"/>`

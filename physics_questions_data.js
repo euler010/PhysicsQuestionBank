@@ -12616,8 +12616,64 @@ const PHYSICS_QUESTIONS = [
           `<em>d</em> = &frac12;(${v.m})(${v.v})&sup2; / ${((v.F - v.R) * 1000).toFixed(0)} = <strong>${ans.toFixed(1)} m</strong>.`) }]
   },
   {
+    id: "WEP-92", docNum: "Energy #92", title: "Potential Energy of a Thrown Mass After a Time",
+    unitTag: "Unit 3: Work, Energy, and Power", topic: "Unit 3: Gravitational Potential Energy", diagram: "enThrowUp",
+    baseVars: { m: 6.00, v: 15.0, h0: 1.10, t: 1.50 },
+    randomize: (b) => ({ m: rnd(b.m, 0.20, 2), v: rnd(b.v, 0.15, 1), h0: rnd(b.h0, 0.20, 2), t: rnd(b.t, 0.20, 2) }),
+    renderPrompt: (v) => `${/^(8|11(\.|,|$)|18(\.|,|$))/.test(String(v.m.toFixed(2))) ? "An" : "A"} <strong>${v.m.toFixed(2)}-kg</strong> mass is thrown upwards with a velocity of <strong>${v.v.toFixed(1)} m/s</strong>. If its initial height is <strong>${v.h0.toFixed(2)} meters</strong>, what will its gravitational potential energy be after <strong>${v.t.toFixed(2)} s</strong>, as measured from ground level?`,
+    parts: [{ label: "Gravitational potential energy (U<sub>g</sub>)", unit: "J", solve: (v) => v.m * G_ACCEL * (v.h0 + v.v * v.t - 0.5 * G_ACCEL * v.t * v.t), steps: (v, ans) => { const y = v.h0 + v.v * v.t - 0.5 * G_ACCEL * v.t * v.t; return guidedSteps(
+          `First find its height after ${v.t} s, with up positive: <em>y</em> = <em>y</em><sub>0</sub> + <em>v</em><sub>0</sub><em>t</em> &minus; &frac12;<em>g</em><em>t</em>&sup2; = ${v.h0} + (${v.v})(${v.t}) &minus; &frac12;(9.80)(${v.t})&sup2; = ${y.toFixed(3)} m.`,
+          `<em>U</em><sub>g</sub> = <em>m</em><em>g</em><em>y</em> = ${v.m} &times; 9.80 &times; ${y.toFixed(3)} = <strong>${ans.toFixed(0)} J</strong>.`); } }]
+  },
+  {
+    id: "WEP-93", docNum: "Energy #93", title: "Change in Potential Energy Jumping off a Step",
+    unitTag: "Unit 3: Work, Energy, and Power", topic: "Unit 3: Gravitational Potential Energy", diagram: "enStep",
+    baseVars: { m: 54.0, h: 12.0 },
+    randomize: (b) => ({ m: rnd(b.m, 0.20, 1), h: rnd(b.h, 0.25, 1) }),
+    renderPrompt: (v) => `If ${/^(8|11(\.|,|$)|18(\.|,|$))/.test(String(v.m.toFixed(1))) ? "an" : "a"} <strong>${v.m.toFixed(1)}-kg</strong> child jumps off of ${/^(8|11(\.|,|$)|18(\.|,|$))/.test(String(v.h.toFixed(1))) ? "an" : "a"} <strong>${v.h.toFixed(1)}-cm</strong> step, what is his change in potential energy?`,
+    parts: [{ label: "Change in potential energy (&Delta;U<sub>g</sub>)", unit: "J", solve: (v) => -v.m * G_ACCEL * v.h / 100, steps: (v, ans) => guidedSteps(
+          `He ends ${(v.h / 100).toFixed(3)} m lower than he started, so &Delta;<em>h</em> = &minus;${(v.h / 100).toFixed(3)} m.`,
+          `&Delta;<em>U</em><sub>g</sub> = <em>m</em><em>g</em>&Delta;<em>h</em> = ${v.m} &times; 9.80 &times; (&minus;${(v.h / 100).toFixed(3)}) = <strong>${ans.toFixed(1)} J</strong> (negative, because he moves down).`) }]
+  },
+  {
+    id: "WEP-22", docNum: "Energy #22", title: "Compression to Store Spring Energy",
+    unitTag: "Unit 3: Work, Energy, and Power", topic: "Unit 3: Elastic Potential Energy", diagram: "enSpringStore",
+    baseVars: { k: 88.0, E: 45.0 },
+    randomize: (b) => ({ k: rnd(b.k, 0.20, 1), E: rnd(b.E, 0.25, 1) }),
+    renderPrompt: (v) => `A spring has a spring constant <em>k</em> of <strong>${v.k.toFixed(1)} N/m</strong>. How much must this spring be compressed to store <strong>${v.E.toFixed(1)} J</strong> of potential energy?`,
+    parts: [{ label: "Compression (x)", unit: "m", solve: (v) => Math.sqrt(2 * v.E / v.k), steps: (v, ans) => guidedSteps(
+          `Elastic potential energy: <em>U</em><sub>s</sub> = &frac12;<em>k</em><em>x</em>&sup2;, so <em>x</em> = &radic;(2<em>U</em><sub>s</sub> / <em>k</em>).`,
+          `<em>x</em> = &radic;(2 &times; ${v.E} / ${v.k}) = <strong>${ans.toFixed(3)} m</strong>.`) }]
+  },
+  {
+    id: "WEP-23", docNum: "Energy #23", title: "Extra Work to Stretch a Spring Farther",
+    unitTag: "Unit 3: Work, Energy, and Power", topic: "Unit 3: Elastic Potential Energy", diagram: "enSpringStretch",
+    baseVars: { W1: 9.0, x1: 1.5, x2: 5.0 },
+    randomize: (b) => ({ W1: rnd(b.W1, 0.25, 1), x1: rnd(b.x1, 0.20, 1), x2: rnd(b.x2, 0.20, 1) }),
+    renderPrompt: (v) => `If it requires <strong>${v.W1.toFixed(1)} J</strong> of work to stretch a particular spring by <strong>${v.x1.toFixed(1)} cm</strong> from its equilibrium length, how much more work will be required to stretch it an additional <strong>${v.x2.toFixed(1)} cm</strong>?`,
+    parts: [{ label: "Additional work (W)", unit: "J", solve: (v) => v.W1 * (Math.pow((v.x1 + v.x2) / v.x1, 2) - 1), steps: (v, ans) => { const k = 2 * v.W1 / Math.pow(v.x1 / 100, 2); return guidedSteps(
+          `The work to stretch a spring from equilibrium is <em>W</em> = &frac12;<em>k</em><em>x</em>&sup2;. From the first stretch: <em>k</em> = 2(${v.W1}) / (${(v.x1 / 100).toFixed(3)})&sup2; = ${k.toExponential(3)} N/m.`,
+          `The total stretch becomes ${v.x1} + ${v.x2} = ${(v.x1 + v.x2).toFixed(1)} cm, which takes &frac12;<em>k</em>(${((v.x1 + v.x2) / 100).toFixed(3)})&sup2; = ${(v.W1 + ans).toFixed(1)} J in all.`,
+          `The extra work is ${(v.W1 + ans).toFixed(1)} &minus; ${v.W1} = <strong>${ans.toFixed(1)} J</strong>.`); } }]
+  },
+  {
+    id: "WEP-80", docNum: "Energy #80", title: "Elastic Energy of a Hanging Spring-Block System (2 Parts)",
+    unitTag: "Unit 3: Work, Energy, and Power", topic: "Unit 3: Elastic Potential Energy", diagram: "enHangPE",
+    baseVars: { m: 4.6, U: 13.9, m2: 7.1 },
+    randomize: (b) => ({ m: rnd(b.m, 0.20, 1), U: rnd(b.U, 0.20, 1), m2: rnd(b.m2, 0.15, 1) }),
+    renderPrompt: (v) => `${/^(8|11(\.|,|$)|18(\.|,|$))/.test(String(v.m.toFixed(1))) ? "An" : "A"} <strong>${v.m.toFixed(1)}-kg</strong> block is hanging stationary from the end of a vertical spring that is attached to the ceiling. The elastic potential energy of the spring-mass system is <strong>${v.U.toFixed(1)} J</strong>.<br/><strong>a.</strong> What is the spring&rsquo;s constant?<br/><strong>b.</strong> What is the elastic potential energy of the system when the <strong>${v.m.toFixed(1)}-kg</strong> block is replaced by ${/^(8|11(\.|,|$)|18(\.|,|$))/.test(String(v.m2.toFixed(1))) ? "an" : "a"} <strong>${v.m2.toFixed(1)}-kg</strong> block?`,
+    parts: [
+      { label: "a. Spring constant (k)", unit: "N/m", solve: (v) => Math.pow(v.m * G_ACCEL, 2) / (2 * v.U), steps: (v, ans) => guidedSteps(
+          `Hanging at rest: <em>k</em><em>x</em> = <em>m</em><em>g</em>, so <em>x</em> = <em>m</em><em>g</em> / <em>k</em>. Then <em>U</em> = &frac12;<em>k</em><em>x</em>&sup2; = (<em>m</em><em>g</em>)&sup2; / (2<em>k</em>).`,
+          `<em>k</em> = (<em>m</em><em>g</em>)&sup2; / (2<em>U</em>) = (${(v.m * G_ACCEL).toFixed(2)})&sup2; / (2 &times; ${v.U}) = <strong>${ans.toFixed(1)} N/m</strong>.`) },
+      { label: "b. Elastic energy with the new block (U)", unit: "J", solve: (v) => v.U * Math.pow(v.m2 / v.m, 2), steps: (v, ans) => guidedSteps(
+          `<em>U</em> = (<em>m</em><em>g</em>)&sup2; / (2<em>k</em>) grows as the mass squared.`,
+          `<em>U</em> = ${v.U} &times; (${v.m2} / ${v.m})&sup2; = <strong>${ans.toFixed(1)} J</strong>.`) }
+    ]
+  },
+  {
     id: "WEP-01", docNum: "Energy #1", title: "Mass Dropped onto a Spring",
-    unitTag: "Unit 3: Work, Energy, and Power", topic: "Unit 3: Potential Energy and Conservation of Energy", diagram: "enSpringDrop",
+    unitTag: "Unit 3: Work, Energy, and Power", topic: "Unit 3: Conservation of Energy", diagram: "enSpringDrop",
     baseVars: { m: 1.50, hcm: 28.0, k: 364 },
     randomize: (b) => ({ m: rnd(b.m, 0.20, 2), hcm: rnd(b.hcm, 0.20, 1), k: Math.round(rnd(b.k, 0.20, 0)) }),
     renderPrompt: (v) => `${/^(8|11(\.|,|$)|18(\.|,|$))/.test(String(v.m.toFixed(2))) ? "An" : "A"} <strong>${v.m.toFixed(2)}-kg</strong> mass is dropped from a height of <strong>${v.hcm.toFixed(1)} cm</strong> above the uncompressed spring. The spring&rsquo;s constant is <strong>${v.k} N/m</strong>. When the mass is at its lowest point, what distance has the spring compressed?`,
@@ -12628,7 +12684,7 @@ const PHYSICS_QUESTIONS = [
   },
   {
     id: "WEP-02", docNum: "Energy #2", title: "Energy Lost on a Quarter-Circle Ramp (2 Parts)",
-    unitTag: "Unit 3: Work, Energy, and Power", topic: "Unit 3: Potential Energy and Conservation of Energy", diagram: "enQuarterRamp",
+    unitTag: "Unit 3: Work, Energy, and Power", topic: "Unit 3: Conservation of Energy", diagram: "enQuarterRamp",
     baseVars: { m: 6.0, R: 2.90, v: 4.80 },
     randomize: (b) => ({ m: rnd(b.m, 0.20, 1), R: rnd(b.R, 0.15, 2), v: rnd(b.v, 0.15, 2) }),
     renderPrompt: (v) => `${/^(8|11(\.|,|$)|18(\.|,|$))/.test(String(v.m.toFixed(1))) ? "An" : "A"} <strong>${v.m.toFixed(1)}-kg</strong> mass is placed at the top of a quarter-circular ramp of radius <strong>${v.R.toFixed(2)} meters</strong> and released from rest. The mass reaches the bottom of the ramp with a speed of <strong>${v.v.toFixed(2)} m/s</strong>.<br/><strong>a.</strong> What percent of the mass&rsquo;s mechanical energy is lost during its trip down the ramp?<br/><strong>b.</strong> What was the average force of friction acting on the mass?`,
@@ -12645,7 +12701,7 @@ const PHYSICS_QUESTIONS = [
   },
   {
     id: "WEP-03", docNum: "Energy #3", title: "Hammer Falling onto a Nail",
-    unitTag: "Unit 3: Work, Energy, and Power", topic: "Unit 3: Potential Energy and Conservation of Energy", diagram: "enHammer",
+    unitTag: "Unit 3: Work, Energy, and Power", topic: "Unit 3: Conservation of Energy", diagram: "enHammer",
     baseVars: { m: 1.2, h: 0.50 },
     randomize: (b) => ({ m: rnd(b.m, 0.25, 1), h: rnd(b.h, 0.25, 2) }),
     renderPrompt: (v) => `The head of a hammer with a mass of <strong>${v.m.toFixed(1)} kg</strong> is allowed to fall onto a nail from a height of <strong>${v.h.toFixed(2)} m</strong>. What is the maximum amount of work it could do on the nail?`,
@@ -12654,29 +12710,8 @@ const PHYSICS_QUESTIONS = [
           `<em>W</em><sub>max</sub> = ${v.m} &times; 9.80 &times; ${v.h} = <strong>${ans.toFixed(2)} J</strong>.`) }]
   },
   {
-    id: "WEP-22", docNum: "Energy #22", title: "Compression to Store Spring Energy",
-    unitTag: "Unit 3: Work, Energy, and Power", topic: "Unit 3: Potential Energy and Conservation of Energy", diagram: "enSpringStore",
-    baseVars: { k: 88.0, E: 45.0 },
-    randomize: (b) => ({ k: rnd(b.k, 0.20, 1), E: rnd(b.E, 0.25, 1) }),
-    renderPrompt: (v) => `A spring has a spring constant <em>k</em> of <strong>${v.k.toFixed(1)} N/m</strong>. How much must this spring be compressed to store <strong>${v.E.toFixed(1)} J</strong> of potential energy?`,
-    parts: [{ label: "Compression (x)", unit: "m", solve: (v) => Math.sqrt(2 * v.E / v.k), steps: (v, ans) => guidedSteps(
-          `Elastic potential energy: <em>U</em><sub>s</sub> = &frac12;<em>k</em><em>x</em>&sup2;, so <em>x</em> = &radic;(2<em>U</em><sub>s</sub> / <em>k</em>).`,
-          `<em>x</em> = &radic;(2 &times; ${v.E} / ${v.k}) = <strong>${ans.toFixed(3)} m</strong>.`) }]
-  },
-  {
-    id: "WEP-23", docNum: "Energy #23", title: "Extra Work to Stretch a Spring Farther",
-    unitTag: "Unit 3: Work, Energy, and Power", topic: "Unit 3: Potential Energy and Conservation of Energy", diagram: "enSpringStretch",
-    baseVars: { W1: 9.0, x1: 1.5, x2: 5.0 },
-    randomize: (b) => ({ W1: rnd(b.W1, 0.25, 1), x1: rnd(b.x1, 0.20, 1), x2: rnd(b.x2, 0.20, 1) }),
-    renderPrompt: (v) => `If it requires <strong>${v.W1.toFixed(1)} J</strong> of work to stretch a particular spring by <strong>${v.x1.toFixed(1)} cm</strong> from its equilibrium length, how much more work will be required to stretch it an additional <strong>${v.x2.toFixed(1)} cm</strong>?`,
-    parts: [{ label: "Additional work (W)", unit: "J", solve: (v) => v.W1 * (Math.pow((v.x1 + v.x2) / v.x1, 2) - 1), steps: (v, ans) => { const k = 2 * v.W1 / Math.pow(v.x1 / 100, 2); return guidedSteps(
-          `The work to stretch a spring from equilibrium is <em>W</em> = &frac12;<em>k</em><em>x</em>&sup2;. From the first stretch: <em>k</em> = 2(${v.W1}) / (${(v.x1 / 100).toFixed(3)})&sup2; = ${k.toExponential(3)} N/m.`,
-          `The total stretch becomes ${v.x1} + ${v.x2} = ${(v.x1 + v.x2).toFixed(1)} cm, which takes &frac12;<em>k</em>(${((v.x1 + v.x2) / 100).toFixed(3)})&sup2; = ${(v.W1 + ans).toFixed(1)} J in all.`,
-          `The extra work is ${(v.W1 + ans).toFixed(1)} &minus; ${v.W1} = <strong>${ans.toFixed(1)} J</strong>.`); } }]
-  },
-  {
     id: "WEP-24", docNum: "Energy #24", title: "Skier on a Frictionless Incline",
-    unitTag: "Unit 3: Work, Energy, and Power", topic: "Unit 3: Potential Energy and Conservation of Energy", diagram: "enSkierIncline",
+    unitTag: "Unit 3: Work, Energy, and Power", topic: "Unit 3: Conservation of Energy", diagram: "enSkierIncline",
     baseVars: { th: 8.0, L: 46 },
     randomize: (b) => ({ th: rnd(b.th, 0.25, 1), L: Math.round(rnd(b.L, 0.25, 0)) }),
     renderPrompt: (v) => `A skier, starting from rest, slides down an icy frictionless <strong>${v.th.toFixed(1)}&deg;</strong> incline which is <strong>${v.L} meters</strong> long. Use an energy approach to determine how fast she is going when she reaches the bottom.`,
@@ -12686,7 +12721,7 @@ const PHYSICS_QUESTIONS = [
   },
   {
     id: "WEP-25", docNum: "Energy #25", title: "How High Jane Can Swing",
-    unitTag: "Unit 3: Work, Energy, and Power", topic: "Unit 3: Potential Energy and Conservation of Energy", diagram: "enVine",
+    unitTag: "Unit 3: Work, Energy, and Power", topic: "Unit 3: Conservation of Energy", diagram: "enVine",
     baseVars: { v: 5.5 },
     randomize: (b) => ({ v: rnd(b.v, 0.20, 1) }),
     renderPrompt: (v) => `Jane, looking for Tarzan, is running at top speed (<strong>${v.v.toFixed(1)} m/s</strong>) and grabs a vine hanging vertically from a tall tree in the jungle. How high can she swing upward?`,
@@ -12696,7 +12731,7 @@ const PHYSICS_QUESTIONS = [
   },
   {
     id: "WEP-26", docNum: "Energy #26", title: "High Jumper's Takeoff Speed",
-    unitTag: "Unit 3: Work, Energy, and Power", topic: "Unit 3: Potential Energy and Conservation of Energy", diagram: "enHighJump",
+    unitTag: "Unit 3: Work, Energy, and Power", topic: "Unit 3: Conservation of Energy", diagram: "enHighJump",
     baseVars: { h: 2.10, vt: 0.60 },
     randomize: (b) => ({ h: rnd(b.h, 0.10, 2), vt: rnd(b.vt, 0.30, 2) }),
     renderPrompt: (v) => `With what speed must an athlete leave the ground in order to lift his center of mass <strong>${v.h.toFixed(2)} m</strong> and cross a high jump bar with a speed of <strong>${v.vt.toFixed(2)} m/s</strong>?`,
@@ -12706,7 +12741,7 @@ const PHYSICS_QUESTIONS = [
   },
   {
     id: "WEP-27", docNum: "Energy #27", title: "Lowest Point of a Mass on a Hanging Spring",
-    unitTag: "Unit 3: Work, Energy, and Power", topic: "Unit 3: Potential Energy and Conservation of Energy", diagram: "enSpringRuler",
+    unitTag: "Unit 3: Work, Energy, and Power", topic: "Unit 3: Conservation of Energy", diagram: "enSpringRuler",
     baseVars: { k: 87, x0: 16, m: 3.2 },
     randomize: (b) => ({ k: Math.round(rnd(b.k, 0.15, 0)), x0: Math.round(rnd(b.x0, 0.25, 0)), m: rnd(b.m, 0.15, 1) }),
     renderPrompt: (v) => `A spring with <em>k</em> = <strong>${v.k} N/m</strong> hangs vertically next to a ruler, and the end of the spring is next to the <strong>${v.x0}-cm</strong> mark on the ruler (with the numbers increasing downward). If ${/^(8|11(\.|,|$)|18(\.|,|$))/.test(String(v.m.toFixed(1))) ? "an" : "a"} <strong>${v.m.toFixed(1)}-kg</strong> mass is now attached to the end of the spring, and the mass is released from rest, where will the end of the spring line up with the ruler when the mass is at its lowest position?`,
@@ -12717,7 +12752,7 @@ const PHYSICS_QUESTIONS = [
   },
   {
     id: "WEP-28", docNum: "Energy #28", title: "Ball Thrown at an Angle: Energy Approach (2 Parts)",
-    unitTag: "Unit 3: Work, Energy, and Power", topic: "Unit 3: Potential Energy and Conservation of Energy", diagram: "enBallThrow",
+    unitTag: "Unit 3: Work, Energy, and Power", topic: "Unit 3: Conservation of Energy", diagram: "enBallThrow",
     baseVars: { m: 59, v: 10.3, th: 38 },
     randomize: (b) => ({ m: Math.round(rnd(b.m, 0.20, 0)), v: rnd(b.v, 0.20, 1), th: Math.round(rnd(b.th, 0.20, 0)) }),
     renderPrompt: (v) => `${/^(8|11(\.|,|$)|18(\.|,|$))/.test(String(v.m)) ? "An" : "A"} <strong>${v.m}-g</strong> ball is thrown with a speed of <strong>${v.v.toFixed(1)} m/s</strong> at an upward angle of <strong>${v.th}&deg;</strong>. Use an energy approach to answer the following:<br/><strong>a.</strong> What is the ball&rsquo;s speed at its highest point?<br/><strong>b.</strong> How high does the ball go?`,
@@ -12732,7 +12767,7 @@ const PHYSICS_QUESTIONS = [
   },
   {
     id: "WEP-29", docNum: "Energy #29", title: "Spring That Stops a Car",
-    unitTag: "Unit 3: Work, Energy, and Power", topic: "Unit 3: Potential Energy and Conservation of Energy", diagram: "enCarSpring",
+    unitTag: "Unit 3: Work, Energy, and Power", topic: "Unit 3: Conservation of Energy", diagram: "enCarSpring",
     baseVars: { m: 1300, v: 78, x: 2.1 },
     randomize: (b) => ({ m: Math.round(rnd(b.m, 0.20, 0) / 50) * 50, v: Math.round(rnd(b.v, 0.20, 0)), x: rnd(b.x, 0.20, 1) }),
     renderPrompt: (v) => `${/^(8|11(\.|,|$)|18(\.|,|$))/.test(String(v.m.toLocaleString())) ? "An" : "A"} <strong>${v.m.toLocaleString()}-kg</strong> car moving on a horizontal surface has speed of <strong>${v.v} km/hr</strong> when it strikes a horizontal coiled spring and is brought to rest over a distance of <strong>${v.x.toFixed(1)} meters</strong>. What is the spring constant of the spring?`,
@@ -12742,7 +12777,7 @@ const PHYSICS_QUESTIONS = [
   },
   {
     id: "WEP-30", docNum: "Energy #30", title: "Trampoline Artist (2 Parts)",
-    unitTag: "Unit 3: Work, Energy, and Power", topic: "Unit 3: Potential Energy and Conservation of Energy", diagram: "enTrampoline",
+    unitTag: "Unit 3: Work, Energy, and Power", topic: "Unit 3: Conservation of Energy", diagram: "enTrampoline",
     baseVars: { m: 68, v0: 4.4, h: 2.3, kE4: 6.4 },
     randomize: (b) => ({ m: Math.round(rnd(b.m, 0.20, 0)), v0: rnd(b.v0, 0.20, 1), h: rnd(b.h, 0.20, 1), kE4: rnd(b.kE4, 0.20, 1) }),
     renderPrompt: (v) => `${/^(8|11(\.|,|$)|18(\.|,|$))/.test(String(v.m)) ? "An" : "A"} <strong>${v.m}-kg</strong> trampoline artist jumps upward from the top of a platform with a vertical speed of <strong>${v.v0.toFixed(1)} m/s</strong>.<br/><strong>a.</strong> How fast is he going as he lands on the trampoline <strong>${v.h.toFixed(1)} meters</strong> below?<br/><strong>b.</strong> If the trampoline behaves like a spring of spring constant <strong>${v.kE4.toFixed(1)} &times; 10<sup>4</sup> N/m</strong>, how far down does he depress it in coming to rest?`,
@@ -12758,7 +12793,7 @@ const PHYSICS_QUESTIONS = [
   },
   {
     id: "WEP-31", docNum: "Energy #31", title: "Ball Launched by a Vertical Spring (2 Parts)",
-    unitTag: "Unit 3: Work, Energy, and Power", topic: "Unit 3: Potential Energy and Conservation of Energy", diagram: "enVSpring",
+    unitTag: "Unit 3: Work, Energy, and Power", topic: "Unit 3: Conservation of Energy", diagram: "enVSpring",
     baseVars: { k: 925, x: 0.160, m: 350 },
     randomize: (b) => ({ k: Math.round(rnd(b.k, 0.20, 0)), x: rnd(b.x, 0.20, 3), m: Math.round(rnd(b.m, 0.20, 0) / 5) * 5 }),
     renderPrompt: (v) => `A vertical spring whose spring constant is <strong>${v.k} N/m</strong> is attached to a table and is compressed down by <strong>${v.x.toFixed(3)} m</strong>.<br/><strong>a.</strong> ${/^(8|11(\.|,|$)|18(\.|,|$))/.test(String(v.m)) ? "An" : "A"} <strong>${v.m}-gram</strong> ball is placed on top of the spring and released. What upward speed can the spring give to the ball when released?<br/><strong>b.</strong> How high above its original rest position will the ball fly?`,
@@ -12774,7 +12809,7 @@ const PHYSICS_QUESTIONS = [
   },
   {
     id: "WEP-32", docNum: "Energy #32", title: "Frictionless Roller Coaster (3 Parts)",
-    unitTag: "Unit 3: Work, Energy, and Power", topic: "Unit 3: Potential Energy and Conservation of Energy", diagram: "enCoaster",
+    unitTag: "Unit 3: Work, Energy, and Power", topic: "Unit 3: Conservation of Energy", diagram: "enCoaster",
     baseVars: { v1: 1.4, h1: 32, h3: 26, h4: 14 },
     randomize: (b) => { const h1 = Math.round(rnd(b.h1, 0.12, 0)), h3 = Math.min(h1 - 3, Math.round(rnd(b.h3, 0.12, 0))), h4 = Math.min(h3 - 4, Math.round(rnd(b.h4, 0.20, 0))); return { v1: rnd(b.v1, 0.25, 1), h1, h3, h4 }; },
     renderPrompt: (v) => `A roller-coaster car shown passes over point 1 with a speed of <strong>${v.v1.toFixed(1)} m/s</strong>. Assume the car travels without friction.<br/><strong>a.</strong> Calculate the speed of the car at point 2.<br/><strong>b.</strong> Calculate the speed of the car at point 3.<br/><strong>c.</strong> Calculate the speed of the car at point 4.`,
@@ -12792,7 +12827,7 @@ const PHYSICS_QUESTIONS = [
   },
   {
     id: "WEP-33", docNum: "Energy #33", title: "Thermal Energy in a Railroad Car Collision",
-    unitTag: "Unit 3: Work, Energy, and Power", topic: "Unit 3: Potential Energy and Conservation of Energy", diagram: "enRailCars",
+    unitTag: "Unit 3: Work, Energy, and Power", topic: "Unit 3: Conservation of Energy", diagram: "enRailCars",
     baseVars: { m: 59000, v: 75 },
     randomize: (b) => ({ m: Math.round(rnd(b.m, 0.20, 0) / 1000) * 1000, v: Math.round(rnd(b.v, 0.20, 0)) }),
     renderPrompt: (v) => `Two railroad cars, each of mass <strong>${v.m.toLocaleString()} kg</strong>, are traveling <strong>${v.v} km/hr</strong> toward each other. They collide head-on and come to rest. How much thermal energy is produced in this collision?`,
@@ -12802,7 +12837,7 @@ const PHYSICS_QUESTIONS = [
   },
   {
     id: "WEP-34", docNum: "Energy #34", title: "Spring Constant for a Safe Car Stop",
-    unitTag: "Unit 3: Work, Energy, and Power", topic: "Unit 3: Potential Energy and Conservation of Energy", diagram: "enCarBumper",
+    unitTag: "Unit 3: Work, Energy, and Power", topic: "Unit 3: Conservation of Energy", diagram: "enCarBumper",
     baseVars: { m: 1300, v: 31, n: 4.0 },
     randomize: (b) => ({ m: Math.round(rnd(b.m, 0.20, 0) / 50) * 50, v: Math.round(rnd(b.v, 0.20, 0)), n: rnd(b.n, 0.25, 1) }),
     renderPrompt: (v) => `What should be the spring constant of a spring designed to bring ${/^(8|11(\.|,|$)|18(\.|,|$))/.test(String(v.m.toLocaleString())) ? "an" : "a"} <strong>${v.m.toLocaleString()}-kg</strong> car to rest from a speed of <strong>${v.v} m/s</strong> so that the occupants undergo a maximum acceleration of <strong>${v.n.toFixed(1)} <em>g</em></strong>?`,
@@ -12813,7 +12848,7 @@ const PHYSICS_QUESTIONS = [
   },
   {
     id: "WEP-35", docNum: "Energy #35", title: "Thermal Energy on a Playground Slide",
-    unitTag: "Unit 3: Work, Energy, and Power", topic: "Unit 3: Potential Energy and Conservation of Energy", diagram: "enSlide",
+    unitTag: "Unit 3: Work, Energy, and Power", topic: "Unit 3: Conservation of Energy", diagram: "enSlide",
     baseVars: { m: 16.0, h: 2.20, v: 1.25 },
     randomize: (b) => ({ m: rnd(b.m, 0.20, 1), h: rnd(b.h, 0.20, 2), v: rnd(b.v, 0.25, 2) }),
     renderPrompt: (v) => `${/^(8|11(\.|,|$)|18(\.|,|$))/.test(String(v.m.toFixed(1))) ? "An" : "A"} <strong>${v.m.toFixed(1)}-kg</strong> child descends a slide <strong>${v.h.toFixed(2)} m</strong> high and, starting from rest, reaches the bottom with a speed of <strong>${v.v.toFixed(2)} m/s</strong>. How much thermal energy due to friction was generated in this process?`,
@@ -12823,7 +12858,7 @@ const PHYSICS_QUESTIONS = [
   },
   {
     id: "WEP-36", docNum: "Energy #36", title: "Skier with Friction on a Slope and Runout (2 Parts)",
-    unitTag: "Unit 3: Work, Energy, and Power", topic: "Unit 3: Potential Energy and Conservation of Energy", diagram: "enSkierRunout",
+    unitTag: "Unit 3: Work, Energy, and Power", topic: "Unit 3: Conservation of Energy", diagram: "enSkierRunout",
     baseVars: { th: 28, L: 85, mu: 0.09 },
     randomize: (b) => ({ th: Math.round(rnd(b.th, 0.15, 0)), L: Math.round(rnd(b.L, 0.20, 0)), mu: rnd(b.mu, 0.25, 2) }),
     renderPrompt: (v) => `A skier starts from rest and slides down ${/^(8|11(\.|,|$)|18(\.|,|$))/.test(String(v.th)) ? "an" : "a"} <strong>${v.th}&deg;</strong> incline <strong>${v.L} m</strong> long, and the coefficient of friction is <strong>${v.mu.toFixed(2)}</strong>. Use energy methods to solve the following:<br/><strong>a.</strong> Find the skier&rsquo;s speed at the base of the incline.<br/><strong>b.</strong> If the snow is level at the foot of the incline and has the same coefficient of friction, how far will the skier travel along the level?`,
@@ -12839,7 +12874,7 @@ const PHYSICS_QUESTIONS = [
   },
   {
     id: "WEP-37", docNum: "Energy #37", title: "Air Resistance on a Falling Baseball (2 Parts)",
-    unitTag: "Unit 3: Work, Energy, and Power", topic: "Unit 3: Potential Energy and Conservation of Energy", diagram: "enBallTree",
+    unitTag: "Unit 3: Work, Energy, and Power", topic: "Unit 3: Conservation of Energy", diagram: "enBallTree",
     baseVars: { m: 145, h: 12.0, v: 8.0 },
     randomize: (b) => ({ m: b.m, h: rnd(b.h, 0.20, 1), v: rnd(b.v, 0.20, 1) }),
     renderPrompt: (v) => `${/^(8|11(\.|,|$)|18(\.|,|$))/.test(String(v.m)) ? "An" : "A"} <strong>${v.m}-gram</strong> baseball is dropped from a tree <strong>${v.h.toFixed(1)} m</strong> above the ground.<br/><strong>a.</strong> If air resistance was ignored, with what speed would the ball hit the ground?<br/><strong>b.</strong> If the ball actually hits the ground with a speed of <strong>${v.v.toFixed(1)} m/s</strong>, what is the average force of air resistance that acted on it?`,
@@ -12854,7 +12889,7 @@ const PHYSICS_QUESTIONS = [
   },
   {
     id: "WEP-38", docNum: "Energy #38", title: "Roller Coaster with Friction",
-    unitTag: "Unit 3: Work, Energy, and Power", topic: "Unit 3: Potential Energy and Conservation of Energy", diagram: "enCoaster",
+    unitTag: "Unit 3: Work, Energy, and Power", topic: "Unit 3: Conservation of Energy", diagram: "enCoaster",
     baseVars: { v1: 1.30, h1: 32, h3: 26, h4: 14, frac: 21, d: 44.0 },
     randomize: (b) => { const h1 = Math.round(rnd(b.h1, 0.12, 0)), h3 = Math.min(h1 - 3, Math.round(rnd(b.h3, 0.12, 0))), h4 = Math.min(h3 - 4, Math.round(rnd(b.h4, 0.20, 0))); return { v1: rnd(b.v1, 0.25, 2), h1, h3, h4, frac: Math.round(rnd(b.frac, 0.15, 0)), d: Math.max(h1 + 6, rnd(b.d, 0.10, 1)) }; },
     renderPrompt: (v) => `Suppose the roller-coaster car pictured below passes point 1 with a speed of <strong>${v.v1.toFixed(2)} m/s</strong>. If the average force of friction is equal to <strong>${v.frac}%</strong> of its weight, with what speed will it reach point 2? The distance traveled is <strong>${v.d.toFixed(1)} m</strong>.`,
@@ -12865,7 +12900,7 @@ const PHYSICS_QUESTIONS = [
   },
   {
     id: "WEP-39", docNum: "Energy #39", title: "Energy Dissipated by a Skier",
-    unitTag: "Unit 3: Work, Energy, and Power", topic: "Unit 3: Potential Energy and Conservation of Energy", diagram: "enSkierLong",
+    unitTag: "Unit 3: Work, Energy, and Power", topic: "Unit 3: Conservation of Energy", diagram: "enSkierLong",
     baseVars: { m: 66, L: 950, th: 12, v: 13.0 },
     randomize: (b) => ({ m: Math.round(rnd(b.m, 0.20, 0)), L: Math.round(rnd(b.L, 0.20, 0) / 10) * 10, th: Math.round(rnd(b.th, 0.20, 0)), v: rnd(b.v, 0.20, 1) }),
     renderPrompt: (v) => `${/^(8|11(\.|,|$)|18(\.|,|$))/.test(String(v.m)) ? "An" : "A"} <strong>${v.m}-kg</strong> skier starts from rest at the top of ${/^(8|11(\.|,|$)|18(\.|,|$))/.test(String(v.L)) ? "an" : "a"} <strong>${v.L}-m</strong> long incline which forms ${/^(8|11(\.|,|$)|18(\.|,|$))/.test(String(v.th)) ? "an" : "a"} <strong>${v.th}&deg;</strong> angle with the horizontal. At the bottom, the skier is moving <strong>${v.v.toFixed(1)} m/s</strong>. How much energy was dissipated by friction?`,
@@ -12875,7 +12910,7 @@ const PHYSICS_QUESTIONS = [
   },
   {
     id: "WEP-40", docNum: "Energy #40", title: "Projectile Fired from a Cliff",
-    unitTag: "Unit 3: Work, Energy, and Power", topic: "Unit 3: Potential Energy and Conservation of Energy", diagram: "enCliffShot",
+    unitTag: "Unit 3: Work, Energy, and Power", topic: "Unit 3: Conservation of Energy", diagram: "enCliffShot",
     baseVars: { th: 38.0, h: 135, v: 165 },
     randomize: (b) => ({ th: rnd(b.th, 0.20, 1), h: Math.round(rnd(b.h, 0.20, 0)), v: Math.round(rnd(b.v, 0.20, 0)) }),
     renderPrompt: (v) => `A projectile is fired at an upward angle of <strong>${v.th.toFixed(1)}&deg;</strong> from the top of ${/^(8|11(\.|,|$)|18(\.|,|$))/.test(String(v.h)) ? "an" : "a"} <strong>${v.h}-m</strong>-high cliff with a speed of <strong>${v.v} m/s</strong>. What will be its speed when it strikes the ground below?`,
@@ -12885,7 +12920,7 @@ const PHYSICS_QUESTIONS = [
   },
   {
     id: "WEP-41", docNum: "Energy #41", title: "Space Shuttle Glider Test Flight (2 Parts)",
-    unitTag: "Unit 3: Work, Energy, and Power", topic: "Unit 3: Potential Energy and Conservation of Energy", diagram: "enGlider",
+    unitTag: "Unit 3: Work, Energy, and Power", topic: "Unit 3: Conservation of Energy", diagram: "enGlider",
     baseVars: { m: 930, v0: 450, h: 3500, vf: 270, th: 12 },
     randomize: (b) => ({ m: Math.round(rnd(b.m, 0.15, 0) / 10) * 10, v0: Math.round(rnd(b.v0, 0.15, 0) / 10) * 10, h: Math.round(rnd(b.h, 0.15, 0) / 100) * 100, vf: Math.round(rnd(b.vf, 0.15, 0) / 10) * 10, th: Math.round(rnd(b.th, 0.20, 0)) }),
     renderPrompt: (v) => `Early test flights for the space shuttle used a &ldquo;glider&rdquo; (mass of <strong>${v.m} kg</strong> including pilot). After a horizontal launch at <strong>${v.v0} km/hr</strong> at a height of <strong>${v.h.toLocaleString()} m</strong>, the glider eventually landed at a speed of <strong>${v.vf} km/hr</strong>.<br/><strong>a.</strong> What would its landing speed have been in the absence of air resistance?<br/><strong>b.</strong> What was the average force of air resistance exerted on it if it came in at a constant glide angle of <strong>${v.th}&deg;</strong> to the Earth&rsquo;s surface?`,
@@ -12901,7 +12936,7 @@ const PHYSICS_QUESTIONS = [
   },
   {
     id: "WEP-52", docNum: "Energy #52", title: "Falling Elevator Stopped by a Spring (2 Parts)",
-    unitTag: "Unit 3: Work, Energy, and Power", topic: "Unit 3: Potential Energy and Conservation of Energy", diagram: "enElevatorDrop",
+    unitTag: "Unit 3: Work, Energy, and Power", topic: "Unit 3: Conservation of Energy", diagram: "enElevatorDrop",
     baseVars: { m: 925, h: 28.5, kE4: 8.00 },
     randomize: (b) => ({ m: Math.round(rnd(b.m, 0.20, 0) / 5) * 5, h: rnd(b.h, 0.20, 1), kE4: rnd(b.kE4, 0.20, 2) }),
     renderPrompt: (v) => `An elevator cable breaks when ${/^(8|11(\.|,|$)|18(\.|,|$))/.test(String(v.m)) ? "an" : "a"} <strong>${v.m}-kg</strong> elevator is <strong>${v.h.toFixed(1)} m</strong> above the top of a huge spring (<em>k</em> = <strong>${v.kE4.toFixed(2)} &times; 10<sup>4</sup> N/m</strong>) at the bottom of the shaft.<br/><strong>a.</strong> Calculate the speed of the elevator just before striking the spring.<br/><strong>b.</strong> Find the amount the spring compresses in bringing the elevator to rest.`,
@@ -12915,7 +12950,7 @@ const PHYSICS_QUESTIONS = [
   },
   {
     id: "WEP-56", docNum: "Energy #56", title: "Jesse Owens's Launch Speed",
-    unitTag: "Unit 3: Work, Energy, and Power", topic: "Unit 3: Potential Energy and Conservation of Energy", diagram: "enLongJump",
+    unitTag: "Unit 3: Work, Energy, and Power", topic: "Unit 3: Conservation of Energy", diagram: "enLongJump",
     baseVars: { h: 1.1, vt: 6.5 },
     randomize: (b) => ({ h: rnd(b.h, 0.15, 1), vt: rnd(b.vt, 0.12, 1) }),
     renderPrompt: (v) => `A film of Jesse Owens&rsquo;s famous long jump in the 1936 Olympics shows that his center of mass rose <strong>${v.h.toFixed(1)} m</strong> from launch point to the top of the arc. What speed did he need at launch if he was traveling at <strong>${v.vt.toFixed(1)} m/s</strong> at the top of the arc?`,
@@ -12925,7 +12960,7 @@ const PHYSICS_QUESTIONS = [
   },
   {
     id: "WEP-57", docNum: "Energy #57", title: "Jumping onto a Bathroom Scale",
-    unitTag: "Unit 3: Work, Energy, and Power", topic: "Unit 3: Potential Energy and Conservation of Energy", diagram: "enScale",
+    unitTag: "Unit 3: Work, Energy, and Power", topic: "Unit 3: Conservation of Energy", diagram: "enScale",
     baseVars: { x0: 0.60, W: 760, h: 1.0 },
     randomize: (b) => ({ x0: rnd(b.x0, 0.20, 2), W: Math.round(rnd(b.W, 0.20, 0) / 5) * 5, h: rnd(b.h, 0.25, 1) }),
     renderPrompt: (v) => `If you stand on a bathroom scale, the spring inside the scale compresses <strong>${v.x0.toFixed(2)} mm</strong>, and it tells you your weight is <strong>${v.W} N</strong>. Now if you jump on the scale from a height of <strong>${v.h.toFixed(1)} m</strong>, what does the scale read at its peak?`,
@@ -12936,7 +12971,7 @@ const PHYSICS_QUESTIONS = [
   },
   {
     id: "WEP-58", docNum: "Energy #58", title: "Pendulum String Catching on a Peg (3 Parts)",
-    unitTag: "Unit 3: Work, Energy, and Power", topic: "Unit 3: Potential Energy and Conservation of Energy", diagram: "enPegPendulum",
+    unitTag: "Unit 3: Work, Energy, and Power", topic: "Unit 3: Conservation of Energy", diagram: "enPegPendulum",
     baseVars: { L: 135, d: 115, m: 3.40 },
     randomize: (b) => { const L = Math.round(rnd(b.L, 0.15, 0)); return { L, d: Math.round(L * rnd(0.85, 0.06, 3)), m: rnd(b.m, 0.20, 2) }; },
     renderPrompt: (v) => `The string in the figure is <em>L</em> = <strong>${v.L} cm</strong> long, has ${/^(8|11(\.|,|$)|18(\.|,|$))/.test(String(v.m.toFixed(2))) ? "an" : "a"} <strong>${v.m.toFixed(2)}-kg</strong> ball attached to one end, and is fixed at its other end. The distance <em>d</em> from the fixed end to a fixed peg at point <em>P</em> is <strong>${v.d} cm</strong>. When the initially stationary ball is released with the string horizontal as shown, it will swing along the dashed arc.<br/><strong>a.</strong> What is the ball&rsquo;s speed when it reaches its lowest point?<br/><strong>b.</strong> What is its speed at its highest point after the string catches on the peg?<br/><strong>c.</strong> What is the magnitude of tension in the string the instant before the string makes contact with the peg?`,
@@ -12954,7 +12989,7 @@ const PHYSICS_QUESTIONS = [
   },
   {
     id: "WEP-59", docNum: "Energy #59", title: "Block Around a Loop-the-Loop (2 Parts)",
-    unitTag: "Unit 3: Work, Energy, and Power", topic: "Unit 3: Potential Energy and Conservation of Energy", diagram: "enLoop",
+    unitTag: "Unit 3: Work, Energy, and Power", topic: "Unit 3: Conservation of Energy", diagram: "enLoop",
     baseVars: { r: 46.0 },
     randomize: (b) => ({ r: rnd(b.r, 0.25, 1) }),
     renderPrompt: (v) => `A block is released from rest on a frictionless ramp, and it travels around a circular loop in the track. The radius of the loop is <strong>${v.r.toFixed(1)} cm</strong>.<br/><strong>a.</strong> What minimum speed must the block have at the top of the loop to not leave the track?<br/><strong>b.</strong> From what minimum height should the block be released to reach the speed necessary to keep the block on the track at the top of the loop?`,
@@ -12969,7 +13004,7 @@ const PHYSICS_QUESTIONS = [
   },
   {
     id: "WEP-60", docNum: "Energy #60", title: "Rope Swing over a Lake (2 Parts)",
-    unitTag: "Unit 3: Work, Energy, and Power", topic: "Unit 3: Potential Energy and Conservation of Energy", diagram: "enRopeSwing",
+    unitTag: "Unit 3: Work, Energy, and Power", topic: "Unit 3: Conservation of Energy", diagram: "enRopeSwing",
     baseVars: { m: 53.0, v: 6.0, L: 10.0 },
     randomize: (b) => ({ m: rnd(b.m, 0.20, 1), v: rnd(b.v, 0.15, 1), L: rnd(b.L, 0.20, 1) }),
     renderPrompt: (v) => `${/^(8|11(\.|,|$)|18(\.|,|$))/.test(String(v.m.toFixed(1))) ? "An" : "A"} <strong>${v.m.toFixed(1)}-kg</strong> student runs at <strong>${v.v.toFixed(1)} m/s</strong>, grabs a hanging <strong>${v.L.toFixed(1)}-m</strong>-long rope, and swings out over a lake. He releases the rope when his velocity is zero.<br/><strong>a.</strong> What is the angle &theta; when he releases the rope?<br/><strong>b.</strong> What is the tension in the rope just before he releases it?`,
@@ -12985,7 +13020,7 @@ const PHYSICS_QUESTIONS = [
   },
   {
     id: "WEP-63", docNum: "Energy #63", title: "Escape Velocity from a Planet",
-    unitTag: "Unit 3: Work, Energy, and Power", topic: "Unit 3: Potential Energy and Conservation of Energy", diagram: "enEscape",
+    unitTag: "Unit 3: Work, Energy, and Power", topic: "Unit 3: Conservation of Energy", diagram: "enEscape",
     baseVars: { M: 8.2, R: 5.4 },
     randomize: (b) => ({ M: rnd(b.M, 0.15, 1), R: rnd(b.R, 0.15, 1) }),
     renderPrompt: (v) => `Calculate the escape velocity from a planet of mass <strong>${v.M.toFixed(1)} &times; 10<sup>25</sup> kg</strong> and a radius of <strong>${v.R.toFixed(1)} &times; 10<sup>7</sup> meters</strong>.`,
@@ -12995,7 +13030,7 @@ const PHYSICS_QUESTIONS = [
   },
   {
     id: "WEP-74", docNum: "Energy #74", title: "Skateboarder in a Half-Pipe",
-    unitTag: "Unit 3: Work, Energy, and Power", topic: "Unit 3: Potential Energy and Conservation of Energy", diagram: "enHalfPipe",
+    unitTag: "Unit 3: Work, Energy, and Power", topic: "Unit 3: Conservation of Energy", diagram: "enHalfPipe",
     baseVars: { h: 2.47 },
     randomize: (b) => ({ h: rnd(b.h, 0.25, 2) }),
     renderPrompt: (v) => `A skateboarder starts at point <em>A</em> moving downward (as shown in the figure), and at his highest point <em>B</em>, he is <strong>${v.h.toFixed(2)} meters</strong> above the top of the ramp. What is the skateboarder&rsquo;s speed at point <em>A</em>? Assume friction is negligible.`,
@@ -13005,7 +13040,7 @@ const PHYSICS_QUESTIONS = [
   },
   {
     id: "WEP-75", docNum: "Energy #75", title: "Golf Ball's Energy in Flight (2 Parts)",
-    unitTag: "Unit 3: Work, Energy, and Power", topic: "Unit 3: Potential Energy and Conservation of Energy", diagram: "enGolf",
+    unitTag: "Unit 3: Work, Energy, and Power", topic: "Unit 3: Conservation of Energy", diagram: "enGolf",
     baseVars: { m: 45.6, v: 48.2, H: 31.9, dh: 10.9 },
     randomize: (b) => ({ m: rnd(b.m, 0.05, 1), v: rnd(b.v, 0.12, 1), H: rnd(b.H, 0.15, 1), dh: rnd(b.dh, 0.25, 1) }),
     renderPrompt: (v) => `${/^(8|11(\.|,|$)|18(\.|,|$))/.test(String(v.m.toFixed(1))) ? "An" : "A"} <strong>${v.m.toFixed(1)}-gram</strong> golf ball is driven from the tee with an initial speed of <strong>${v.v.toFixed(1)} m/s</strong> and rises to a height of <strong>${v.H.toFixed(1)} meters</strong>.<br/><strong>a.</strong> Determine the kinetic energy of the ball at its highest point.<br/><strong>b.</strong> What is the golf ball&rsquo;s speed when it is <strong>${v.dh.toFixed(1)} meters</strong> below its highest point?`,
@@ -13020,7 +13055,7 @@ const PHYSICS_QUESTIONS = [
   },
   {
     id: "WEP-77", docNum: "Energy #77", title: "Toy Dart Gun Fired from a Height",
-    unitTag: "Unit 3: Work, Energy, and Power", topic: "Unit 3: Potential Energy and Conservation of Energy", diagram: "enDartGun",
+    unitTag: "Unit 3: Work, Energy, and Power", topic: "Unit 3: Conservation of Energy", diagram: "enDartGun",
     baseVars: { k: 66.0, m: 1.31, x: 5.90, h: 1.46 },
     randomize: (b) => ({ k: rnd(b.k, 0.20, 1), m: rnd(b.m, 0.20, 2), x: rnd(b.x, 0.20, 2), h: rnd(b.h, 0.20, 2) }),
     renderPrompt: (v) => `A toy dart gun has a spring constant of <strong>${v.k.toFixed(1)} N/m</strong>. ${/^(8|11(\.|,|$)|18(\.|,|$))/.test(String(v.m.toFixed(2))) ? "An" : "A"} <strong>${v.m.toFixed(2)}-gram</strong> dart is loaded in the gun, and the spring is compressed by a distance of <strong>${v.x.toFixed(2)} cm</strong>. If the dart is <strong>${v.h.toFixed(2)} meters</strong> above the ground when it leaves the gun, what speed does it have just before landing on the ground below?`,
@@ -13030,23 +13065,8 @@ const PHYSICS_QUESTIONS = [
           `<em>v</em> = &radic;(2 &times; ${(Us + Ug).toExponential(3)} / ${m.toExponential(2)}) = <strong>${ans.toFixed(2)} m/s</strong>.`); } }]
   },
   {
-    id: "WEP-80", docNum: "Energy #80", title: "Elastic Energy of a Hanging Spring-Block System (2 Parts)",
-    unitTag: "Unit 3: Work, Energy, and Power", topic: "Unit 3: Potential Energy and Conservation of Energy", diagram: "enHangPE",
-    baseVars: { m: 4.6, U: 13.9, m2: 7.1 },
-    randomize: (b) => ({ m: rnd(b.m, 0.20, 1), U: rnd(b.U, 0.20, 1), m2: rnd(b.m2, 0.15, 1) }),
-    renderPrompt: (v) => `${/^(8|11(\.|,|$)|18(\.|,|$))/.test(String(v.m.toFixed(1))) ? "An" : "A"} <strong>${v.m.toFixed(1)}-kg</strong> block is hanging stationary from the end of a vertical spring that is attached to the ceiling. The elastic potential energy of the spring-mass system is <strong>${v.U.toFixed(1)} J</strong>.<br/><strong>a.</strong> What is the spring&rsquo;s constant?<br/><strong>b.</strong> What is the elastic potential energy of the system when the <strong>${v.m.toFixed(1)}-kg</strong> block is replaced by ${/^(8|11(\.|,|$)|18(\.|,|$))/.test(String(v.m2.toFixed(1))) ? "an" : "a"} <strong>${v.m2.toFixed(1)}-kg</strong> block?`,
-    parts: [
-      { label: "a. Spring constant (k)", unit: "N/m", solve: (v) => Math.pow(v.m * G_ACCEL, 2) / (2 * v.U), steps: (v, ans) => guidedSteps(
-          `Hanging at rest: <em>k</em><em>x</em> = <em>m</em><em>g</em>, so <em>x</em> = <em>m</em><em>g</em> / <em>k</em>. Then <em>U</em> = &frac12;<em>k</em><em>x</em>&sup2; = (<em>m</em><em>g</em>)&sup2; / (2<em>k</em>).`,
-          `<em>k</em> = (<em>m</em><em>g</em>)&sup2; / (2<em>U</em>) = (${(v.m * G_ACCEL).toFixed(2)})&sup2; / (2 &times; ${v.U}) = <strong>${ans.toFixed(1)} N/m</strong>.`) },
-      { label: "b. Elastic energy with the new block (U)", unit: "J", solve: (v) => v.U * Math.pow(v.m2 / v.m, 2), steps: (v, ans) => guidedSteps(
-          `<em>U</em> = (<em>m</em><em>g</em>)&sup2; / (2<em>k</em>) grows as the mass squared.`,
-          `<em>U</em> = ${v.U} &times; (${v.m2} / ${v.m})&sup2; = <strong>${ans.toFixed(1)} J</strong>.`) }
-    ]
-  },
-  {
     id: "WEP-81", docNum: "Energy #81", title: "Height Gained by a Pole Vaulter",
-    unitTag: "Unit 3: Work, Energy, and Power", topic: "Unit 3: Potential Energy and Conservation of Energy", diagram: "enPoleVault",
+    unitTag: "Unit 3: Work, Energy, and Power", topic: "Unit 3: Conservation of Energy", diagram: "enPoleVault",
     baseVars: { m: 68.0, v1: 8.7, v2: 1.1 },
     randomize: (b) => ({ m: rnd(b.m, 0.15, 1), v1: rnd(b.v1, 0.10, 1), v2: rnd(b.v2, 0.30, 1) }),
     renderPrompt: (v) => `${/^(8|11(\.|,|$)|18(\.|,|$))/.test(String(v.m.toFixed(1))) ? "An" : "A"} <strong>${v.m.toFixed(1)}-kg</strong> pole vaulter has a speed of <strong>${v.v1.toFixed(1)} m/s</strong> when he leaves the ground. His speed at his highest point is <strong>${v.v2.toFixed(1)} m/s</strong>. At his highest point, how high has his center of mass risen? Neglect any energy stored in his pole.`,
@@ -13056,7 +13076,7 @@ const PHYSICS_QUESTIONS = [
   },
   {
     id: "WEP-84", docNum: "Energy #84", title: "Running Dive off a Cliff",
-    unitTag: "Unit 3: Work, Energy, and Power", topic: "Unit 3: Potential Energy and Conservation of Energy", diagram: "enDiver",
+    unitTag: "Unit 3: Work, Energy, and Power", topic: "Unit 3: Conservation of Energy", diagram: "enDiver",
     baseVars: { h: 13.0, v: 17.0 },
     randomize: (b) => { const h = rnd(b.h, 0.20, 1); return { h, v: Number(Math.max(rnd(b.v, 0.10, 1), Math.sqrt(2 * G_ACCEL * h + 16)).toFixed(1)) }; },
     renderPrompt: (v) => `A man is running, and he dives off of a cliff which is <strong>${v.h.toFixed(1)} meters</strong> above the water below. If the man reaches the water with a speed of <strong>${v.v.toFixed(1)} m/s</strong>, how fast was he running before he dove?`,
@@ -13066,7 +13086,7 @@ const PHYSICS_QUESTIONS = [
   },
   {
     id: "WEP-86", docNum: "Energy #86", title: "Fish Dropped by a Pelican",
-    unitTag: "Unit 3: Work, Energy, and Power", topic: "Unit 3: Potential Energy and Conservation of Energy", diagram: "enPelican",
+    unitTag: "Unit 3: Work, Energy, and Power", topic: "Unit 3: Conservation of Energy", diagram: "enPelican",
     baseVars: { v0: 5.30, h: 23.0 },
     randomize: (b) => ({ v0: rnd(b.v0, 0.20, 2), h: rnd(b.h, 0.20, 1) }),
     renderPrompt: (v) => `A pelican is flying at a constant speed of <strong>${v.v0.toFixed(2)} m/s</strong>. The pelican drops a fish from a height of <strong>${v.h.toFixed(1)} meters</strong>. What is the fish&rsquo;s speed when it reaches the water below?`,
@@ -13076,7 +13096,7 @@ const PHYSICS_QUESTIONS = [
   },
   {
     id: "WEP-88", docNum: "Energy #88", title: "Pendulum Released from an Angle (3 Parts)",
-    unitTag: "Unit 3: Work, Energy, and Power", topic: "Unit 3: Potential Energy and Conservation of Energy", diagram: "enPendAngle",
+    unitTag: "Unit 3: Work, Energy, and Power", topic: "Unit 3: Conservation of Energy", diagram: "enPendAngle",
     baseVars: { th: 27.0, L: 1.20, th2: 10.0 },
     randomize: (b) => ({ th: rnd(b.th, 0.20, 1), L: rnd(b.L, 0.20, 2), th2: rnd(b.th2, 0.30, 1) }),
     renderPrompt: (v) => `The mass pictured below is released from rest at an initial angle of <strong>${v.th.toFixed(1)}&deg;</strong>. The length of the string the mass is hanging from is <em>L</em> = <strong>${v.L.toFixed(2)} m</strong>.<br/><strong>a.</strong> How high is the mass above its lowest point when it is released?<br/><strong>b.</strong> How fast is the mass moving at its lowest point?<br/><strong>c.</strong> How fast is the mass moving after it passes its lowest point and the string forms ${/^(8|11(\.|,|$)|18(\.|,|$))/.test(String(v.th2.toFixed(1))) ? "an" : "a"} <strong>${v.th2.toFixed(1)}&deg;</strong> angle with the vertical on the other side?`,
@@ -13093,33 +13113,13 @@ const PHYSICS_QUESTIONS = [
   },
   {
     id: "WEP-91", docNum: "Energy #91", title: "Simple Pendulum Released from Horizontal",
-    unitTag: "Unit 3: Work, Energy, and Power", topic: "Unit 3: Potential Energy and Conservation of Energy", diagram: "enPendHoriz",
+    unitTag: "Unit 3: Work, Energy, and Power", topic: "Unit 3: Conservation of Energy", diagram: "enPendHoriz",
     baseVars: { L: 1.3 },
     randomize: (b) => ({ L: rnd(b.L, 0.30, 1) }),
     renderPrompt: (v) => `A simple pendulum consists of a mass attached to the end of ${/^(8|11(\.|,|$)|18(\.|,|$))/.test(String(v.L.toFixed(1))) ? "an" : "a"} <strong>${v.L.toFixed(1)}-m</strong> string. If the mass is held out horizontally, and then released from rest, what will its speed be at the bottom?`,
     parts: [{ label: "Speed at the bottom (v)", unit: "m/s", solve: (v) => Math.sqrt(2 * G_ACCEL * v.L), steps: (v, ans) => guidedSteps(
           `Held out horizontally, the mass is a full string length, ${v.L} m, above the bottom of its swing.`,
           `<em>m</em><em>g</em><em>L</em> = &frac12;<em>m</em><em>v</em>&sup2;, so <em>v</em> = &radic;(2 &times; 9.80 &times; ${v.L}) = <strong>${ans.toFixed(2)} m/s</strong>.`) }]
-  },
-  {
-    id: "WEP-92", docNum: "Energy #92", title: "Potential Energy of a Thrown Mass After a Time",
-    unitTag: "Unit 3: Work, Energy, and Power", topic: "Unit 3: Potential Energy and Conservation of Energy", diagram: "enThrowUp",
-    baseVars: { m: 6.00, v: 15.0, h0: 1.10, t: 1.50 },
-    randomize: (b) => ({ m: rnd(b.m, 0.20, 2), v: rnd(b.v, 0.15, 1), h0: rnd(b.h0, 0.20, 2), t: rnd(b.t, 0.20, 2) }),
-    renderPrompt: (v) => `${/^(8|11(\.|,|$)|18(\.|,|$))/.test(String(v.m.toFixed(2))) ? "An" : "A"} <strong>${v.m.toFixed(2)}-kg</strong> mass is thrown upwards with a velocity of <strong>${v.v.toFixed(1)} m/s</strong>. If its initial height is <strong>${v.h0.toFixed(2)} meters</strong>, what will its gravitational potential energy be after <strong>${v.t.toFixed(2)} s</strong>, as measured from ground level?`,
-    parts: [{ label: "Gravitational potential energy (U<sub>g</sub>)", unit: "J", solve: (v) => v.m * G_ACCEL * (v.h0 + v.v * v.t - 0.5 * G_ACCEL * v.t * v.t), steps: (v, ans) => { const y = v.h0 + v.v * v.t - 0.5 * G_ACCEL * v.t * v.t; return guidedSteps(
-          `First find its height after ${v.t} s, with up positive: <em>y</em> = <em>y</em><sub>0</sub> + <em>v</em><sub>0</sub><em>t</em> &minus; &frac12;<em>g</em><em>t</em>&sup2; = ${v.h0} + (${v.v})(${v.t}) &minus; &frac12;(9.80)(${v.t})&sup2; = ${y.toFixed(3)} m.`,
-          `<em>U</em><sub>g</sub> = <em>m</em><em>g</em><em>y</em> = ${v.m} &times; 9.80 &times; ${y.toFixed(3)} = <strong>${ans.toFixed(0)} J</strong>.`); } }]
-  },
-  {
-    id: "WEP-93", docNum: "Energy #93", title: "Change in Potential Energy Jumping off a Step",
-    unitTag: "Unit 3: Work, Energy, and Power", topic: "Unit 3: Potential Energy and Conservation of Energy", diagram: "enStep",
-    baseVars: { m: 54.0, h: 12.0 },
-    randomize: (b) => ({ m: rnd(b.m, 0.20, 1), h: rnd(b.h, 0.25, 1) }),
-    renderPrompt: (v) => `If ${/^(8|11(\.|,|$)|18(\.|,|$))/.test(String(v.m.toFixed(1))) ? "an" : "a"} <strong>${v.m.toFixed(1)}-kg</strong> child jumps off of ${/^(8|11(\.|,|$)|18(\.|,|$))/.test(String(v.h.toFixed(1))) ? "an" : "a"} <strong>${v.h.toFixed(1)}-cm</strong> step, what is his change in potential energy?`,
-    parts: [{ label: "Change in potential energy (&Delta;U<sub>g</sub>)", unit: "J", solve: (v) => -v.m * G_ACCEL * v.h / 100, steps: (v, ans) => guidedSteps(
-          `He ends ${(v.h / 100).toFixed(3)} m lower than he started, so &Delta;<em>h</em> = &minus;${(v.h / 100).toFixed(3)} m.`,
-          `&Delta;<em>U</em><sub>g</sub> = <em>m</em><em>g</em>&Delta;<em>h</em> = ${v.m} &times; 9.80 &times; (&minus;${(v.h / 100).toFixed(3)}) = <strong>${ans.toFixed(1)} J</strong> (negative, because he moves down).`) }]
   },
   {
     id: "WEP-42", docNum: "Energy #42", title: "Time for a Motor to Lift a Piano",

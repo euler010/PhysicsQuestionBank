@@ -21,6 +21,13 @@
     }
     /* Question navigation: always a single row. Long lists collapse into group buttons with a pop-up. */
     #questionNavPills { display: flex; align-items: center; gap: 0.375rem; flex-wrap: nowrap; }
+    .q-fig { float: right; width: min(44%, 30rem); margin: 0 0 0.75rem 1.5rem; }
+    .q-fig svg { width: 100% !important; height: auto !important; max-width: none !important; margin: 0 !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; background: #fff !important; padding: 0.5rem !important; }
+    .q-fig-clear { clear: both; }
+    .parts-grid.beside-fig { grid-template-columns: minmax(0, 1fr) !important; }
+    .parts-grid.beside-fig > .part-wide { grid-column: auto !important; }
+    .parts-grid.below-fig { clear: both; }
+    @media (max-width: 700px) { .q-fig { float: none; width: 100%; margin: 0.75rem 0; } .q-text-wrap { display: flex; flex-direction: column; } .q-text-wrap > .q-fig { order: 2; } }
     .qgroup { position: relative; flex: 0 0 auto; }
     .qgroup-pop { display: none; position: absolute; top: 100%; left: 0; padding-top: 6px; z-index: 40; }
     .qgroup-pop.right { left: auto; right: 0; }
@@ -447,7 +454,7 @@ img,video{max-width:100%;height:auto}
           <div class="flex items-center gap-2">
             <h1 id="headerTitle" class="text-lg font-bold tracking-tight text-slate-900">Physics Question Library and Constructor</h1>
             <span id="modeBadge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">
-              Teacher Studio · v75
+              Teacher Studio · v76
             </span>
           </div>
           <p id="headerSubtitle" class="hidden text-sm text-slate-500"></p>
@@ -996,7 +1003,7 @@ img,video{max-width:100%;height:auto}
       s = s.split(/(<[^>]+>)/g).map(chunk => {
         if (chunk.startsWith("<")) return chunk;
         // Add space after period or comma when glued to a word
-        let fixedChunk = chunk.replace(/([.,;:!?])([A-Za-z])/g, "$1 $2");
+        let fixedChunk = chunk.replace(/(&[A-Za-z0-9#]+;)|([.,;:!?])([A-Za-z])/g, (m, ent, p, c) => ent ? ent : p + " " + c);
         fixedChunk = fixedChunk.replace(/\b[A-Za-z]{11,}\b/g, (word) => segmentGluedWords(word));
         return fixedChunk;
       }).join("");
@@ -1320,7 +1327,7 @@ img,video{max-width:100%;height:auto}
       container.innerHTML = orderedQuestions.map((q, idx) => {
         const isFirst = idx === 0, isLast = idx === orderedQuestions.length - 1, sampleVars = getSampleVars(q);
         const basePrompt = renderLibraryPrompt(q, sampleVars), isDiagramVisible = q.diagram && visibleDiagramIds.has(q.id);
-        const diagramPreviewHTML = isDiagramVisible ? `<div class="mt-3 pt-3 border-t border-slate-100 cursor-default" onclick="event.stopPropagation()">${getDiagramSVG(q.diagram, sampleVars)}</div>` : "";
+        const diagramPreviewHTML = isDiagramVisible ? `<div class="q-fig cursor-default" onclick="event.stopPropagation()">${getDiagramSVG(q.diagram, sampleVars)}</div>` : "";
         const sampleSolutions = q.parts.map(p => {
           const val = p.solve(sampleVars), u = normalizeUnit(p.unit);
           const dispVal = p.solveMulti ? p.solveMulti(sampleVars).map(r => Number(r).toFixed(2)).join(", ") : (p.multiVals ? p.multiVals.map(k => sampleVars[k]).join(", ") : fmtSci(val, 3));
@@ -1345,8 +1352,8 @@ img,video{max-width:100%;height:auto}
                   <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600 border border-slate-200">${q.parts.length} Parts</span>
                 </div>
               </div>
-              <p class="text-base text-slate-700 leading-relaxed">${basePrompt}</p>${diagramPreviewHTML}
-              <div class="mt-2.5 flex flex-wrap items-center gap-1.5"><span class="text-[11px] font-semibold text-slate-400 mr-1">Base Key:</span>${sampleSolutions}</div>
+              ${diagramPreviewHTML}<p class="text-base text-slate-700 leading-relaxed">${basePrompt}</p>
+              <div class="mt-2.5 flex flex-wrap items-center gap-1.5"><span class="text-[11px] font-semibold text-slate-400 mr-1">Base Key:</span>${sampleSolutions}</div><div class="q-fig-clear"></div>
             </div>
           </div>
         </div>`;
@@ -1522,7 +1529,7 @@ img,video{max-width:100%;height:auto}
           const folderIdx = sameFolderList.findIndex(item => item.id === q.id), isFirst = folderIdx === 0, isLast = folderIdx === sameFolderList.length - 1;
           const masterPos = questionLibrary.findIndex(item => item.id === q.id) + 1, isChecked = selectedQuestionIds.has(q.id);
           const sampleVars = getSampleVars(q), basePrompt = renderLibraryPrompt(q, sampleVars), isDiagramVisible = q.diagram && visibleDiagramIds.has(q.id);
-          const diagramPreviewHTML = isDiagramVisible ? `<div class="mt-3 pt-3 border-t border-slate-100 cursor-default" onclick="event.stopPropagation()">${getDiagramSVG(q.diagram, sampleVars)}</div>` : "";
+          const diagramPreviewHTML = isDiagramVisible ? `<div class="q-fig cursor-default" onclick="event.stopPropagation()">${getDiagramSVG(q.diagram, sampleVars)}</div>` : "";
           const sampleSolutions = (q.parts||[]).map(p => {
             const val = p.solve(sampleVars), u = normalizeUnit(p.unit);
             const dispVal = p.solveMulti ? p.solveMulti(sampleVars).map(r => Number(r).toFixed(2)).join(", ") : (p.multiVals ? p.multiVals.map(k => sampleVars[k]).join(", ") : fmtSci(val, 3));
@@ -1547,8 +1554,8 @@ img,video{max-width:100%;height:auto}
                     <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600 border border-slate-200">${q.parts.length} Parts</span>
                   </div>
                 </div>
-                <p class="text-base text-slate-700 leading-relaxed">${basePrompt}</p>${diagramPreviewHTML}
-                <div class="mt-2.5 flex flex-wrap items-center gap-1.5"><span class="text-[11px] font-semibold text-slate-400 mr-1">Base Key:</span>${sampleSolutions}</div>
+                ${diagramPreviewHTML}<p class="text-base text-slate-700 leading-relaxed">${basePrompt}</p>
+                <div class="mt-2.5 flex flex-wrap items-center gap-1.5"><span class="text-[11px] font-semibold text-slate-400 mr-1">Base Key:</span>${sampleSolutions}</div><div class="q-fig-clear"></div>
               </div>
             </div>
           </div>`;
@@ -1999,7 +2006,7 @@ img,video{max-width:100%;height:auto}
       if (!activeQ) return;
       if (!currentReviewApp.instances[activeQ.id]) { currentReviewApp.instances[activeQ.id] = createQuestionInstance(activeQ); }
       const inst = currentReviewApp.instances[activeQ.id];
-      const diagramHTML = activeQ.diagram ? `<div class="my-4">${getDiagramSVG(activeQ.diagram, inst.vars)}</div>` : "";
+      const diagramHTML = activeQ.diagram ? `<div class="q-fig">${getDiagramSVG(activeQ.diagram, inst.vars)}</div>` : "";
 
       const activeParts = activeQ.parts || [];
       const partsHTML = activeParts.map((part, pIdx) => {
@@ -2056,9 +2063,9 @@ img,video{max-width:100%;height:auto}
           </div>
           <button type="button" ${randomizationMode === "random" ? "" : 'style="display:none"'} onclick="regenerateSingleQuestion('${activeQ.id}')" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-800 border border-slate-200 transition flex items-center gap-1.5"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>Try New Numbers for This Problem</button>
         </div>
-        <div class="py-4"><p class="text-base leading-relaxed text-slate-800">${renderFormattedPrompt(activeQ, inst.vars)}</p>${diagramHTML}</div>
-        <div class="parts-grid">${partsHTML}</div>
-        <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
+        <div class="py-4 q-text-wrap">${diagramHTML}<p class="text-base leading-relaxed text-slate-800">${renderFormattedPrompt(activeQ, inst.vars)}</p></div>
+        <div class="parts-grid${activeQ.diagram ? (activeParts.length > 2 ? ' below-fig' : ' beside-fig') : ''}">${partsHTML}</div>
+        <div class="q-fig-clear mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
           <div class="flex items-center gap-2 flex-wrap">
             <button onclick="goToReviewQuestion(${Math.max(0, currentReviewApp.currentIndex - 1)})" ${currentReviewApp.currentIndex === 0 ? 'disabled' : ''} class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 border border-slate-200 disabled:opacity-40 hover:bg-slate-200 transition">&larr; Previous Problem</button>
             ${hasSteps ? `<button type="button" onclick="toggleQuestionSolutions('${activeQ.id}')" class="px-4 py-2 rounded-xl text-xs font-bold bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-100 transition inline-flex items-center gap-1.5"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>${stepsShown ? 'Hide Solution Steps' : 'Solution Steps'}</button>` : ''}
@@ -2925,7 +2932,7 @@ img,video{max-width:100%;height:auto}
     requestAnimationFrame(frame);
     }
     
-    const APP_VERSION = "v75";
+    const APP_VERSION = "v76";
     const STUDIO_BADGE = "Teacher Studio \u00b7 " + APP_VERSION;
     let appMode = null;                       // "physics" | "fbd" | "both"
     let fbdStash = null;   // FBD choices from a loaded recipe, kept even while the FBD section is switched off

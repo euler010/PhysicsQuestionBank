@@ -13186,9 +13186,9 @@ const PHYSICS_QUESTIONS = [
     baseVars: { P: 3.5, m: 385, h: 16.0 },
     randomize: (b) => ({ P: rnd(b.P, 0.20, 1), m: Math.round(rnd(b.m, 0.20, 0)), h: rnd(b.h, 0.20, 1) }),
     renderPrompt: (v) => `How long will it take ${/^(8|11(\.|,|$)|18(\.|,|$))/.test(String(v.P.toFixed(1))) ? "an" : "a"} <strong>${v.P.toFixed(1)}-hp</strong> motor to lift ${/^(8|11(\.|,|$)|18(\.|,|$))/.test(String(v.m)) ? "an" : "a"} <strong>${v.m}-kg</strong> piano to a window <strong>${v.h.toFixed(1)} m</strong> above?`,
-    parts: [{ label: "Time to lift the piano (t)", unit: "s", solve: (v) => v.m * G_ACCEL * v.h / (v.P * 746), steps: (v, ans) => guidedSteps(
-          `Work needed: <em>W</em> = <em>m</em><em>g</em><em>h</em> = ${v.m} &times; 9.80 &times; ${v.h} = ${(v.m * G_ACCEL * v.h).toFixed(0)} J. Power: ${v.P} hp &times; 746 W/hp = ${(v.P * 746).toFixed(0)} W.`,
-          `<em>t</em> = <em>W</em> / <em>P</em> = ${(v.m * G_ACCEL * v.h).toFixed(0)} / ${(v.P * 746).toFixed(0)} = <strong>${ans.toFixed(1)} s</strong>.`) }]
+    parts: [{ label: "Time to lift the piano (t)", unit: "s", solve: (v) => v.m * G_ACCEL * v.h / (v.P * 745.7), steps: (v, ans) => guidedSteps(
+          `Work needed: <em>W</em> = <em>m</em><em>g</em><em>h</em> = ${v.m} &times; 9.80 &times; ${v.h} = ${(v.m * G_ACCEL * v.h).toFixed(0)} J. Power: ${v.P} hp &times; 745.7 W/hp = ${(v.P * 745.7).toFixed(0)} W.`,
+          `<em>t</em> = <em>W</em> / <em>P</em> = ${(v.m * G_ACCEL * v.h).toFixed(0)} / ${(v.P * 745.7).toFixed(0)} = <strong>${ans.toFixed(1)} s</strong>.`) }]
   },
   {
     id: "WEP-43", docNum: "Energy #43", title: "Power to Stop a Football Player (2 Parts)",
@@ -13209,10 +13209,10 @@ const PHYSICS_QUESTIONS = [
     baseVars: { P: 18, v: 95 },
     randomize: (b) => ({ P: Math.round(rnd(b.P, 0.25, 0)), v: Math.round(rnd(b.v, 0.15, 0)) }),
     renderPrompt: (v) => `If a car generates <strong>${v.P} hp</strong> when traveling at a steady <strong>${v.v} km/hr</strong>, what must be the average force exerted on the car due to friction and air resistance?`,
-    parts: [{ label: "Average resistive force (F)", unit: "N", solve: (v) => v.P * 746 / (v.v / 3.6), steps: (v, ans) => guidedSteps(
+    parts: [{ label: "Average resistive force (F)", unit: "N", solve: (v) => v.P * 745.7 / (v.v / 3.6), steps: (v, ans) => guidedSteps(
           `At steady speed the engine's driving force equals the resistive forces, and power is <em>P</em> = <em>F</em><em>v</em>.`,
-          `<em>P</em> = ${v.P} &times; 746 = ${(v.P * 746).toFixed(0)} W, and <em>v</em> = ${v.v} &divide; 3.6 = ${(v.v / 3.6).toFixed(2)} m/s.`,
-          `<em>F</em> = <em>P</em> / <em>v</em> = ${(v.P * 746).toFixed(0)} / ${(v.v / 3.6).toFixed(2)} = <strong>${ans.toFixed(0)} N</strong>.`) }]
+          `<em>P</em> = ${v.P} &times; 745.7 = ${(v.P * 745.7).toFixed(0)} W, and <em>v</em> = ${v.v} &divide; 3.6 = ${(v.v / 3.6).toFixed(2)} m/s.`,
+          `<em>F</em> = <em>P</em> / <em>v</em> = ${(v.P * 745.7).toFixed(0)} / ${(v.v / 3.6).toFixed(2)} = <strong>${ans.toFixed(0)} N</strong>.`) }]
   },
   {
     id: "WEP-45", docNum: "Energy #45", title: "Average Power of a Shot-Putter",
@@ -13234,7 +13234,7 @@ const PHYSICS_QUESTIONS = [
       { label: "a. Power needed (P, watts)", unit: "W", solve: (v) => v.m * (v.v1 - v.v2) / v.t * v.v, steps: (v, ans) => { const F = v.m * (v.v1 - v.v2) / v.t; return guidedSteps(
           `In neutral the only horizontal force is the slowing force, so <em>F</em> = <em>m</em>|<em>a</em>| = ${v.m} &times; (${v.v1} &minus; ${v.v2}) / ${v.t} = ${F.toFixed(0)} N.`,
           `To hold a steady ${v.v} m/s the engine must supply that same force: <em>P</em> = <em>F</em><em>v</em> = ${F.toFixed(0)} &times; ${v.v} = <strong>${ans.toFixed(0)} W</strong>.`); } },
-      { label: "b. Power needed (P, horsepower)", unit: "hp", solve: (v) => v.m * (v.v1 - v.v2) / v.t * v.v / 746, steps: (v, ans) => guidedSteps(`1 hp = 746 W, so <em>P</em> = ${(ans * 746).toFixed(0)} / 746 = <strong>${ans.toFixed(1)} hp</strong>.`) }
+      { label: "b. Power needed (P, horsepower)", unit: "hp", solve: (v) => v.m * (v.v1 - v.v2) / v.t * v.v / 745.7, steps: (v, ans) => guidedSteps(`1 hp = 745.7 W, so <em>P</em> = ${(ans * 745.7).toFixed(0)} / 745.7 = <strong>${ans.toFixed(1)} hp</strong>.`) }
     ]
   },
   {
@@ -13274,10 +13274,10 @@ const PHYSICS_QUESTIONS = [
     baseVars: { m: 65, th: 23, L: 345, t: 2.0, mu: 0.11, n: 30 },
     randomize: (b) => ({ m: Math.round(rnd(b.m, 0.15, 0)), th: Math.round(rnd(b.th, 0.15, 0)), L: Math.round(rnd(b.L, 0.15, 0)), t: rnd(b.t, 0.20, 1), mu: rnd(b.mu, 0.25, 2), n: Math.round(rnd(b.n, 0.20, 0)) }),
     renderPrompt: (v) => `${/^(8|11(\.|,|$)|18(\.|,|$))/.test(String(v.m)) ? "An" : "A"} <strong>${v.m}-kg</strong> skier grips a moving rope that is powered by an engine and is pulled at constant speed to the top of ${/^(8|11(\.|,|$)|18(\.|,|$))/.test(String(v.th)) ? "an" : "a"} <strong>${v.th}&deg;</strong> hill. The skier is pulled a distance of <strong>${v.L} m</strong> along the incline and it takes <strong>${v.t.toFixed(1)} min</strong> to reach the top of the hill. If the coefficient of kinetic friction between the snow and skis is <strong>${v.mu.toFixed(2)}</strong>, what horsepower engine is required if <strong>${v.n}</strong> such skiers are on the rope at one time?`,
-    parts: [{ label: "Engine power (P)", unit: "hp", solve: (v) => v.n * v.m * G_ACCEL * (Math.sin(v.th * DEG2RAD) + v.mu * Math.cos(v.th * DEG2RAD)) * v.L / (v.t * 60) / 746, steps: (v, ans) => { const F = v.m * G_ACCEL * (Math.sin(v.th * DEG2RAD) + v.mu * Math.cos(v.th * DEG2RAD)), sp = v.L / (v.t * 60); return guidedSteps(
+    parts: [{ label: "Engine power (P)", unit: "hp", solve: (v) => v.n * v.m * G_ACCEL * (Math.sin(v.th * DEG2RAD) + v.mu * Math.cos(v.th * DEG2RAD)) * v.L / (v.t * 60) / 745.7, steps: (v, ans) => { const F = v.m * G_ACCEL * (Math.sin(v.th * DEG2RAD) + v.mu * Math.cos(v.th * DEG2RAD)), sp = v.L / (v.t * 60); return guidedSteps(
           `At constant speed the rope's pull on one skier balances gravity along the slope and friction: <em>F</em> = <em>m</em><em>g</em>(sin &theta; + &mu;<sub>k</sub> cos &theta;) = ${v.m} &times; 9.80 &times; (sin ${v.th}&deg; + ${v.mu} cos ${v.th}&deg;) = ${F.toFixed(1)} N.`,
           `The speed is <em>v</em> = ${v.L} m / ${(v.t * 60).toFixed(0)} s = ${sp.toFixed(3)} m/s. Power for one skier: <em>F</em><em>v</em> = ${(F * sp).toFixed(1)} W.`,
-          `For ${v.n} skiers: ${(v.n * F * sp).toFixed(0)} W &divide; 746 W/hp = <strong>${ans.toFixed(1)} hp</strong>.`); } }]
+          `For ${v.n} skiers: ${(v.n * F * sp).toFixed(0)} W &divide; 745.7 W/hp = <strong>${ans.toFixed(1)} hp</strong>.`); } }]
   },
   {
     id: "WEP-51", docNum: "Energy #51", title: "Motor to Drag a Box at Constant Speed",
@@ -13285,9 +13285,9 @@ const PHYSICS_QUESTIONS = [
     baseVars: { m: 318, v: 1.60, mu: 0.51 },
     randomize: (b) => ({ m: Math.round(rnd(b.m, 0.20, 0)), v: rnd(b.v, 0.20, 2), mu: rnd(b.mu, 0.20, 2) }),
     renderPrompt: (v) => `What minimum horsepower must a motor have to be able to drag ${/^(8|11(\.|,|$)|18(\.|,|$))/.test(String(v.m)) ? "an" : "a"} <strong>${v.m}-kg</strong> box along a level floor at a speed of <strong>${v.v.toFixed(2)} m/s</strong> if the coefficient of kinetic friction is <strong>${v.mu.toFixed(2)}</strong>?`,
-    parts: [{ label: "Minimum motor power (P)", unit: "hp", solve: (v) => v.mu * v.m * G_ACCEL * v.v / 746, steps: (v, ans) => guidedSteps(
+    parts: [{ label: "Minimum motor power (P)", unit: "hp", solve: (v) => v.mu * v.m * G_ACCEL * v.v / 745.7, steps: (v, ans) => guidedSteps(
           `At constant speed the pull equals kinetic friction: <em>F</em> = &mu;<sub>k</sub><em>m</em><em>g</em> = ${v.mu} &times; ${v.m} &times; 9.80 = ${(v.mu * v.m * G_ACCEL).toFixed(0)} N.`,
-          `<em>P</em> = <em>F</em><em>v</em> = ${(v.mu * v.m * G_ACCEL).toFixed(0)} &times; ${v.v} = ${(ans * 746).toFixed(0)} W, and ${(ans * 746).toFixed(0)} / 746 = <strong>${ans.toFixed(2)} hp</strong>.`) }]
+          `<em>P</em> = <em>F</em><em>v</em> = ${(v.mu * v.m * G_ACCEL).toFixed(0)} &times; ${v.v} = ${(ans * 745.7).toFixed(0)} W, and ${(ans * 745.7).toFixed(0)} / 745.7 = <strong>${ans.toFixed(2)} hp</strong>.`) }]
   },
   {
     id: "WEP-53", docNum: "Energy #53", title: "Power Delivered to a Dam's Turbine",
@@ -13341,7 +13341,7 @@ const PHYSICS_QUESTIONS = [
       { label: "a. Average power (P, watts)", unit: "W", solve: (v) => (0.5 * v.m * v.v * v.v + v.m * G_ACCEL * v.h) / v.t, steps: (v, ans) => { const K = 0.5 * v.m * v.v * v.v, U = v.m * G_ACCEL * v.h; return guidedSteps(
           `Her work gave her kinetic energy, &frac12;(${v.m})(${v.v})&sup2; = ${K.toFixed(0)} J, and gravitational energy, ${v.m} &times; 9.80 &times; ${v.h} = ${U.toFixed(0)} J. Total: ${(K + U).toFixed(0)} J.`,
           `<em>P</em> = ${(K + U).toFixed(0)} / ${v.t} = <strong>${ans.toFixed(0)} W</strong>.`); } },
-      { label: "b. Average power (P, horsepower)", unit: "hp", solve: (v) => (0.5 * v.m * v.v * v.v + v.m * G_ACCEL * v.h) / v.t / 746, steps: (v, ans) => guidedSteps(`${(ans * 746).toFixed(0)} W &divide; 746 W/hp = <strong>${ans.toFixed(3)} hp</strong>.`) },
+      { label: "b. Average power (P, horsepower)", unit: "hp", solve: (v) => (0.5 * v.m * v.v * v.v + v.m * G_ACCEL * v.h) / v.t / 745.7, steps: (v, ans) => guidedSteps(`${(ans * 745.7).toFixed(0)} W &divide; 745.7 W/hp = <strong>${ans.toFixed(3)} hp</strong>.`) },
       { label: "c. Rate of consuming stored energy (P<sub>in</sub>)", unit: "W", solve: (v) => (0.5 * v.m * v.v * v.v + v.m * G_ACCEL * v.h) / v.t / (v.eff / 100), steps: (v, ans) => guidedSteps(
           `Only ${v.eff}% of the energy her body uses becomes useful work, so useful power = ${(v.eff / 100).toFixed(2)} &times; (power consumed).`,
           `<em>P</em><sub>in</sub> = ${(ans * v.eff / 100).toFixed(0)} / ${(v.eff / 100).toFixed(2)} = <strong>${ans.toFixed(0)} W</strong>.`) }
@@ -13357,7 +13357,7 @@ const PHYSICS_QUESTIONS = [
       { label: "a. Average power (P, watts)", unit: "W", solve: (v) => (v.m * G_ACCEL * v.h + 0.5 * v.m * v.v * v.v) / v.t, steps: (v, ans) => { const U = v.m * G_ACCEL * v.h, K = 0.5 * v.m * v.v * v.v; return guidedSteps(
           `The person's work gives the bucket gravitational energy, ${v.m} &times; 9.80 &times; ${v.h} = ${U.toFixed(0)} J, and kinetic energy, &frac12;(${v.m})(${v.v})&sup2; = ${K.toFixed(1)} J.`,
           `<em>P</em> = (${U.toFixed(0)} + ${K.toFixed(1)}) / ${v.t} = <strong>${ans.toFixed(1)} W</strong>.`); } },
-      { label: "b. Average power (P, horsepower)", unit: "hp", solve: (v) => (v.m * G_ACCEL * v.h + 0.5 * v.m * v.v * v.v) / v.t / 746, steps: (v, ans) => guidedSteps(`${(ans * 746).toFixed(1)} W &divide; 746 W/hp = <strong>${ans.toFixed(3)} hp</strong>.`) }
+      { label: "b. Average power (P, horsepower)", unit: "hp", solve: (v) => (v.m * G_ACCEL * v.h + 0.5 * v.m * v.v * v.v) / v.t / 745.7, steps: (v, ans) => guidedSteps(`${(ans * 745.7).toFixed(1)} W &divide; 745.7 W/hp = <strong>${ans.toFixed(3)} hp</strong>.`) }
     ]
   },
   {
@@ -13366,9 +13366,9 @@ const PHYSICS_QUESTIONS = [
     baseVars: { F: 96.4, th: 37.5, d: 29.67, t: 21.5 },
     randomize: (b) => ({ F: rnd(b.F, 0.20, 1), th: rnd(b.th, 0.20, 1), d: rnd(b.d, 0.20, 2), t: rnd(b.t, 0.20, 1) }),
     renderPrompt: (v) => `While a girl takes her cats for a ride in her wagon, she pulls on the wagon with a force of <strong>${v.F.toFixed(1)} N</strong> while walking with a constant speed. The wagon&rsquo;s handle forms an angle of <strong>${v.th.toFixed(1)}&deg;</strong> with the horizontal, and she walks <strong>${v.d.toFixed(2)} meters</strong> in <strong>${v.t.toFixed(1)} seconds</strong>. What is her power in horsepower?`,
-    parts: [{ label: "Her power (P)", unit: "hp", solve: (v) => v.F * Math.cos(v.th * DEG2RAD) * v.d / v.t / 746, steps: (v, ans) => { const W = v.F * Math.cos(v.th * DEG2RAD) * v.d; return guidedSteps(
+    parts: [{ label: "Her power (P)", unit: "hp", solve: (v) => v.F * Math.cos(v.th * DEG2RAD) * v.d / v.t / 745.7, steps: (v, ans) => { const W = v.F * Math.cos(v.th * DEG2RAD) * v.d; return guidedSteps(
           `Only the horizontal part of her pull does work: <em>W</em> = <em>F</em><em>d</em> cos &theta; = ${v.F} &times; ${v.d} &times; cos ${v.th}&deg; = ${W.toFixed(0)} J.`,
-          `<em>P</em> = <em>W</em> / <em>t</em> = ${W.toFixed(0)} / ${v.t} = ${(W / v.t).toFixed(1)} W, and ${(W / v.t).toFixed(1)} / 746 = <strong>${ans.toFixed(3)} hp</strong>.`); } }]
+          `<em>P</em> = <em>W</em> / <em>t</em> = ${W.toFixed(0)} / ${v.t} = ${(W / v.t).toFixed(1)} W, and ${(W / v.t).toFixed(1)} / 745.7 = <strong>${ans.toFixed(3)} hp</strong>.`); } }]
   },
   {
     id: "WEP-90", docNum: "Energy #90", title: "Force from a Cyclist's Power",
